@@ -1567,52 +1567,52 @@ window.GRAMMAR = {
     { id: "grammar:154", topic: "cond", lv: 3,
       s: "I wish I ____ more time to prepare.", ans: "had",
       wrong: [
-        ["have", "I wish の後ろで、いまの現実と違う願いを言うときは過去形にします。have のままでは合いません。"],
-        ["will have", "I wish の後ろに will は置きません。現実と違う願いは過去形にします。"],
-        ["would have", "I wish の後ろに would have は置けません。現実と違う願いは、そのまま過去形(had)です。"]
+        ["have", "I wish の後ろで、今の現実と違う願いを言うときは過去形(had)を使います。have は現在の事実を表すので合いません。"],
+        ["will have", "I wish の後ろの will have は、「今の願い」を表す形としては合いません。過去形 had を使います。"],
+        ["would have", "would have は、ここでは「今の願い」を表す形として合いません。過去形 had を使います。"]
       ],
-      why: "「〜だったらいいのに」とは、いまの現実と違う願いです。I wish の後ろは過去形(had)にします。",
+      why: "I wish + 過去形は、現在の現実と異なる願いを表します。「今、準備する時間がもっとあればいいのに」なので had です。",
       point: "I wish + 過去形 = 〜だったらいいのに(いまの願い)。",
       ja: "準備する時間がもっとあればいいのに。" },
     { id: "grammar:155", topic: "cond", lv: 1,
       s: "If you ____ any questions, please contact our office.", ans: "have",
       wrong: [
-        ["will have", "If の後ろに will は置きません。「もし〜があれば」は現在形です。"],
-        ["would have", "If の後ろに would は置きません。「もし〜があれば」は現在形です。"],
+        ["will have", "ふつうの条件文では、If の後ろは will ではなく現在形にします。(特別な用法を除きます。)"],
+        ["would have", "このふつうの条件文では、If の後ろは would ではなく現在形にします。"],
         ["having", "having だけでは動詞になりません。If の後ろには主語 + 動詞が続きます。"]
       ],
-      why: "「もし質問があれば」は、現実にありうることです。If の後ろは、未来のことでも現在形(have)にします。",
-      point: "現実にありうる条件 → If + 現在形, 〜(will は使わない)。",
+      why: "ふつうの条件文では、未来のことでも If の後ろは現在形にします。「もし質問があれば」は have です。",
+      point: "ふつうの条件文 → If + 現在形, 〜(未来のことでも現在形)。",
       ja: "ご質問があれば、事務所までご連絡ください。" },
     { id: "grammar:156", topic: "cond", lv: 4,
       s: "____ you need further assistance, please call us.", ans: "Should",
       wrong: [
-        ["Would", "Would you need という形はありません。If you should need を短くした形は Should you need です。"],
-        ["Could", "Could you need という形はありません。If you should need を短くした形は Should you need です。"],
-        ["Did", "Did you need は「必要でしたか」という過去の疑問文です。条件の意味にはなりません。"]
+        ["Would", "Would you need は疑問文の語順としては存在します。ただし「もし〜なら」の条件を表す倒置にはならず、Should you need が使われます。"],
+        ["Could", "Could you need は疑問文の語順としては存在します。ただし「もし〜なら」の条件を表す倒置にはならず、Should you need が使われます。"],
+        ["Did", "Did you need は「必要でしたか」という疑問文としては成り立ちますが、今回の「もし〜なら」とは意味が違います。"]
       ],
-      why: "If you should need を、If をなくして語順を入れかえると、Should you need になります。かたい文で使う条件の言い方です。",
+      why: "If you should need を倒置すると Should you need になります。かたい言い方の「もし〜なら」です。",
       point: "Should + 主語 + 動詞 = もし〜なら(If you should 〜 の省略)。",
       ja: "さらにお手伝いが必要でしたら、お電話ください。" },
     { id: "grammar:157", topic: "cond", lv: 3,
       s: "Unless you ____ the form by Friday, your application will not be processed.", ans: "submit",
       wrong: [
-        ["don't submit", "unless 自体に「〜しない限り」の否定の意味があります。don't を重ねると意味が合いません。"],
-        ["won't submit", "unless の後ろに will は置きません。また、否定を重ねる形にもなります。"],
-        ["will submit", "unless の後ろに will は置きません。未来のことでも現在形にします。"]
+        ["don't submit", "Unless に don't を加えると、否定が打ち消し合い、意味が変わります。「提出する場合」という意味になってしまいます。"],
+        ["won't submit", "条件を表す節では、未来のことでも will ではなく現在形にするのがふつうです。won't を加えると意味も変わります。"],
+        ["will submit", "条件を表す節では、未来のことでも will ではなく現在形(submit)にするのがふつうです。"]
       ],
-      why: "unless は「〜しない限り」という意味で、すでに否定の意味を含みます。後ろは未来のことでも現在形(submit)です。",
-      point: "unless + 現在形 = 〜しない限り(not は重ねない)。",
+      why: "unless は「〜しない限り」の意味です。「金曜日までに提出しない限り」なので submit を使います。",
+      point: "unless = 〜しない限り(if 〜 not の意味)。後ろは現在形。",
       ja: "金曜日までに用紙を提出しない限り、あなたの申請は処理されません。" },
     { id: "grammar:158", topic: "cond", lv: 4,
       s: "I would rather you ____ the report today.", ans: "submitted",
       wrong: [
-        ["will submit", "would rather の後ろに will は置きません。「〜してほしい」は過去形にします。"],
-        ["submitting", "submitting だけでは動詞になりません。would rather you の後ろには過去形が続きます。"],
-        ["to submit", "would rather you の後ろに to は置きません。過去形にします。"]
+        ["will submit", "would rather you の後ろは、ふつう過去形にします。will submit は合いません。"],
+        ["submitting", "would rather you の後ろは、ふつう過去形にします。submitting だけでは動詞になりません。"],
+        ["to submit", "would rather you の後ろは、ふつう過去形にします。to submit は合いません。"]
       ],
-      why: "I would rather you 〜 は「(相手に)〜してほしい」という言い方で、後ろは過去形にします。現実とは違うことへの希望です。",
-      point: "would rather + 主語 + 過去形 = (人に)〜してほしい。",
+      why: "would rather + 主語 + 過去形は、相手にしてほしいことを表します。submitted は過去の出来事ではなく、「今日提出してほしい」という希望です。",
+      point: "would rather + 主語 + 過去形 = (人に)〜してほしい。形は過去形でも過去の話ではない。",
       ja: "今日中に報告書を提出してほしいのですが。" },
     { id: "grammar:159", topic: "para", lv: 2,
       s: "The job requires patience, honesty, and ____.", ans: "creativity",
@@ -1685,24 +1685,24 @@ window.GRAMMAR = {
       point: "A, B, and C の動詞は、時制をそろえる。",
       ja: "Han さんは箱を開け、中身を確認し、受領書に署名しました。" },
     { id: "grammar:166", topic: "para", lv: 3,
-      s: "Candidates should be able to work independently and ____ in a team.", ans: "collaborate",
+      s: "Candidates should be able to work independently and ____ with colleagues.", ans: "collaborate",
       wrong: [
-        ["collaborating", "be able to work と並ぶので、to の後ろの動詞の原形 collaborate にそろえます。"],
+        ["collaborating", "be able to の後ろで work と並ぶので、動詞の原形 collaborate にそろえます。collaborating は合いません。"],
         ["collaboration", "collaboration は名詞です。work(動詞)とそろいません。"],
         ["collaborative", "collaborative は形容詞です。work(動詞)とそろいません。"]
       ],
-      why: "be able to work independently と and でつなぐので、同じ動詞の原形 collaborate にそろえます。",
+      why: "work independently と collaborate with colleagues が and で並びます。be able to の後ろの動詞の原形をそろえます。",
       point: "be able to + 動詞の原形 A and 動詞の原形 B。",
-      ja: "応募者は、単独でも、チームでも協力して働けることが望まれます。" },
+      ja: "単独でも、同僚と協力しても働ける人が望まれます。" },
     { id: "grammar:167", topic: "usage", lv: 2,
       s: "The committee will ____ the proposal next week.", ans: "discuss",
       wrong: [
-        ["talk", "talk は「話す」という動詞で、後ろに直接名詞を置けません。talk about のように about が必要です。"],
-        ["speak", "speak は後ろに直接名詞を置く形がふつうではありません。speak about などが必要です。"],
-        ["tell", "tell は「人に〜を伝える」という使い方です。the proposal をそのまま後ろに置く形は合いません。"]
+        ["talk", "talk は、ふつう talk about the proposal のように about を付けます。直後に the proposal が続く形には合いません。"],
+        ["speak", "speak は、ふつう speak about the proposal のように about を付けます。直後に the proposal が続く形には合いません。"],
+        ["tell", "tell は「人に伝える」という使い方が中心です。tell the proposal という形は自然ではありません。"]
       ],
-      why: "discuss(話し合う)は、後ろに直接名詞を置ける動詞です。about は付けません。",
-      point: "discuss + 名詞(about は不要)。talk / speak は about が必要。",
+      why: "discuss は後ろに名詞を直接続けて「〜について話し合う」となります。空欄の後ろに the proposal が直接続くので discuss です。",
+      point: "discuss + 名詞。talk about / speak about + 名詞。",
       ja: "委員会は来週、その提案について話し合います。" },
     { id: "grammar:168", topic: "usage", lv: 2,
       s: "Mr. Park will ____ the seminar on Friday.", ans: "attend",
@@ -1727,12 +1727,12 @@ window.GRAMMAR = {
     { id: "grammar:170", topic: "usage", lv: 3,
       s: "Mr. Cho ____ the procedure to the new staff.", ans: "explained",
       wrong: [
-        ["told", "tell は「人に」を直接つなぐ動詞で、tell + 人 + 物 の形です。the procedure to 〜 とは続けません。"],
-        ["talked", "talk は後ろに直接名詞を置けません。talked about the procedure なら使えます。"],
-        ["spoke", "speak は後ろに直接名詞を置く形がふつうではありません。speak about などが必要です。"]
+        ["informed", "inform は inform + 人 + of / about + 物 の形で使います。informed the procedure to the new staff という形は誤りです。"],
+        ["talked", "talk は、ふつう talk about the procedure のように about を付けます。直後に the procedure を置く形は合いません。"],
+        ["spoke", "speak は、ふつう speak about 〜 のように使います。直後に the procedure を置く形は合いません。"]
       ],
-      why: "explain(説明する)は、explain + 物 + to + 人 の形で使います。the procedure(物)をそのまま続けられます。",
-      point: "explain + 物 + to + 人。(explain 人 + 物 とは言わない)",
+      why: "explain は explain + 物 + to + 人 の形で使います。inform は inform + 人 + of / about + 物 の形で、物を直接続ける形ではありません。",
+      point: "explain + 物 + to + 人。inform + 人 + of / about + 物。",
       ja: "Cho さんは新しいスタッフに手順を説明しました。" },
     { id: "grammar:171", topic: "usage", lv: 3,
       s: "Heavy rain ____ in delays across the region.", ans: "resulted",
@@ -1777,11 +1777,11 @@ window.GRAMMAR = {
     { id: "grammar:175", topic: "qty", lv: 2,
       s: "____ employees attended the training session.", ans: "Most",
       wrong: [
-        ["Almost", "Almost は後ろに名詞を直接置けません。almost all employees なら使えます。"],
-        ["Mostly", "Mostly は「たいてい」という副詞で、名詞の前には置けません。"],
+        ["Almost", "Almost employees とは言えません。Almost all employees(ほとんどすべての従業員)なら正しい形です。"],
+        ["Every", "every の後ろは単数名詞(every employee)です。employees は複数形なので合いません。"],
         ["Much", "Much は数えられない名詞に使います。employees は数えられる複数形です。"]
       ],
-      why: "「ほとんどの従業員」は、most + 名詞です。Almost は almost all のように all を付けます。",
+      why: "「ほとんどの従業員」は most + 名詞です。almost は almost all のように all を付けて使います。",
       point: "most + 名詞 = ほとんどの〜。almost all + 名詞 とも言う。",
       ja: "ほとんどの従業員が、その研修に出席しました。" },
     { id: "grammar:176", topic: "qty", lv: 2,
@@ -1807,12 +1807,12 @@ window.GRAMMAR = {
     { id: "grammar:178", topic: "qty", lv: 3,
       s: "____ of the budget has been spent on advertising.", ans: "Most",
       wrong: [
-        ["Many", "Many of は数えられる複数名詞に使います。budget(予算)は数えられません。"],
-        ["Few", "Few of は数えられる複数名詞に使います。budget は数えられません。"],
-        ["Several", "Several of は数えられる複数名詞に使います。budget は数えられません。"]
+        ["Many", "Many of は複数の可算名詞に使います。the budget は単数形なので合いません。"],
+        ["Few", "Few of は複数の可算名詞に使います。the budget は単数形なので合いません。"],
+        ["Several", "Several of は複数の可算名詞に使います。the budget は単数形なので合いません。"]
       ],
-      why: "budget は数えられない名詞(のかたまり)です。数えられないものに使えるのは most(大部分)です。",
-      point: "most of the + 名詞 は、数えられても数えられなくても使える。",
+      why: "budget は可算名詞ですが、the budget は予算全体を表します。most of the budget で「予算全体の大部分」です。most of は可算・不可算のどちらにも使えます。",
+      point: "most of the + 名詞は、可算・不可算どちらにも使える。many / few / several は複数形の名詞。",
       ja: "予算の大部分が、広告に使われています。" },
     { id: "grammar:179", topic: "conj", lv: 4,
       s: "Not until the invoice was approved ____ the team process the payment.", ans: "did",
@@ -1821,8 +1821,8 @@ window.GRAMMAR = {
         ["has", "has の後ろに process(原形)は続きません。また時制も合いません。"],
         ["was", "was の後ろに process(原形)は続きません。did + 主語 + 動詞の原形です。"]
       ],
-      why: "Not until 〜 が文の前に出ると、あとの文は疑問文の語順(did + 主語 + 動詞の原形)になります。過去のことなので did です。",
-      point: "Not until 〜 + did + 主語 + 動詞の原形 = 〜して初めて…した。",
+      why: "Not until 〜 が文頭に出ると、主節の主語と助動詞が入れかわります(倒置)。過去のことなので did です。疑問文ではありません。",
+      point: "Not until 〜 + did + 主語 + 動詞の原形(倒置)。疑問文ではない。",
       ja: "請求書が承認されて初めて、チームは支払い手続きをしました。" },
     { id: "grammar:180", topic: "usage", lv: 4,
       s: "Rarely ____ such detailed reports from our suppliers.", ans: "do we receive",
@@ -1831,8 +1831,8 @@ window.GRAMMAR = {
         ["we do receive", "Rarely が文の前に出ると、あとは do we receive の語順になります。we do receive は誤りです。"],
         ["receive we", "do などの助動詞がありません。Rarely の後ろは do we receive の語順です。"]
       ],
-      why: "Rarely(めったに〜ない)のような否定の意味の言葉が文の前に出ると、あとは疑問文の語順(do + 主語 + 動詞)になります。",
+      why: "Rarely(めったに〜ない)が文頭に出ると、主語と助動詞が倒置します。現在の事実なので do です。疑問文ではありません。",
       point: "Rarely / Seldom / Never + do + 主語 + 動詞(倒置)。",
-      ja: "仕入先から、これほど詳しい報告書を受け取ることはめったにありません。" }
+      ja: "仕入先から、これほど詳しい報告書はめったに届きません。" }
   ]
 };
