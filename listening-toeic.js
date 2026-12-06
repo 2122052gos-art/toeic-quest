@@ -1,16 +1,18 @@
-// TOEICリスニングデータ（v1.6）。オリジナル問題で、TOEIC公式の問題ではありません。レベルは目安です。
+// TOEICリスニングデータ（v1.8）。オリジナル問題で、TOEIC公式の問題ではありません。レベルは目安です。
 // 音声は端末の「読み上げ機能」を使います。本物のTOEICの音声(ナレーター)とは、聞こえ方がちがいます。
 // 【問題の書き方】1問ごとに固有のidを付けます。並び順は関係ありません。idは一度使ったら、ほかの問題に使い回しません。
 //   id   : 固有の番号(学習の記録はこの番号で保存されます)   type : dict(ディクテーション) / resp(応答選び)   lv : レベル(1〜4)
 //   dict : s = 英文(空欄は ____) / ans = 空欄に入る語 / wrong = 不正解3つ [選択肢, 理由]。音声は、空欄に ans を入れた英文を読み上げます
 //   resp : q = 読み上げる質問 / ans = 正しい返事 / wrong = 不正解2つ [返事, 理由]
+//   conv : turns = 会話 [[話者 M(男性) か F(女性), 英文], ...] / q = 会話についての質問(画面に文字で表示) / ans = 正解 / wrong = 不正解2つ [選択肢, 理由]
 //   why : 正解の理由   ja : 日本語訳
 window.LISTENING = {
   id: "listening",
   name: "リスニング",
   types: [
     { id: "dict", name: "ディクテーション", guide: "音声を聞いて、空欄に入る語を選ぼう" },
-    { id: "resp", name: "応答選び", guide: "質問を聞いて、合う返事を選ぼう" }
+    { id: "resp", name: "応答選び", guide: "質問を聞いて、合う返事を選ぼう" },
+    { id: "conv", name: "会話問題", guide: "短い会話を聞いて、質問に答えよう" }
   ],
   questions: [
     { id: "listen:001", type: "dict", lv: 1,
@@ -532,6 +534,389 @@ window.LISTENING = {
         ["They are replacements for the old model.", "parts につられやすい答えですが、期間を答えていません。"],
         ["Yes, we deliver on weekends.", "How soon は時間を聞くので、Yes / No では答えられません。"]
       ],
-      why: "「どれくらい早く」には、期間で答えます。", ja: "質問：交換部品は、どれくらい早く届きますか。／答え：営業日で2日以内です。" }
+      why: "「どれくらい早く」には、期間で答えます。", ja: "質問：交換部品は、どれくらい早く届きますか。／答え：営業日で2日以内です。" },
+    { id: "listen:071", type: "conv", lv: 1,
+      turns: [
+        ["F", "Excuse me, where is the copy room?"],
+        ["M", "It's on the second floor, next to the elevator."],
+        ["F", "Thank you."]
+      ],
+      q: "Where is the copy room?", ans: "On the second floor",
+      wrong: [
+        ["Next to the entrance", "入口ではなく、エレベーターのとなりと言っています。"],
+        ["On the first floor", "1階ではなく、2階と言っています。"]
+      ],
+      why: "男性は「2階の、エレベーターのとなり」と答えています。", ja: "女性：すみません、コピー室はどこですか。／男性：2階の、エレベーターのとなりです。／女性：ありがとうございます。" },
+    { id: "listen:072", type: "conv", lv: 1,
+      turns: [
+        ["M", "Hi, I'd like to book a table for two at seven."],
+        ["F", "Sure. What name, please?"],
+        ["M", "Kato."]
+      ],
+      q: "What does the man want to do?", ans: "Reserve a table",
+      wrong: [
+        ["Order food to go", "持ち帰りの注文ではなく、席の予約です。"],
+        ["Cancel a booking", "予約を取り消すのではなく、新しく予約しています。"]
+      ],
+      why: "book a table は「席を予約する」という意味です。", ja: "男性：こんにちは、7時に2名で席を予約したいのですが。／女性：はい。お名前をお願いします。／男性：Katoです。" },
+    { id: "listen:073", type: "conv", lv: 1,
+      turns: [
+        ["F", "Is this seat taken?"],
+        ["M", "No, please sit down."],
+        ["F", "Thanks. It's a very full train today."]
+      ],
+      q: "Where are the speakers?", ans: "On a train",
+      wrong: [
+        ["In a restaurant", "席の話はありますが、場所は電車の中です。"],
+        ["In a library", "図書館の話は出てきません。電車と言っています。"]
+      ],
+      why: "女性が「電車が混んでいる」と言っています。", ja: "女性：この席は空いていますか。／男性：いいえ、どうぞ座ってください。／女性：ありがとう。今日は電車がとても混んでいますね。" },
+    { id: "listen:074", type: "conv", lv: 1,
+      turns: [
+        ["M", "What time does the store open?"],
+        ["F", "At nine on weekdays, and ten on weekends."],
+        ["M", "Great, I'll come on Saturday."]
+      ],
+      q: "When will the man go to the store?", ans: "On Saturday",
+      wrong: [
+        ["At nine on a weekday", "平日ではなく、土曜日に行くと言っています。"],
+        ["On Sunday", "日曜日とは言っていません。土曜日です。"]
+      ],
+      why: "男性は「土曜日に行く」と言っています。", ja: "男性：お店は何時に開きますか。／女性：平日は9時、週末は10時です。／男性：いいですね、土曜日に行きます。" },
+    { id: "listen:075", type: "conv", lv: 1,
+      turns: [
+        ["F", "I'm going to the post office. Do you need anything?"],
+        ["M", "Yes, please send this package to Osaka."],
+        ["F", "No problem."]
+      ],
+      q: "What will the woman do?", ans: "Send a package",
+      wrong: [
+        ["Pick up a package", "荷物を受け取るのではなく、送ります。"],
+        ["Travel to Osaka", "女性が行くのは郵便局で、大阪ではありません。"]
+      ],
+      why: "女性は荷物を送ってあげることになります。", ja: "女性：郵便局に行きます。何か必要ですか。／男性：はい、この荷物を大阪へ送ってください。／女性：いいですよ。" },
+    { id: "listen:076", type: "conv", lv: 1,
+      turns: [
+        ["M", "How was your weekend?"],
+        ["F", "It was great. I went hiking with my family."],
+        ["M", "That sounds fun."]
+      ],
+      q: "What did the woman do on the weekend?", ans: "She went hiking",
+      wrong: [
+        ["She worked at home", "自宅で働いたとは言っていません。ハイキングです。"],
+        ["She visited Osaka", "大阪の話は出てきません。ハイキングです。"]
+      ],
+      why: "女性は「ハイキングに行った」と言っています。", ja: "男性：週末はどうでしたか。／女性：最高でした。家族とハイキングに行きました。／男性：楽しそうですね。" },
+    { id: "listen:077", type: "conv", lv: 2,
+      turns: [
+        ["F", "The printer on this floor isn't working."],
+        ["M", "Did you check the paper?"],
+        ["F", "Yes, it's full. I think it's broken."],
+        ["M", "I'll call the repair service."]
+      ],
+      q: "What will the man do?", ans: "Call the repair service",
+      wrong: [
+        ["Buy more paper", "紙は十分に入っていると女性が言っています。"],
+        ["Fix the printer himself", "自分で直すとは言わず、業者に電話します。"]
+      ],
+      why: "最後に男性が「修理業者に電話する」と言っています。", ja: "女性：このフロアのプリンターが動きません。／男性：紙は確認しましたか。／女性：はい、たくさん入っています。壊れていると思います。／男性：修理業者に電話します。" },
+    { id: "listen:078", type: "conv", lv: 2,
+      turns: [
+        ["M", "Are you coming to the staff lunch on Friday?"],
+        ["F", "I'd like to, but I have a client meeting at noon."],
+        ["M", "That's too bad. We'll have another one next month."]
+      ],
+      q: "Why can't the woman come?", ans: "She has a client meeting",
+      wrong: [
+        ["She is on vacation", "休暇とは言っていません。打ち合わせです。"],
+        ["She does not like lunch", "昼食が嫌いとは言っていません。予定があるためです。"]
+      ],
+      why: "理由は「正午に顧客との打ち合わせがある」ことです。", ja: "男性：金曜日のスタッフの昼食会に来ますか。／女性：行きたいのですが、正午に顧客との打ち合わせがあります。／男性：残念です。来月また開きます。" },
+    { id: "listen:079", type: "conv", lv: 2,
+      turns: [
+        ["F", "Hi, I'm calling about my order. It hasn't arrived yet."],
+        ["M", "Let me check. Could you give me the order number?"],
+        ["F", "It's 4-5-2-9."],
+        ["M", "Thank you. It will arrive tomorrow morning."]
+      ],
+      q: "Why is the woman calling?", ans: "An order has not arrived",
+      wrong: [
+        ["She wants to cancel an order", "取り消したいとは言っていません。届かない件です。"],
+        ["She wants a refund", "返金の話は出てきません。届いていない注文の確認です。"]
+      ],
+      why: "女性は「まだ届いていない」と伝えています。", ja: "女性：こんにちは、注文の件でお電話しました。まだ届いていません。／男性：確認します。注文番号を教えていただけますか。／女性：4529です。／男性：ありがとうございます。明日の朝に届きます。" },
+    { id: "listen:080", type: "conv", lv: 2,
+      turns: [
+        ["M", "Do you want to share a taxi to the airport?"],
+        ["F", "Good idea. When does your flight leave?"],
+        ["M", "At six. So let's leave at three."],
+        ["F", "OK. I'll meet you in the lobby."]
+      ],
+      q: "Where will they meet?", ans: "In the lobby",
+      wrong: [
+        ["At the airport", "空港ではなく、ロビーで会います。"],
+        ["At the taxi stand", "タクシー乗り場とは言っていません。ロビーです。"]
+      ],
+      why: "女性が「ロビーで会う」と言っています。", ja: "男性：空港までタクシーを相乗りしませんか。／女性：いい考えですね。便は何時に出ますか。／男性：6時です。なので3時に出ましょう。／女性：わかりました。ロビーで会いましょう。" },
+    { id: "listen:081", type: "conv", lv: 2,
+      turns: [
+        ["F", "I heard you're moving to the Tokyo office."],
+        ["M", "Yes, starting next month."],
+        ["F", "Congratulations! Will you miss this office?"],
+        ["M", "Yes, especially the team."]
+      ],
+      q: "What is the woman doing?", ans: "Congratulating the man",
+      wrong: [
+        ["Asking for directions", "道をたずねてはいません。お祝いしています。"],
+        ["Offering him a job", "仕事の申し出ではなく、異動へのお祝いです。"]
+      ],
+      why: "Congratulations! は「おめでとう」というお祝いの言葉です。", ja: "女性：東京の事務所に異動すると聞きました。／男性：はい、来月からです。／女性：おめでとう！ この事務所がなつかしくなりますか。／男性：はい、特にチームが。" },
+    { id: "listen:082", type: "conv", lv: 2,
+      turns: [
+        ["M", "The meeting room is booked until noon."],
+        ["F", "Then let's use the cafeteria."],
+        ["M", "It will be noisy at lunchtime."],
+        ["F", "True. Let's start at one o'clock instead."]
+      ],
+      q: "What do they decide to do?", ans: "Start the meeting at one",
+      wrong: [
+        ["Use the cafeteria", "食堂は、うるさいという理由で取りやめます。"],
+        ["Cancel the meeting", "中止ではなく、開始時間を変えます。"]
+      ],
+      why: "最後に「1時に始めよう」と決めています。", ja: "男性：会議室は正午まで予約が入っています。／女性：では、食堂を使いましょう。／男性：昼どきはうるさいでしょう。／女性：たしかに。かわりに1時に始めましょう。" },
+    { id: "listen:083", type: "conv", lv: 2,
+      turns: [
+        ["F", "Excuse me, does this bus go to the stadium?"],
+        ["M", "No, you need Bus 12. It leaves from the next stop."],
+        ["F", "How long does it take?"],
+        ["M", "About twenty minutes."]
+      ],
+      q: "What does the man tell the woman?", ans: "She needs a different bus",
+      wrong: [
+        ["The bus is late", "バスの遅れの話は出てきません。"],
+        ["The stadium is closed", "競技場が閉まっているとは言っていません。"]
+      ],
+      why: "「12番のバスが必要」と別のバスを教えています。", ja: "女性：すみません、このバスは競技場に行きますか。／男性：いいえ、12番のバスです。次の停留所から出ます。／女性：どれくらいかかりますか。／男性：20分ほどです。" },
+    { id: "listen:084", type: "conv", lv: 2,
+      turns: [
+        ["M", "Your presentation was excellent today."],
+        ["F", "Thank you. I practiced a lot."],
+        ["M", "Could you send me the slides?"],
+        ["F", "Of course. I'll email them this afternoon."]
+      ],
+      q: "What will the woman do this afternoon?", ans: "Send the slides",
+      wrong: [
+        ["Practice the presentation", "練習は過去の話です。午後はスライドを送ります。"],
+        ["Meet a client", "顧客に会う話は出てきません。"]
+      ],
+      why: "女性は「午後にスライドをメールする」と言っています。", ja: "男性：今日のあなたの発表は素晴らしかったです。／女性：ありがとう。たくさん練習しました。／男性：スライドを送ってもらえますか。／女性：もちろん。今日の午後にメールします。" },
+    { id: "listen:085", type: "conv", lv: 3,
+      turns: [
+        ["M", "Have you seen the sales report?"],
+        ["F", "It's not finished. Mr. Park still needs to add the data from the Seoul office."],
+        ["M", "The deadline is tomorrow morning."],
+        ["F", "I'll ask him to send it today."]
+      ],
+      q: "What is the problem?", ans: "A report is not complete",
+      wrong: [
+        ["A deadline has passed", "締め切りは明日で、まだ過ぎていません。"],
+        ["The Seoul office closed", "事務所の閉鎖の話は出てきません。データが足りない話です。"]
+      ],
+      why: "報告書にソウルのデータがまだ入っていません。", ja: "男性：売上報告書は見ましたか。／女性：まだ終わっていません。Park さんがソウル事務所のデータを足す必要があります。／男性：締め切りは明日の朝です。／女性：今日中に送るよう頼みます。" },
+    { id: "listen:086", type: "conv", lv: 3,
+      turns: [
+        ["F", "Our new software training starts next Monday."],
+        ["M", "Is it required for everyone?"],
+        ["F", "Only for the sales team. Others can join if they want."],
+        ["M", "I'll sign up anyway."]
+      ],
+      q: "What does the man mean?", ans: "He wants to attend the training",
+      wrong: [
+        ["The training is required for him", "必須なのは営業チームだけと言っています。"],
+        ["He wants to join the sales team", "営業チームに入る話ではなく、研修への参加です。"]
+      ],
+      why: "「必須でないが、申し込む」＝参加したい、という意味です。", ja: "女性：新しいソフトの研修が来週の月曜日に始まります。／男性：全員が必須ですか。／女性：営業チームだけです。ほかの人は希望すれば参加できます。／男性：とにかく申し込みます。" },
+    { id: "listen:087", type: "conv", lv: 3,
+      turns: [
+        ["M", "I'd like to return this jacket. The zipper is broken."],
+        ["F", "I'm sorry. Do you have the receipt?"],
+        ["M", "I left it at home."],
+        ["F", "Then I can only offer a store credit."]
+      ],
+      q: "Why can't the woman give a refund?", ans: "The man has no receipt",
+      wrong: [
+        ["The jacket is the wrong size", "サイズの話は出てきません。ファスナーの故障です。"],
+        ["The store is closing", "閉店の話は出てきません。レシートがないためです。"]
+      ],
+      why: "レシートがないので、返金ではなく店内クレジットです。", ja: "男性：この上着を返品したいのですが。ファスナーが壊れています。／女性：申し訳ありません。レシートはお持ちですか。／男性：家に置いてきました。／女性：それでは、店内クレジットでのご対応だけになります。" },
+    { id: "listen:088", type: "conv", lv: 3,
+      turns: [
+        ["F", "Thanks for coming on short notice."],
+        ["M", "No problem. What do you need?"],
+        ["F", "The client moved the meeting from Thursday to Wednesday. Can you cover for me?"],
+        ["M", "Sure, I'll take the notes."]
+      ],
+      q: "What does the woman ask the man to do?", ans: "Attend a meeting for her",
+      wrong: [
+        ["Move the meeting to Thursday", "変更したのは顧客で、木曜から水曜への変更です。"],
+        ["Meet the client at the airport", "空港の話は出てきません。会議の代理です。"]
+      ],
+      why: "cover for me は「私の代わりを務める」という意味です。", ja: "女性：急な連絡なのに来てくれてありがとう。／男性：いいえ。何が必要ですか。／女性：顧客が会議を木曜から水曜に変えました。私の代わりに出てくれますか。／男性：いいですよ、議事録をとります。" },
+    { id: "listen:089", type: "conv", lv: 3,
+      turns: [
+        ["M", "The new coffee machine is much better than the old one."],
+        ["F", "Agreed, but it's already out of beans."],
+        ["M", "I'll order more after lunch."],
+        ["F", "Please get two boxes this time."]
+      ],
+      q: "What will the man probably do after lunch?", ans: "Order coffee beans",
+      wrong: [
+        ["Fix the machine", "マシンは壊れておらず、豆がないだけです。"],
+        ["Buy a new machine", "新しいマシンはすでにあります。買うのは豆です。"]
+      ],
+      why: "男性は「昼食のあとで追加を注文する」と言っています。", ja: "男性：新しいコーヒーマシンは、古いものよりずっといいですね。／女性：同感ですが、もう豆がありません。／男性：昼食のあとで追加を注文します。／女性：今回は2箱お願いします。" },
+    { id: "listen:090", type: "conv", lv: 3,
+      turns: [
+        ["F", "I can't open the file you sent."],
+        ["M", "It's in the new format. Do you have the latest version of the program?"],
+        ["F", "I haven't updated it in months."],
+        ["M", "That's why. Let me send it as a PDF instead."]
+      ],
+      q: "What will the man do?", ans: "Send the file in another format",
+      wrong: [
+        ["Update her program", "更新するのは女性自身で、男性はしません。"],
+        ["Delete the file", "削除するとは言っていません。形式を変えて送ります。"]
+      ],
+      why: "男性は「PDFで送る」と言っています。", ja: "女性：送ってもらったファイルが開けません。／男性：新しい形式です。プログラムは最新版ですか。／女性：数か月、更新していません。／男性：それが原因ですね。かわりにPDFで送ります。" },
+    { id: "listen:091", type: "conv", lv: 3,
+      turns: [
+        ["M", "How's the hotel booking for the conference?"],
+        ["F", "The main hotel is full, but I found one two blocks away."],
+        ["M", "Is it more expensive?"],
+        ["F", "Slightly, but breakfast is included."]
+      ],
+      q: "What does the woman say about the second hotel?", ans: "It includes breakfast",
+      wrong: [
+        ["It is cheaper", "少し高いと言っています。"],
+        ["It is next to the conference hall", "会場のとなりではなく、2ブロック先です。"]
+      ],
+      why: "女性は「朝食が含まれる」と言っています。", ja: "男性：会議のためのホテルの予約はどうですか。／女性：メインのホテルは満室でしたが、2ブロック先に見つけました。／男性：もっと高いですか。／女性：少し高いですが、朝食つきです。" },
+    { id: "listen:092", type: "conv", lv: 3,
+      turns: [
+        ["F", "Why was the delivery late again?"],
+        ["M", "The truck broke down on the way, and the driver had to wait for a replacement."],
+        ["F", "We can't keep losing customers like this."],
+        ["M", "I'll talk to the shipping company today."]
+      ],
+      q: "What caused the delay?", ans: "A truck broke down",
+      wrong: [
+        ["Bad weather", "天気の話は出てきません。トラックの故障です。"],
+        ["A wrong address", "住所の間違いとは言っていません。"]
+      ],
+      why: "遅れの原因は「トラックの故障」です。", ja: "女性：なぜまた配達が遅れたのですか。／男性：途中でトラックが故障し、運転手は代わりの車を待つ必要がありました。／女性：このままでは顧客を失い続けてしまいます。／男性：今日、運送会社と話します。" },
+    { id: "listen:093", type: "conv", lv: 4,
+      turns: [
+        ["M", "Did you see the budget proposal?"],
+        ["F", "I did. Honestly, I think we're asking for too much."],
+        ["M", "The board might not approve it."],
+        ["F", "Let's cut the travel costs and resubmit."]
+      ],
+      q: "What does the woman suggest?", ans: "Reducing the travel budget",
+      wrong: [
+        ["Asking the board for more", "求めすぎなので、増やすのではなく減らします。"],
+        ["Canceling the proposal", "取りやめず、内容を直して出し直します。"]
+      ],
+      why: "cut the travel costs は「出張費を減らす」という意味です。", ja: "男性：予算案は見ましたか。／女性：見ました。正直、私たちは求めすぎだと思います。／男性：取締役会が承認しないかもしれません。／女性：出張費を減らして、出し直しましょう。" },
+    { id: "listen:094", type: "conv", lv: 4,
+      turns: [
+        ["F", "I'm still waiting for the contractor to call me back."],
+        ["M", "Didn't he say he'd be here by ten?"],
+        ["F", "Yes, and it's almost noon."],
+        ["M", "Maybe you should try a different company."]
+      ],
+      q: "What does the man imply?", ans: "The contractor may be unreliable",
+      wrong: [
+        ["The contractor has arrived", "来ておらず、まだ待っています。"],
+        ["The woman should wait longer", "もっと待つのではなく、別の会社を勧めています。"]
+      ],
+      why: "約束を守らない業者なので、別の会社を勧めています。", ja: "女性：業者からの折り返しの電話をまだ待っています。／男性：10時までに来ると言っていませんでしたか。／女性：はい、それにもう正午近くです。／男性：別の会社を試したほうがいいかもしれません。" },
+    { id: "listen:095", type: "conv", lv: 4,
+      turns: [
+        ["M", "Would you mind covering my shift on Saturday?"],
+        ["F", "I'd like to help, but I'm already working extra hours this week."],
+        ["M", "I understand. I'll ask someone else."],
+        ["F", "Sorry. Check with Linda; she mentioned she needed more hours."]
+      ],
+      q: "What does the woman suggest the man do?", ans: "Ask Linda",
+      wrong: [
+        ["Work on Saturday himself", "自分で出るとは言っていません。Linda を勧めています。"],
+        ["Ask the manager for a day off", "休みを頼むのではなく、代わりの人を探します。"]
+      ],
+      why: "女性は「Linda に聞いてみて」と言っています。", ja: "男性：土曜日の私のシフトを代わってもらえませんか。／女性：力になりたいのですが、今週はすでに残業しています。／男性：わかりました。ほかの人に頼みます。／女性：ごめんなさい。Linda に聞いてみて。もっと働きたいと言っていました。" },
+    { id: "listen:096", type: "conv", lv: 4,
+      turns: [
+        ["F", "Our website traffic has doubled since the new ad campaign."],
+        ["M", "That's good news, but are sales up too?"],
+        ["F", "Not yet. Most visitors leave without buying anything."],
+        ["M", "Then we need to look at the checkout page."]
+      ],
+      q: "What concern does the man raise?", ans: "Sales have not increased",
+      wrong: [
+        ["Traffic is too low", "アクセスは2倍になっており、少なくはありません。"],
+        ["The ad campaign is too expensive", "広告費の話は出てきません。売上の話です。"]
+      ],
+      why: "男性は「売上も増えているか」を心配しています。", ja: "女性：新しい広告を始めてから、サイトのアクセスが2倍になりました。／男性：いい知らせですが、売上も増えていますか。／女性：まだです。ほとんどの訪問者は何も買わずに帰ります。／男性：それなら、会計ページを見直す必要がありますね。" },
+    { id: "listen:097", type: "conv", lv: 4,
+      turns: [
+        ["M", "I just got the quote for the office renovation."],
+        ["F", "How is it?"],
+        ["M", "It's about twenty percent over our budget."],
+        ["F", "Then let's ask them to use cheaper materials."]
+      ],
+      q: "What will they probably do?", ans: "Request less expensive materials",
+      wrong: [
+        ["Cancel the renovation", "中止ではなく、材料を安くする案です。"],
+        ["Increase the budget", "予算を増やすとは言っていません。材料を変えます。"]
+      ],
+      why: "cheaper materials は「もっと安い材料」の意味です。", ja: "男性：事務所の改装の見積もりが届きました。／女性：どうですか。／男性：予算を2割ほど超えています。／女性：それなら、もっと安い材料にしてもらいましょう。" },
+    { id: "listen:098", type: "conv", lv: 4,
+      turns: [
+        ["F", "The vendor says they can deliver on Monday, but only half of the order."],
+        ["M", "Can we wait until the full order is ready?"],
+        ["F", "That would be Friday."],
+        ["M", "Let's take the partial order. We need something for the demo."]
+      ],
+      q: "Why does the man want the partial delivery?", ans: "He needs items for a demo",
+      wrong: [
+        ["It costs less", "値段の話は出てきません。デモのためです。"],
+        ["The full order is cancelled", "注文の取り消しの話は出てきません。"]
+      ],
+      why: "「デモ用に何か必要」だからです。", ja: "女性：仕入先は月曜に納品できるが、注文の半分だけだと言っています。／男性：全部そろうまで待てますか。／女性：それは金曜日になります。／男性：一部だけ受け取りましょう。デモ用に何か必要です。" },
+    { id: "listen:099", type: "conv", lv: 4,
+      turns: [
+        ["M", "I'm sorry I missed the team call this morning."],
+        ["F", "No problem. We recorded it."],
+        ["M", "Great. Was anything decided?"],
+        ["F", "We agreed to move the launch to May. I'll send you the notes."]
+      ],
+      q: "What was decided at the call?", ans: "The launch date will change",
+      wrong: [
+        ["The team will be reduced", "チームの人数の話は出てきません。"],
+        ["The call will be recorded", "録画はすでにされており、決まったことではありません。"]
+      ],
+      why: "「発売を5月に動かす」＝発売日の変更です。", ja: "男性：今朝のチーム通話に出られず、すみません。／女性：大丈夫です。録画してあります。／男性：よかった。何か決まりましたか。／女性：発売を5月に動かすことで合意しました。議事録を送ります。" },
+    { id: "listen:100", type: "conv", lv: 4,
+      turns: [
+        ["F", "Excuse me, I booked a window seat, but I'm in an aisle seat."],
+        ["M", "Let me check. I'm afraid the flight is full, so I can't move you."],
+        ["F", "That's disappointing."],
+        ["M", "I can offer you extra miles for the inconvenience."]
+      ],
+      q: "What does the man offer?", ans: "Extra travel miles",
+      wrong: [
+        ["A window seat", "満席なので、窓側の席には移せません。"],
+        ["A free upgrade", "アップグレードの話は出てきません。マイルです。"]
+      ],
+      why: "男性は「マイルを追加で付ける」と申し出ています。", ja: "女性：すみません、窓側の席を予約しましたが、通路側の席です。／男性：確認します。あいにく満席で、席を移せません。／女性：それは残念です。／男性：ご不便のおわびに、マイルを追加でお付けできます。" }
   ]
 };

@@ -332,3 +332,13 @@ body.in-session #app { padding-top: calc(var(--sat) + 10px); padding-bottom: 8px
 .bdg b { display: block; font-size: 13px; margin-top: 2px; }
 .bdg small { display: block; font-size: 10.5px; color: var(--sub); line-height: 1.3; margin-top: 2px; }
 .steps { margin: 8px 0; padding-left: 22px; font-size: 14px; }
+
+/* 会話問題 (v1.8) */
+.gsent.conv { font-size: 15px; font-weight: 600; line-height: 1.45; }
+.gsent.conv .lhide { font-size: 14px; font-weight: 600; color: var(--sub); text-align: center; background: #f1efe8; border: 1.5px dashed var(--line); border-radius: 12px; padding: 12px 10px; }
+.gsent.conv .turn { margin-top: 3px; }
+.gsent.conv .turn i { display: inline-block; width: 20px; height: 20px; line-height: 20px; margin-right: 6px; text-align: center; font-style: normal; font-size: 11px; font-weight: 800; color: #fff; background: var(--slate); border-radius: 50%; }
+.gsent.conv .cq { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 17px; font-weight: 800; }
+.gsent.conv .gja { font-size: 12.5px; margin-top: 6px; }
+@media (max-height: 780px) { .gsent.conv { padding: 8px 12px; } .gsent.conv .cq { font-size: 16px; margin-top: 6px; padding-top: 6px; } .gsent.conv .lhide { padding: 8px 10px; } }
+@media (max-height: 700px) { .gsent.conv { font-size: 13.5px; line-height: 1.35; } .gsent.conv .gja { font-size: 11.5px; margin-top: 4px; line-height: 1.4; } .gsent.conv .cq { font-size: 15px; } }

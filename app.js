@@ -22,7 +22,7 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.7';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.8';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const LS = window.LISTENING;           // リスニングデータ(listening-toeic.js)
   const LEVELS = GR.levels;              // 4段階のレベル(基礎・標準・応用・上級)
@@ -44,7 +44,7 @@
   });
   // リスニングの問題(文法と同じく、idで記録する)
   const LQS = LS.questions.map(function (q) {
-    return { id: q.id, type: q.type, level: q.lv, s: q.s, q: q.q, ans: q.ans, wrong: q.wrong, why: q.why, ja: q.ja };
+    return { id: q.id, type: q.type, level: q.lv, s: q.s, turns: q.turns, q: q.q, ans: q.ans, wrong: q.wrong, why: q.why, ja: q.ja };
   });
   const LTYPE = {};
   LS.types.forEach(function (t) { LTYPE[t.id] = t; });
@@ -243,6 +243,38 @@
       const u = new SpeechSynthesisUtterance(text);
       u.lang = DECK.lang; u.rate = rate || 0.9;
       window.speechSynthesis.speak(u);
+    } catch (e) { /* 読み上げできなくても学習は続けられる */ }
+  }
+
+  // 会話の読み上げ：男性・女性で声を切りかえる(端末に声が複数あるとき)。1つしかないときは、声の高さで区別する
+  function pickVoices() {
+    let list = [];
+    try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+    const en = list.filter(function (v) { return /^en/i.test(v.lang); });
+    function find(names) {
+      for (let i = 0; i < names.length; i++) {
+        const v = en.filter(function (x) { return x.name.indexOf(names[i]) === 0; })[0];
+        if (v) return v;
+      }
+      return null;
+    }
+    return { F: find(['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Moira', 'Tessa', 'Victoria', 'Zoe']),
+             M: find(['Daniel', 'Alex', 'Aaron', 'Fred', 'Tom', 'Oliver', 'Arthur', 'Gordon', 'Rishi']) };
+  }
+  function speakConv(turns, rate) {
+    try {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const V = pickVoices();
+      const two = V.F && V.M && V.F !== V.M;
+      turns.forEach(function (t) {
+        const u = new SpeechSynthesisUtterance(t[1]);
+        u.lang = DECK.lang; u.rate = rate || 0.9;
+        const v = t[0] === 'M' ? V.M : V.F;
+        if (v) u.voice = v;
+        if (!two) u.pitch = t[0] === 'M' ? 0.75 : 1.2;     // 声が1つのときは高さで区別する
+        window.speechSynthesis.speak(u);
+      });
     } catch (e) { /* 読み上げできなくても学習は続けられる */ }
   }
 
@@ -579,7 +611,10 @@
   }
 
   // ----- リスニング -----
-  function lText(it) { return it.type === 'dict' ? it.s.replace('____', it.ans) : it.q; }   // 読み上げる文
+  function lText(it) {
+    if (it.type === 'conv') return it.turns.map(function (t) { return t[1]; }).join(' ');
+    return it.type === 'dict' ? it.s.replace('____', it.ans) : it.q;
+  }   // 読み上げる文
   function lExplainHtml(it, mine) {
     let h = '<div class="more-box"><div class="mb-title">ほかの選択肢が正解でない理由</div>';
     it.wrong.slice().sort(function (a, b) { return (b[0] === mine) - (a[0] === mine); }).forEach(function (w) {
@@ -598,6 +633,15 @@
     if (it.type === 'dict') {
       const blank = answered ? '<span class="fill">' + esc(it.ans) + '</span>' : '<span class="blank">______</span>';
       h += '<div class="gsent">' + esc(it.s).replace('____', blank) + (answered ? '<div class="gja">' + esc(it.ja) + '</div>' : '') + '</div>';
+    } else if (it.type === 'conv') {
+      h += '<div class="gsent conv">';
+      if (answered) {
+        it.turns.forEach(function (t) { h += '<div class="turn"><i>' + (t[0] === 'M' ? '男' : '女') + '</i>' + esc(t[1]) + '</div>'; });
+        h += '<div class="gja">' + esc(it.ja) + '</div>';
+      } else {
+        h += '<div class="lhide">🎧 会話は音声だけです。聞いてから選びましょう</div>';
+      }
+      h += '<div class="cq">' + esc(it.q) + '</div></div>';
     } else if (answered) {
       h += '<div class="gsent">' + esc(it.q) + '<div class="gja">' + esc(it.ja) + '</div></div>';
     } else {
@@ -811,7 +855,8 @@
   function playListen() {
     const s = ui.session;
     if (!s || s.type !== 'listen' || s.phase !== 'quiz') return;
-    speak(lText(s.qs[s.qi].item), state.lslow ? 0.65 : 0.9);
+    const it = s.qs[s.qi].item, rate = state.lslow ? 0.65 : 0.9;
+    if (it.type === 'conv') speakConv(it.turns, rate); else speak(lText(it), rate);
   }
   function lpick(i) {
     const s = ui.session;
