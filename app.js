@@ -22,7 +22,7 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.2';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.3';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const GRAMMAR_PER_SESSION = 10;        // 文法は1回10問
   const ADD_THRESHOLD = 0.8;             // 「覚えた」がこの割合に達したら問題追加をお知らせ
@@ -34,7 +34,7 @@
 
   // 文法の問題(idは並び順で決まる。問題は必ず最後に追加すること)
   const GQS = GR.questions.map(function (a, i) {
-    return { id: GR.id + ':' + String(i + 1).padStart(3, '0'), cat: a[0], s: a[1], ans: a[2], wrong: a[3], ex: a[4] };
+    return { id: GR.id + ':' + String(i + 1).padStart(3, '0'), cat: a[0], level: a[1], s: a[2], ans: a[3], wrong: a[4], ex: a[5], ja: a[6] };
   });
   const CAT_NAME = {};
   GR.categories.forEach(function (c) { CAT_NAME[c.id] = c.name; });
@@ -64,7 +64,7 @@
   // ---------- 記録の保存・読み込み ----------
   function defaults() {
     return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true,
-             totalN: 0, totalC: 0, cards: {}, days: {}, notified: {} };
+             totalN: 0, totalC: 0, cards: {}, days: {}, notified: {}, level: 400 };
   }
   function load() {
     try {
@@ -99,15 +99,18 @@
 
   // ---------- 単語の状態 ----------
   function isMastered(id) { const c = state.cards[id]; return !!c && c.box >= MASTER_BOX; }
-  function dueWords() {
+  // いま挑戦しているレベル(400〜800)。単語も文法もこのレベルから出題する
+  function curLevel() { return DECK.tiers.indexOf(state.level) >= 0 ? state.level : DECK.tiers[0]; }
+  // 復習待ちの単語。level を渡すとそのレベルだけ、null なら全レベル
+  function dueWords(level) {
     const t = today();
-    return WORDS.filter(function (w) { const c = state.cards[w.id]; return c && c.due <= t; })
+    return WORDS.filter(function (w) { const c = state.cards[w.id]; return c && c.due <= t && (level == null || w.tier === level); })
       .sort(function (a, b) {
         const ca = state.cards[a.id], cb = state.cards[b.id];
         return ca.due === cb.due ? ca.box - cb.box : (ca.due < cb.due ? -1 : 1);
       });
   }
-  function newWords(n) { return WORDS.filter(function (w) { return !state.cards[w.id]; }).slice(0, n); }
+  function newWords(n, level) { return WORDS.filter(function (w) { return !state.cards[w.id] && w.tier === level; }).slice(0, n); }
   // 問題のまとまり(単語のレベル別、文法の分野別など)の集計
   function statsOf(list) {
     let seen = 0, master = 0, ok = 0, ng = 0;
@@ -118,21 +121,22 @@
     return { total: list.length, seen: seen, master: master, acc: (ok + ng) ? pct(ok, ok + ng) : null };
   }
   function tierStats(tier) { return statsOf(WORDS.filter(function (w) { return w.tier === tier; })); }
-  function catStats(cat) { return statsOf(GQS.filter(function (q) { return q.cat === cat; })); }
+  function levelStats(level) { return statsOf(GQS.filter(function (q) { return q.level === level; })); }
 
   // ---------- 文法の出題選び ----------
-  function dueGrammar(cat) {
+  // 復習待ちの文法。cat は分野('all'で全分野)、level は挑戦レベル(nullで全レベル)
+  function dueGrammar(cat, level) {
     const t = today();
     return GQS.filter(function (q) {
       const c = state.cards[q.id];
-      return c && c.due <= t && (!cat || cat === 'all' || q.cat === cat);
+      return c && c.due <= t && (!cat || cat === 'all' || q.cat === cat) && (level == null || q.level === level);
     }).sort(function (a, b) {
       const ca = state.cards[a.id], cb = state.cards[b.id];
       return ca.due === cb.due ? ca.box - cb.box : (ca.due < cb.due ? -1 : 1);
     });
   }
-  function newGrammar(cat, n) {
-    const unseen = GQS.filter(function (q) { return !state.cards[q.id] && (cat === 'all' || q.cat === cat); });
+  function newGrammar(cat, n, level) {
+    const unseen = GQS.filter(function (q) { return !state.cards[q.id] && q.level === level && (cat === 'all' || q.cat === cat); });
     if (cat !== 'all') return unseen.slice(0, n);
     // 全分野のときは、分野ごとに1問ずつ順番に取る(かたよりを防ぐ)
     const lists = GR.categories.map(function (c) { return unseen.filter(function (q) { return q.cat === c.id; }); });
@@ -141,6 +145,25 @@
       lists.forEach(function (l) { if (l[i] && out.length < n) out.push(l[i]); });
     }
     return out;
+  }
+
+  // ---------- 挑戦レベルの選択 ----------
+  function levelChips() {
+    const cur = curLevel();
+    let h = '<div class="lv-row"><div class="lv-label">挑戦レベル（点数の目安）</div><div class="chips">';
+    DECK.tiers.forEach(function (t) {
+      // ほかのレベルに復習待ちがあれば、数字で知らせる
+      const n = dueWords(t).length + dueGrammar('all', t).length;
+      h += '<button class="chip ' + (t === cur ? 'on' : '') + '" data-a="level" data-l="' + t + '">' + t +
+           (n && t !== cur ? '<i class="badge">' + n + '</i>' : '') + '</button>';
+    });
+    h += '</div>';
+    const v = tierStats(cur), g = levelStats(cur);
+    const ready = cur < DECK.tiers[DECK.tiers.length - 1] &&
+      v.total && v.master / v.total >= ADD_THRESHOLD && (!g.total || g.master / g.total >= ADD_THRESHOLD);
+    h += '<p class="lv-sum">' + cur + '点レベル：単語 ' + v.master + '/' + v.total + '・文法 ' + g.master + '/' + g.total + '（覚えた数）' +
+         (ready ? '<b class="next-lv">　次のレベルに進めます</b>' : '') + '</p></div>';
+    return h;
   }
 
   // ---------- 「問題を追加するタイミング」のお知らせ ----------
@@ -214,10 +237,12 @@
   function renderHome() {
     const t = today(), d = todayStat(), goal = state.goal;
     const left = Math.max(0, goal - d.n);
-    const due = dueWords().length;
-    const dueG = dueGrammar('all').length;
-    const unseenG = GQS.filter(function (q) { return !state.cards[q.id]; }).length;
-    const unseen = WORDS.filter(function (w) { return !state.cards[w.id]; }).length;
+    const cl = curLevel();
+    const dueAll = dueWords(null).length + dueGrammar('all', null).length;   // 全レベルの復習待ち
+    const due = dueWords(cl).length;                                         // 選んだレベルの復習待ち
+    const dueG = dueGrammar('all', cl).length;
+    const unseenG = GQS.filter(function (q) { return !state.cards[q.id] && q.level === cl; }).length;
+    const unseen = WORDS.filter(function (w) { return !state.cards[w.id] && w.tier === cl; }).length;
     const lv = levelOf(state.xp), a = levelStart(lv), b = levelStart(lv + 1);
     const xpPct = Math.round(((state.xp - a) / (b - a)) * 100);
     const dt = new Date();
@@ -230,19 +255,25 @@
                 : '<h2>今日のミッション達成！</h2><p>よくがんばりました。続けて学ぶこともできます</p>') +
       '</div></div>';
     h += '<div class="meta"><div>継続<b>' + streakNow() + ' 日</b></div><div>レベル<b>Lv.' + lv + '</b></div>' +
-         '<div>復習待ち<b>' + (due + dueG) + ' 問</b></div><div>目標(2027年末)まで<b>' + daysLeft + ' 日</b></div></div>';
+         '<div>復習待ち<b>' + dueAll + ' 問</b></div><div>目標(2027年末)まで<b>' + daysLeft + ' 日</b></div></div>';
     h += '<div class="xp-line"><div class="row"><span>経験値 <b>' + state.xp + ' XP</b></span><span>次のレベルまで ' + (b - state.xp) + ' XP</span></div>' +
          '<div class="bar a"><i style="width:' + xpPct + '%"></i></div></div>';
     h += '<div class="seg"><button data-a="htab" data-h="today" class="' + (ui.homeTab === 'today' ? 'on' : '') + '">今日の学習</button>' +
          '<button data-a="htab" data-h="progress" class="' + (ui.homeTab === 'progress' ? 'on' : '') + '">進捗</button></div>';
 
     if (ui.homeTab === 'today') {
-      h += '<button class="btn primary ' + (due ? '' : 'off') + '" data-a="review"><span>復習する<small>' +
-           (due ? '忘れかけた単語 ' + due + ' 語（1回' + REVIEW_PER_SESSION + '問まで）' : '今日の復習はありません') + '</small></span><span class="go">›</span></button>';
-      h += '<button class="btn dark ' + (unseen ? '' : 'off') + '" data-a="learn"><span>新しい単語を学ぶ<small>' +
-           (unseen ? NEW_PER_SESSION + '語ずつ、カードで見てからクイズ（残り ' + unseen + ' 語）' : 'すべての単語に取り組みました') + '</small></span><span class="go">›</span></button>';
-      h += '<button class="btn line ' + ((dueG || unseenG) ? '' : 'off') + '" data-a="gstart" data-m="all"><span>文法を解く<small>' +
-           ((dueG || unseenG) ? GRAMMAR_PER_SESSION + '問ずつ（復習 ' + dueG + ' 問＋新しい問題 残り ' + unseenG + ' 問）' : 'すべての問題に取り組みました') + '</small></span><span class="go">›</span></button>';
+      // 挑戦レベルと、小さな4つのカード(2×2)
+      function mcard(cls, action, mode, title, sub, off) {
+        return '<button class="mcard ' + cls + (off ? ' off' : '') + '" data-a="' + action + '"' + (mode ? ' data-m="' + mode + '"' : '') +
+               '><b>' + title + '</b><small>' + sub + '</small></button>';
+      }
+      h += levelChips();
+      h += '<div class="grid2">' +
+        mcard('dark', 'learn', '', '新しい単語', unseen ? NEW_PER_SESSION + '語ずつ・残り' + unseen + '語' : 'このレベルは学習済み', !unseen) +
+        mcard('dark', 'gstart', 'all', '文法を解く', (dueG || unseenG) ? GRAMMAR_PER_SESSION + '問・残り' + unseenG + '問' : 'このレベルは解き終えた', !(dueG || unseenG)) +
+        mcard('acc', 'review', '', '単語を復習', due ? due + '語 待ち' : '待ちなし', !due) +
+        mcard('acc', 'gstart', 'review', '文法を復習', dueG ? dueG + '問 待ち' : '待ちなし', !dueG) +
+        '</div>';
       h += '<p class="note">今後追加予定：問題集・リスニング</p>';
     } else {
       h += renderProgress();
@@ -266,9 +297,9 @@
         '<p class="legend">上のバー：学習した単語（' + s.seen + '語）／下のバー：覚えた単語（' + s.master + '語）</p></div>';
     });
     h += '<div class="tier-title">文法</div>';
-    GR.categories.forEach(function (c) {
-      const s = catStats(c.id);
-      h += '<div class="card"><div class="tier-head"><h3>' + esc(c.name) + '</h3><span class="sub">問題 ' + s.total + ' 問</span></div>' +
+    DECK.tiers.forEach(function (tier) {
+      const s = levelStats(tier);
+      h += '<div class="card"><div class="tier-head"><h3>' + tier + '点レベル</h3><span class="sub">問題 ' + s.total + ' 問</span></div>' +
         '<div class="stats2"><div><small>正答率</small><b>' + (s.acc === null ? '—' : s.acc + '%') + '</b></div>' +
         '<div><small>覚えた問題</small><b>' + s.master + '<small style="display:inline"> / ' + s.total + '</small></b></div></div>' +
         '<div class="bars"><div class="bar"><i style="width:' + pct(s.seen, s.total) + '%"></i></div>' +
@@ -385,7 +416,7 @@
     const sentence = esc(it.s).replace('____', blank);
     let h = sessionTop('問題 ' + (s.qi + 1) + ' / ' + s.qs.length);
     h += '<div class="bar a"><i style="width:' + Math.round((s.qi / s.qs.length) * 100) + '%"></i></div>';
-    h += '<div class="gq"><div class="label">' + esc(CAT_NAME[it.cat]) + '｜空欄に入る最も適切なものは？</div><div class="gsent">' + sentence + '</div></div>';
+    h += '<div class="gq"><div class="label">' + esc(CAT_NAME[it.cat]) + '｜空欄に入る最も適切なものは？</div><div class="gsent">' + sentence + (answered ? '<div class="gja">' + esc(it.ja) + '</div>' : '') + '</div></div>';
     h += '<div class="choices">';
     q.choices.forEach(function (c, i) {
       let cls = '';
@@ -403,22 +434,25 @@
   }
 
   function renderGrammar() {
-    const all = statsOf(GQS), dueG = dueGrammar('all').length;
-    let h = '<h1 class="page-title">文法</h1>';
-    h += '<div class="card"><p class="sub">解いた問題</p><h3 style="font-size:30px">' + all.seen + ' <small style="font-size:16px;color:var(--sub)">/ ' + all.total + ' 問</small></h3>' +
+    const lv = curLevel();
+    const inLv = GQS.filter(function (q) { return q.level === lv; });
+    const all = statsOf(inLv), dueG = dueGrammar('all', lv).length;
+    let h = '<h1 class="page-title">文法</h1>' + levelChips();
+    h += '<div class="card"><p class="sub">' + lv + '点レベルの文法：解いた問題</p><h3 style="font-size:30px">' + all.seen +
+         ' <small style="font-size:16px;color:var(--sub)">/ ' + all.total + ' 問</small></h3>' +
          '<p class="sub" style="margin-top:6px">覚えた問題：' + all.master + ' 問　正答率：' + (all.acc === null ? '—' : all.acc + '%') + '</p></div>';
-    h += '<button class="btn dark" data-a="gstart" data-m="all"><span>今日の' + GRAMMAR_PER_SESSION + '問<small>復習を優先して、全分野から出題</small></span><span class="go">›</span></button>';
-    h += '<button class="btn primary ' + (dueG ? '' : 'off') + '" data-a="gstart" data-m="review"><span>間違えた問題を復習する<small>' +
-         (dueG ? '復習待ち ' + dueG + ' 問' : '今日の復習はありません') + '</small></span><span class="go">›</span></button>';
-    h += '<div class="tier-title">分野を選んで解く</div>';
+    h += '<div class="grid2">' +
+         '<button class="mcard dark' + ((dueG || all.seen < all.total) ? '' : ' off') + '" data-a="gstart" data-m="all"><b>今日の' + GRAMMAR_PER_SESSION + '問</b><small>復習を優先・全分野から</small></button>' +
+         '<button class="mcard acc' + (dueG ? '' : ' off') + '" data-a="gstart" data-m="review"><b>間違えた問題を復習</b><small>' + (dueG ? dueG + '問 待ち' : '待ちなし') + '</small></button></div>';
+    h += '<div class="tier-title">分野を選んで解く（' + lv + '点レベル）</div>';
     GR.categories.forEach(function (c) {
-      const st = catStats(c.id);
-      h += '<button class="wrow" data-a="gstart" data-m="' + esc(c.id) + '"><div class="l1"><span class="en">' + esc(c.name) + '</span>' +
-           '<span class="ja">覚えた ' + st.master + ' / ' + st.total + '　›</span></div>' +
+      const st = statsOf(inLv.filter(function (q) { return q.cat === c.id; }));
+      h += '<button class="wrow' + (st.total ? '' : ' off') + '" data-a="gstart" data-m="' + esc(c.id) + '"><div class="l1"><span class="en">' + esc(c.name) + '</span>' +
+           '<span class="ja">' + (st.total ? '覚えた ' + st.master + ' / ' + st.total + '　›' : 'このレベルの問題はありません') + '</span></div>' +
            '<div class="bars" style="margin-top:8px"><div class="bar"><i style="width:' + pct(st.seen, st.total) + '%"></i></div>' +
            '<div class="bar g"><i style="width:' + pct(st.master, st.total) + '%"></i></div></div></button>';
     });
-    h += '<p class="legend">上のバー：解いた問題／下のバー：覚えた問題。問題はTOEIC公式ではなく、オリジナルです。</p>';
+    h += '<p class="legend">上のバー：解いた問題／下のバー：覚えた問題。問題はTOEIC公式ではなくオリジナルで、レベルは目安です。</p>';
     return h;
   }
 
@@ -445,23 +479,23 @@
   // =====================================================================
   function makeQ(w, dir) {
     const pool = WORDS.filter(function (x) { return x.id !== w.id && x.ja !== w.ja && x.en !== w.en; });
-    const same = shuffle(pool.filter(function (x) { return x.pos === w.pos; }));
-    const other = shuffle(pool.filter(function (x) { return x.pos !== w.pos; }));
-    const wrong = same.concat(other).slice(0, 3);
+    // まちがいの選択肢は、同じレベル・同じ品詞のものを優先(難しさに差が出ないように)
+    function rank(x) { return (x.tier === w.tier ? 0 : 2) + (x.pos === w.pos ? 0 : 1); }
+    const wrong = shuffle(pool).sort(function (a, b) { return rank(a) - rank(b); }).slice(0, 3);
     return { w: w, dir: dir, choices: shuffle([w].concat(wrong)) };
   }
 
   function startLearn() {
-    const ws = newWords(NEW_PER_SESSION);
-    if (!ws.length) { toast('新しい単語はすべて学習済みです'); return; }
+    const ws = newWords(NEW_PER_SESSION, curLevel());
+    if (!ws.length) { toast('このレベルの新しい単語は、すべて学習済みです'); return; }
     ui.session = { type: 'learn', phase: 'cards', words: ws, idx: 0, revealed: false,
                    qs: [], qi: 0, picked: null, lastOk: false, correct: 0, lv0: levelOf(state.xp), missionNow: false };
     render();
   }
 
   function startReview() {
-    const ws = dueWords().slice(0, REVIEW_PER_SESSION);
-    if (!ws.length) { toast('今日の復習はありません'); return; }
+    const ws = dueWords(curLevel()).slice(0, REVIEW_PER_SESSION);
+    if (!ws.length) { toast('このレベルの復習はありません'); return; }
     const qs = shuffle(ws).map(function (w) {
       const c = state.cards[w.id];
       // 箱3以上の単語は、半分の確率で「意味→英単語」の問題にする
@@ -477,14 +511,15 @@
   }
 
   function startGrammar(mode) {
+    const lv = curLevel();
     let items;
     if (mode === 'review') {
-      items = dueGrammar('all').slice(0, GRAMMAR_PER_SESSION);
+      items = dueGrammar('all', lv).slice(0, GRAMMAR_PER_SESSION);
     } else {
-      items = dueGrammar(mode).slice(0, GRAMMAR_PER_SESSION);       // 復習が先
-      if (items.length < GRAMMAR_PER_SESSION) items = items.concat(newGrammar(mode, GRAMMAR_PER_SESSION - items.length));
+      items = dueGrammar(mode, lv).slice(0, GRAMMAR_PER_SESSION);   // 復習が先
+      if (items.length < GRAMMAR_PER_SESSION) items = items.concat(newGrammar(mode, GRAMMAR_PER_SESSION - items.length, lv));
     }
-    if (!items.length) { toast(mode === 'review' ? '今日の復習はありません' : 'この分野の問題はすべて解きました'); return; }
+    if (!items.length) { toast(mode === 'review' ? 'このレベルの復習はありません' : 'このレベルの問題は、すべて解きました'); return; }
     ui.session = { type: 'grammar', mode: mode, phase: 'quiz', words: [], idx: 0, revealed: false,
                    qs: shuffle(items).map(makeGQ), qi: 0, picked: null, lastOk: false, correct: 0, lv0: levelOf(state.xp), missionNow: false };
     render();
@@ -564,6 +599,7 @@
       case 'pick': pick(Number(t.dataset.i)); break;
       case 'nextq': nextQ(); break;
       case 'wd': ui.openWord = ui.openWord === t.dataset.id ? null : t.dataset.id; render(true); break;
+      case 'level': state.level = Number(t.dataset.l); save(); render(true); break;
       case 'gstart': startGrammar(t.dataset.m); break;
       case 'ack': state.notified = state.notified || {}; state.notified[t.dataset.k] = Number(t.dataset.n); save(); render(true); break;
       case 'goal': state.goal = Number(t.dataset.n); save(); render(true); break;
