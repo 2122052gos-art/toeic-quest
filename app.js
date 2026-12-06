@@ -22,7 +22,7 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.3';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.3.1';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const GRAMMAR_PER_SESSION = 10;        // 文法は1回10問
   const ADD_THRESHOLD = 0.8;             // 「覚えた」がこの割合に達したら問題追加をお知らせ
@@ -150,7 +150,7 @@
   // ---------- 挑戦レベルの選択 ----------
   function levelChips() {
     const cur = curLevel();
-    let h = '<div class="lv-row"><div class="lv-label">挑戦レベル（点数の目安）</div><div class="chips">';
+    let h = '<div class="lv-row"><div class="chips">';
     DECK.tiers.forEach(function (t) {
       // ほかのレベルに復習待ちがあれば、数字で知らせる
       const n = dueWords(t).length + dueGrammar('all', t).length;
@@ -161,8 +161,8 @@
     const v = tierStats(cur), g = levelStats(cur);
     const ready = cur < DECK.tiers[DECK.tiers.length - 1] &&
       v.total && v.master / v.total >= ADD_THRESHOLD && (!g.total || g.master / g.total >= ADD_THRESHOLD);
-    h += '<p class="lv-sum">' + cur + '点レベル：単語 ' + v.master + '/' + v.total + '・文法 ' + g.master + '/' + g.total + '（覚えた数）' +
-         (ready ? '<b class="next-lv">　次のレベルに進めます</b>' : '') + '</p></div>';
+    h += '<p class="lv-sum">挑戦中 ' + cur + '点｜覚えた数 単語 ' + v.master + '/' + v.total + '・文法 ' + g.master + '/' + g.total +
+         (ready ? '<b class="next-lv">　→ 次のレベルへ</b>' : '') + '</p></div>';
     return h;
   }
 
@@ -249,7 +249,7 @@
     const dateLabel = (dt.getMonth() + 1) + '月' + dt.getDate() + '日(' + '日月火水木金土'[dt.getDay()] + ')';
     const daysLeft = Math.max(0, daysBetween(t, GOAL_END));
 
-    let h = '<div class="date">' + dateLabel + '</div><h1 class="page-title">TOEIC Quest</h1>';
+    let h = '<div class="home-head"><h1 class="home-title">TOEIC Quest</h1><span class="date">' + dateLabel + '</span></div>';
     h += '<div class="hero">' + ringHtml(d.n, goal) + '<div class="hero-msg">' +
       (left > 0 ? '<h2>今日はあと ' + left + ' 問</h2><p>単語と文法、どちらを解いても数えられます</p>'
                 : '<h2>今日のミッション達成！</h2><p>よくがんばりました。続けて学ぶこともできます</p>') +
@@ -274,7 +274,6 @@
         mcard('acc', 'review', '', '単語を復習', due ? due + '語 待ち' : '待ちなし', !due) +
         mcard('acc', 'gstart', 'review', '文法を復習', dueG ? dueG + '問 待ち' : '待ちなし', !dueG) +
         '</div>';
-      h += '<p class="note">今後追加予定：問題集・リスニング</p>';
     } else {
       h += renderProgress();
     }
