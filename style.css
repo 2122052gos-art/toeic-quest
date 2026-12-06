@@ -272,3 +272,23 @@ body.in-session #app { padding-top: calc(var(--sat) + 10px); padding-bottom: 8px
 .more-box .wx.mine b { color: var(--red); }
 .more-box .wx i { font-style: normal; font-size: 11.5px; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: #f6dfd8; color: var(--red); }
 .more-box .pt { padding: 8px 10px; border-radius: 10px; background: var(--green-soft); color: var(--ink); font-weight: 700; }
+
+/* v1.5：ミニテスト */
+.mcard.wide { width: 100%; margin-bottom: 4px; }
+.t-intro h2 { font-size: 24px; font-weight: 800; margin: 14px 0 4px; }
+.t-intro .rules { margin: 14px 0 18px; padding-left: 20px; line-height: 1.8; font-size: 15px; }
+.tmr { display: flex; align-items: center; gap: 12px; margin: 8px 0 2px; font-weight: 800; font-size: 15px; }
+.tmr #tm-text { min-width: 74px; color: var(--ink); }
+.tmr #tm-text.low { color: var(--red); }
+.tbar { flex: 1; height: 8px; border-radius: 99px; background: var(--track); overflow: hidden; }
+.tbar i { display: block; height: 100%; background: var(--green); border-radius: 99px; transition: width .2s linear; }
+.tbar i.low { background: var(--red); }
+.t-msg { margin: 14px 0 6px; font-size: 15px; line-height: 1.6; }
+.t-row { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.t-row b.good { color: var(--green); }
+.t-row b.bad { color: var(--red); }
+.rv { margin-bottom: 12px; padding: 12px 14px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); }
+.rv .gsent { margin: 0; padding: 0; border: 0; background: none; font-size: 17px; }
+.rv .rv-me { margin-top: 8px; font-size: 14px; color: var(--sub); }
+.rv .rv-me b { color: var(--ink); }
+.rv .fb-ex { margin-top: 6px; font-size: 14px; line-height: 1.5; }

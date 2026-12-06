@@ -22,12 +22,13 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.4.1';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.5';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const LEVELS = GR.levels;              // 4段階のレベル(基礎・標準・応用・上級)
   // 単語データは旧来の点数(400〜800)で作ってあるので、4段階のレベルに対応づける
   const LV_OF_TIER = { 400: 1, 500: 2, 600: 3, 700: 4, 800: 4 };
   const GRAMMAR_PER_SESSION = 10;        // 文法は1回10問
+  const TEST_SECONDS = 30;               // ミニテスト: 1問の制限時間(秒)
   const ADD_THRESHOLD = 0.8;             // 「覚えた」がこの割合に達したら問題追加をお知らせ
 
   // ---------- 単語データを使いやすい形に ----------
@@ -69,12 +70,13 @@
   // ---------- 記録の保存・読み込み ----------
   function defaults() {
     return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true,
-             totalN: 0, totalC: 0, cards: {}, days: {}, notified: {}, level: 1 };
+             totalN: 0, totalC: 0, cards: {}, days: {}, notified: {}, level: 1, tests: [] };
   }
   // 旧版(挑戦レベルが400〜800の点数)の保存データを、1〜4のレベルに直す
   function normalize(st) {
     if (st.level >= 100) st.level = LV_OF_TIER[st.level] || 1;
     if (!(st.level >= 1 && st.level <= LEVELS.length)) st.level = 1;
+    if (!Array.isArray(st.tests)) st.tests = [];
     return st;
   }
   function load() {
@@ -96,7 +98,7 @@
   let state = load();
 
   // ---------- 画面の状態（保存はしない） ----------
-  const ui = { tab: 'home', homeTab: 'today', session: null, openWord: null };
+  const ui = { tab: 'home', homeTab: 'today', session: null, openWord: null, timer: null };
   const $app = document.getElementById('app');
 
   // ---------- ゲーム要素の計算 ----------
@@ -234,6 +236,10 @@
       b.classList.toggle('on', !ui.session && b.dataset.t === ui.tab);
     });
     window.scrollTo(0, keepScroll ? y : 0);
+    // ミニテストの問題を解いている間だけ、制限時間のタイマーを動かす
+    const s = ui.session;
+    if (s && s.type === 'test' && s.phase === 'test') { if (!ui.timer) ui.timer = setInterval(tickTest, 200); }
+    else stopTimer();
   }
 
   // ----- ホーム -----
@@ -374,6 +380,7 @@
 
   function renderSession() {
     const s = ui.session;
+    if (s.type === 'test') return s.phase === 'intro' ? renderTestIntro(s) : s.phase === 'test' ? renderTest(s) : renderTestResult(s);
     if (s.phase === 'cards') return renderCard(s);
     if (s.phase === 'quiz') return renderQuiz(s);
     return renderResult(s);
@@ -467,6 +474,7 @@
     h += '<div class="grid2">' +
          '<button class="mcard dark' + ((dueG || all.seen < all.total) ? '' : ' off') + '" data-a="gstart" data-m="all"><b>今日の' + GRAMMAR_PER_SESSION + '問</b><small>復習を優先・全分野から</small></button>' +
          '<button class="mcard acc' + (dueG ? '' : ' off') + '" data-a="gstart" data-m="review"><b>間違えた問題を復習</b><small>' + (dueG ? dueG + '問 待ち' : '待ちなし') + '</small></button></div>';
+    h += '<button class="mcard dark wide" data-a="tstart"><b>ミニテスト（制限時間つき）</b><small>LEVEL ' + lv + '・10問か20問・1問' + TEST_SECONDS + '秒・解説は最後にまとめて</small></button>';
     h += '<div class="tier-title">分野を選んで解く</div>';
     GR.topics.forEach(function (c) {
       const st = statsOf(inLv.filter(function (q) { return q.cat === c.id; }));
@@ -477,6 +485,82 @@
            '<div class="bar g"><i style="width:' + pct(st.master, st.total) + '%"></i></div></div></button>';
     });
     h += '<p class="legend">上のバー：解いた問題／下のバー：覚えた問題。問題はTOEIC公式ではなくオリジナルで、レベルは目安です。</p>';
+    return h;
+  }
+
+  // ----- ミニテスト -----
+  function testPool() { const lv = curLevel(); return GQS.filter(function (q) { return q.level === lv; }); }
+
+  function renderTestIntro(s) {
+    const lv = curLevel(), P = testPool().length;
+    const opts = [10, 20].filter(function (n) { return n <= P; });
+    if (!opts.length || P < 10) opts.splice(0, opts.length, P);
+    let h = sessionTop('ミニテスト');
+    h += '<div class="t-intro"><h2>ミニテスト</h2><p class="sub">' + esc(lvTitle(lvInfo(lv))) + ' の文法から出題します</p>' +
+         '<ul class="rules"><li>1問 ' + TEST_SECONDS + ' 秒の制限時間があります（時間切れは不正解になります）</li>' +
+         '<li>答えると、すぐ次の問題に進みます</li>' +
+         '<li>解説は、最後にまとめて見られます</li>' +
+         '<li>まちがえた問題は、自動で復習に入ります</li></ul>';
+    opts.forEach(function (n) {
+      h += '<button class="btn dark center" data-a="tgo" data-n="' + n + '">' + n + '問で始める' + (n === P && P < 10 ? '（このレベルの全問）' : '') + '</button>';
+    });
+    const last = (state.tests || [])[0];
+    if (last) {
+      const dp = last.d.split('-');
+      h += '<p class="note" style="margin-top:12px">前回：' + Number(dp[1]) + '/' + Number(dp[2]) + '　LEVEL ' + last.lv + '　' + last.c + ' / ' + last.n + '問（' + pct(last.c, last.n) + '%）</p>';
+    }
+    return h + '</div>';
+  }
+
+  function renderTest(s) {
+    const q = s.qs[s.qi], it = q.item;
+    let h = sessionTop('問題 ' + (s.qi + 1) + ' / ' + s.qs.length);
+    h += '<div class="bar a"><i style="width:' + Math.round((s.qi / s.qs.length) * 100) + '%"></i></div>';
+    h += '<div class="tmr"><span id="tm-text">あと ' + TEST_SECONDS + ' 秒</span><div class="tbar"><i id="tm-fill" style="width:100%"></i></div></div>';
+    h += '<div class="gq"><div class="label">空欄に入る最も適切なものは？</div><div class="gsent">' + esc(it.s).replace('____', '<span class="blank">______</span>') + '</div></div>';
+    h += '<div class="choices">';
+    q.choices.forEach(function (c, i) { h += '<button class="choice" data-a="tpick" data-i="' + i + '">' + esc(c) + '</button>'; });
+    return h + '</div>';
+  }
+
+  function renderTestResult(s) {
+    const n = s.qs.length, p = pct(s.correct, n), lv = s.level, lv1 = levelOf(state.xp);
+    let msg;
+    if (p >= 80) msg = lv < LEVELS.length ? 'LEVEL ' + lv + ' は安定しています。LEVEL ' + (lv + 1) + ' に進んでみましょう。' : 'LEVEL ' + lv + ' は安定しています。この調子です。';
+    else if (p >= 60) msg = 'あと少しです。まちがえた問題を見直して、もう一度挑戦しましょう。';
+    else msg = 'LEVEL ' + lv + ' をもう少し練習しましょう。解説を読んで、復習に取り組みましょう。';
+    let h = '<div class="result"><p>ミニテスト 結果</p><div class="big">' + s.correct + '<small> / ' + n + ' 問正解（' + p + '%）</small></div>' +
+            '<div class="gain">+' + (s.correct * XP_OK + XP_DONE) + ' XP（やりきりボーナス +' + XP_DONE + '）</div>';
+    if (s.mission) h += '<div class="lvup">🎉 今日のミッション達成！</div>';
+    if (lv1 > s.lv0) h += '<div class="lvup">🎉 レベルアップ！ Lv.' + lv1 + '</div>';
+    h += '<p class="t-msg">' + msg + '<br><span class="note">これは目安で、TOEICの点数の予想ではありません。</span></p></div>';
+
+    // 分野ごとの正解数
+    const by = {};
+    s.answers.forEach(function (a) { const t = a.item.cat; by[t] = by[t] || { c: 0, n: 0 }; by[t].n++; if (a.ok) by[t].c++; });
+    h += '<div class="card"><div class="tier-head"><h3>分野ごとの結果</h3></div>';
+    GR.topics.forEach(function (t) {
+      const b = by[t.id]; if (!b) return;
+      h += '<div class="t-row"><span>' + esc(t.name) + '</span><b class="' + (b.c === b.n ? 'good' : (b.c === 0 ? 'bad' : '')) + '">' + b.c + ' / ' + b.n + '</b></div>';
+    });
+    h += '</div>';
+
+    // まちがえた問題の見直し
+    const wrong = s.answers.filter(function (a) { return !a.ok; });
+    if (wrong.length) {
+      h += '<div class="tier-title">見直し（まちがえた ' + wrong.length + ' 問・復習に入りました）</div>';
+      s.answers.forEach(function (a, i) {
+        if (a.ok) return;
+        const it = a.item;
+        h += '<div class="rv"><div class="gsent">' + esc(it.s).replace('____', '<span class="fill">' + esc(it.ans) + '</span>') + '<div class="gja">' + esc(it.ja) + '</div></div>' +
+             '<div class="rv-me">あなたの答え：<b>' + (a.picked === null ? '時間切れ' : esc(a.picked)) + '</b>　正解：<b>' + esc(it.ans) + '</b></div>' +
+             '<div class="fb-ex">' + esc(it.why) + ' <button class="more" data-a="tres" data-i="' + i + '">' + (s.openRes === i ? 'とじる ▲' : 'くわしく ▼') + '</button></div>' +
+             (s.openRes === i ? explainHtml(it, a.picked) : '') + '</div>';
+      });
+    }
+    h += '<div style="margin-top:18px"><button class="btn primary" data-a="tstart"><span>もう一度ミニテスト</span><span class="go">›</span></button>' +
+         '<button class="btn line" data-a="tab" data-tab="grammar"><span>文法の画面に戻る</span><span class="go">›</span></button>' +
+         '<button class="btn line" data-a="home"><span>ホームに戻る</span><span class="go">›</span></button></div>';
     return h;
   }
 
@@ -550,6 +634,51 @@
     render();
   }
 
+  // ----- ミニテストの進行 -----
+  function stopTimer() { if (ui.timer) { clearInterval(ui.timer); ui.timer = null; } }
+
+  function tickTest() {
+    const s = ui.session;
+    if (!s || s.type !== 'test' || s.phase !== 'test') { stopTimer(); return; }
+    const ms = s.deadline - Date.now(), sec = Math.max(0, Math.ceil(ms / 1000));
+    const tx = document.getElementById('tm-text'), fl = document.getElementById('tm-fill');
+    if (tx) { tx.textContent = 'あと ' + sec + ' 秒'; tx.classList.toggle('low', sec <= 10); }
+    if (fl) { fl.style.width = Math.max(0, ms / (TEST_SECONDS * 1000) * 100) + '%'; fl.classList.toggle('low', sec <= 10); }
+    if (ms <= 0) answerTest(null);      // 時間切れ：不正解にして次へ
+  }
+
+  function startTestIntro() {
+    ui.session = { type: 'test', phase: 'intro', correct: 0, answers: [] };
+    render();
+  }
+
+  function startTest(n) {
+    const items = shuffle(testPool()).slice(0, n);
+    if (!items.length) { toast('このレベルの問題がありません'); return; }
+    ui.session = { type: 'test', phase: 'test', level: curLevel(), qs: items.map(makeGQ), qi: 0, answers: [], correct: 0,
+                   lv0: levelOf(state.xp), missionNow: false, mission: false, openRes: null, deadline: Date.now() + TEST_SECONDS * 1000 };
+    render();
+  }
+
+  // i は選んだ選択肢の番号。null なら時間切れ
+  function answerTest(i) {
+    const s = ui.session;
+    if (!s || s.type !== 'test' || s.phase !== 'test') return;
+    const q = s.qs[s.qi], it = q.item;
+    const picked = i === null ? null : q.choices[i];
+    const ok = picked === it.ans;
+    s.missionNow = false;
+    record(it.id, ok, s);
+    if (s.missionNow) s.mission = true;
+    s.answers.push({ item: it, picked: picked, ok: ok });
+    if (s.qi < s.qs.length - 1) { s.qi++; s.deadline = Date.now() + TEST_SECONDS * 1000; render(); }
+    else {
+      state.xp += XP_DONE;
+      state.tests = [{ d: today(), lv: s.level, n: s.qs.length, c: s.correct }].concat(state.tests || []).slice(0, 20);
+      save(); s.phase = 'result'; render();
+    }
+  }
+
   function nextCard() {
     const s = ui.session;
     if (s.idx < s.words.length - 1) { s.idx++; s.revealed = false; }
@@ -560,14 +689,8 @@
     render();
   }
 
-  function pick(i) {
-    const s = ui.session;
-    if (!s || s.phase !== 'quiz' || s.picked !== null) return;
-    const q = s.qs[s.qi];
-    const id = q.g ? q.item.id : q.w.id;      // 文法か単語かで、記録のキーを切りかえる
-    const ok = q.g ? q.choices[i] === q.item.ans : q.choices[i].id === q.w.id;
-    s.picked = i; s.lastOk = ok; s.missionNow = false; s.openExp = false;
-
+  // 1問ぶんの結果を記録する(問題ごとの箱・今日の記録・経験値・ミッション判定)
+  function record(id, ok, s) {
     // 問題ごとの箱を更新
     const t = today();
     const c = state.cards[id] || { box: 1, due: t, ok: 0, ng: 0 };
@@ -587,6 +710,17 @@
       s.missionNow = true;
     }
     save();
+  }
+
+  function pick(i) {
+    const s = ui.session;
+    if (!s || s.phase !== 'quiz' || s.picked !== null) return;
+    const q = s.qs[s.qi];
+    const id = q.g ? q.item.id : q.w.id;      // 文法か単語かで、記録のキーを切りかえる
+    const ok = q.g ? q.choices[i] === q.item.ans : q.choices[i].id === q.w.id;
+    s.picked = i; s.lastOk = ok; s.missionNow = false; s.openExp = false;
+
+    record(id, ok, s);
     if (state.voice) speak(q.g ? q.item.s.replace('____', q.item.ans) : q.w.en);
     render(true);
   }
@@ -616,12 +750,16 @@
       case 'review': startReview(); break;
       case 'home': ui.session = null; ui.tab = 'home'; ui.homeTab = 'today'; render(); break;
       case 'quit':
-        if (ui.session.phase === 'result' || confirm('学習をやめますか？\n（答えた問題の記録は残ります）')) { ui.session = null; render(); }
+        if (ui.session.phase === 'result' || ui.session.phase === 'intro' || confirm('学習をやめますか？\n（答えた問題の記録は残ります）')) { ui.session = null; render(); }
         break;
       case 'reveal': ui.session.revealed = true; render(true); break;
       case 'speak': e.stopPropagation(); speak(t.dataset.t); break;
       case 'nextcard': nextCard(); break;
       case 'pick': pick(Number(t.dataset.i)); break;
+      case 'tstart': startTestIntro(); break;
+      case 'tgo': startTest(Number(t.dataset.n)); break;
+      case 'tpick': answerTest(Number(t.dataset.i)); break;
+      case 'tres': ui.session.openRes = ui.session.openRes === Number(t.dataset.i) ? null : Number(t.dataset.i); render(true); break;
       case 'exp':
         ui.session.openExp = !ui.session.openExp; render(true);
         // 開いたときは、解説の内容が見えるところまで自動でスクロールする

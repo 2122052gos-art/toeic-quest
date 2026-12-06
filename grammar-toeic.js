@@ -684,7 +684,7 @@ window.GRAMMAR = {
       why: "MBA は「エム」と母音の音で始まるので an を使います。(つづりは M で子音ですが、発音で決まります。)",
       point: "a / an は、つづりでなく発音で決める。MBA, FAQ, X-ray は an。",
       ja: "アベさんは、カナダの大学でMBA(経営学修士)を取得しました。" },
-    { id: "grammar:066", topic: "art", lv: 3,
+    { id: "grammar:066", topic: "art", lv: 2,
       s: "It was such ____ successful event that we plan to hold it again next year.", ans: "a",
       wrong: [
         ["an", "successful は子音の音(サ)で始まるので、an ではなく a です。"],
@@ -694,17 +694,17 @@ window.GRAMMAR = {
       why: "such のあとは a / an + 形容詞 + 名詞 の順になります。successful は子音の音で始まるので a です。",
       point: "such a + 形容詞 + 名詞(「とても〜な…」)。",
       ja: "それはとても成功したイベントだったので、来年もまた開催するつもりです。" },
-    { id: "grammar:067", topic: "art", lv: 3,
-      s: "The training session starts in half ____ hour.", ans: "an",
+    { id: "grammar:067", topic: "art", lv: 1,
+      s: "What ____ great opportunity this is for our team!", ans: "a",
       wrong: [
-        ["a", "hour は h を発音せず母音の音で始まるので、a ではなく an です。"],
-        ["another", "another は「もうひとつの」という意味で、half のあとに置く言い方がありません。"],
-        ["every", "every は「毎〜」の意味で、「30分」という言い方とは関係がありません。"]
+        ["an", "great は子音の音(グ)で始まるので、an ではなく a を使います。"],
+        ["the", "「なんて〜な…だ」という感嘆の文は What a + 形容詞 + 名詞 の形で、the は使いません。"],
+        ["any", "any は What のあとに置く形がなく、「なんて〜な」の意味になりません。"]
       ],
-      why: "「30分」は half an hour と言います。hour は母音の音で始まるので an です。",
-      point: "half an hour ＝「30分」。hour は母音の音なので an。",
-      ja: "研修は30分後に始まります。" },
-    { id: "grammar:068", topic: "art", lv: 3,
+      why: "「なんて〜な…だ」という感嘆の文は What a / an + 形容詞 + 名詞 の形です。great は子音の音で始まるので a です。",
+      point: "What a + 形容詞 + 名詞！＝「なんて〜な…だ」。a / an は次の語の音で決まる。",
+      ja: "これは私たちのチームにとって、なんて素晴らしい機会でしょう。" },
+    { id: "grammar:068", topic: "art", lv: 2,
       s: "Ms. Cruz is by far ____ most experienced member of the team.", ans: "the",
       wrong: [
         ["a", "by far(はるかに)のあとの「最も〜」という最上級には、a ではなく the を付けます。"],
@@ -759,7 +759,7 @@ window.GRAMMAR = {
       wrong: [
         ["advices", "advice は数えられない名詞で、複数形にしません。"],
         ["advise", "動詞(助言する)です。useful のあとには名詞が必要です。advice(名詞)とつづりが似ているので注意しましょう。"],
-        ["advising", "advise の -ing の形(助言すること)で、useful のあとの名詞としては意味が合いません。"]
+        ["advised", "advise(助言する)の過去形・過去分詞で、「助言した」「助言された」という動詞の形です。useful のあとには名詞が必要です。"]
       ],
       why: "advice(助言)は数えられない名詞です。useful advice の形で使います。動詞は advise です。",
       point: "名詞は advice(ス)、動詞は advise(ズ)。",
@@ -874,7 +874,7 @@ window.GRAMMAR = {
       why: "Several のあとは複数形で、動詞も were になっています。documents が入ります。",
       point: "several / a few / both のあとは複数形。",
       ja: "会議のあと、机の上に何枚かの書類が置き忘れられていました。" },
-    { id: "grammar:085", topic: "plu", lv: 4,
+    { id: "grammar:085", topic: "plu", lv: 3,
       s: "The two ____ produced different results.", ans: "analyses",
       wrong: [
         ["analysis", "two のあとには複数形が必要です。analysis は単数形です。"],
@@ -884,7 +884,7 @@ window.GRAMMAR = {
       why: "analysis(分析)の複数形は analyses です。-is で終わる語は、複数形で -es になります。",
       point: "特別な複数形：analysis → analyses、crisis → crises。",
       ja: "2つの分析は、異なる結果を出しました。" },
-    { id: "grammar:086", topic: "plu", lv: 4,
+    { id: "grammar:086", topic: "plu", lv: 2,
       s: "The conference includes a three-____ workshop on marketing.", ans: "day",
       wrong: [
         ["days", "ハイフンでつないで名詞を説明するとき、day は単数形のままにします。three-days とは言いません。"],
@@ -901,10 +901,10 @@ window.GRAMMAR = {
         ["many", "many は数えられる名詞(複数形)に使います。time には使えません。"],
         ["a number of", "a number of は複数形の名詞に使います。time は数えられないので合いません。"]
       ],
-      why: "time(時間)は数えられない名詞です。数えられない名詞の「ほとんどない」は little です。",
-      point: "little + 数えられない名詞(ほとんどない) / few + 複数名詞(ほとんどない)。",
+      why: "time(時間)は数えられない名詞なので little です。little time は「ほとんどない」、a little time なら「少しある」という意味です。",
+      point: "little / few は「ほとんどない」(否定的)、a little / a few は「少しある」(肯定的)。little は数えられない名詞(time, money)、few は数えられる複数名詞(seats, people)に使う。",
       ja: "残り時間がほとんどないので、急いで終えてください。" },
-    { id: "grammar:088", topic: "qty", lv: 3,
+    { id: "grammar:088", topic: "qty", lv: 2,
       s: "____ of the participants completed the survey.", ans: "Most",
       wrong: [
         ["Much", "Much は数えられない名詞に使います。participants は複数形で、数えられます。"],
@@ -914,15 +914,15 @@ window.GRAMMAR = {
       why: "Most of ～ で「～のほとんど」です。participants(参加者)のような数えられる複数形にも使えます。",
       point: "most of / all of / some of + the + 名詞。almost は all や every と一緒に使う。",
       ja: "参加者のほとんどがアンケートに答えました。" },
-    { id: "grammar:089", topic: "qty", lv: 4,
+    { id: "grammar:089", topic: "qty", lv: 3,
       s: "A number of applicants ____ interviewed on Monday.", ans: "were",
       wrong: [
         ["was", "A number of ～ は「たくさんの～」で、複数扱いです。was は単数用なので合いません。"],
         ["has been", "has been は単数用の形です。A number of ～ は複数扱いなので合いません。"],
         ["is", "is は単数用の形です。A number of ～ は複数扱いなので合いません。"]
       ],
-      why: "A number of + 複数名詞 は「たくさんの～」で複数扱いです。動詞は were になります。",
-      point: "a number of(たくさんの)は複数扱い、the number of(～の数)は単数扱い。",
+      why: "A number of + 複数名詞 は「たくさんの～」で複数扱いなので were です。were interviewed は「面接された」という受け身(be動詞 + 過去分詞)です。",
+      point: "a number of(たくさんの)は複数扱い、the number of(～の数)は単数扱い。受け身は be動詞 + 過去分詞(were interviewed)。",
       ja: "月曜日に、多数の応募者が面接を受けました。" },
     { id: "grammar:090", topic: "qty", lv: 2,
       s: "Only a ____ of the seats were still available.", ans: "few",
@@ -931,8 +931,8 @@ window.GRAMMAR = {
         ["much", "much は数えられない名詞に使い、「a much of」という形はありません。"],
         ["least", "least は「最も少ない」という意味で、「a least of」という形はありません。"]
       ],
-      why: "a few of ～ で「～のうちのいくつか」です。seats(座席)は数えられる複数形なので few を使います。",
-      point: "a few + 複数名詞 / a little + 数えられない名詞(「少しある」)。",
+      why: "a few of ～ で「～のうちのいくつか」です。Only a few は「ほんの少ししかない」という意味です。seats は数えられる複数形なので few を使います。",
+      point: "a few は「少しある」、a のない few は「ほとんどない」。only a few は「ほんの少しだけ」と少なさを強める。数えられる名詞に使う(数えられない名詞は a little)。",
       ja: "座席は、ほんの数席だけが空いていました。" }
   ]
 };
