@@ -941,7 +941,7 @@ window.GRAMMAR = {
         ["finishing", "finishing だけでは動詞の働きをしません。is finishing のように be動詞が必要です。"],
         ["to finish", "to finish は動詞の代わりにはなりません。文に動詞(述語)が必要です。"]
       ],
-      why: "already(もう)は「もう〜してしまった」という意味で、現在完了(has + 過去分詞)とよく使います。",
+      why: "already は現在完了とよく使われる言葉です。ただし、文脈によっては過去形と一緒に使われることもあります。ここは「もう終えた」という今の状態なので、現在完了(has + 過去分詞)が自然です。",
       point: "現在完了 = have / has + 過去分詞。already, yet, just と相性がよい。",
       ja: "Evans さんは月次報告書をすでに仕上げました。" },
     { id: "grammar:092", topic: "tense", lv: 2,
@@ -964,7 +964,7 @@ window.GRAMMAR = {
       why: "「着いた」という過去より前に、すでに「出発していた」ので、過去完了(had + 過去分詞)を使います。",
       point: "過去のある時点より前のこと → 過去完了(had + 過去分詞)。",
       ja: "私たちが駅に着いたときには、電車はすでに出発していました。" },
-    { id: "grammar:094", topic: "tense", lv: 3,
+    { id: "grammar:094", topic: "tense", lv: 2,
       s: "At this time tomorrow, I ____ to Singapore.", ans: "will be flying",
       wrong: [
         ["was flying", "was flying は過去の「飛んでいた」です。tomorrow(明日)は未来なので合いません。"],
@@ -1091,8 +1091,8 @@ window.GRAMMAR = {
         ["opening", "plan は -ing の形を続けません。plan to + 動詞のもとの形です。"],
         ["opened", "opened は過去形・過去分詞です。plan の後ろには to + 動詞のもとの形を使います。"]
       ],
-      why: "plan(計画する)は、to + 動詞のもとの形を続けます。これからのことを表す動詞は to が合います。",
-      point: "plan / decide / hope / want + to + 動詞のもとの形。",
+      why: "plan は、後ろに to + 動詞の原形を続ける動詞です。plan to open で「開く予定だ」となります。",
+      point: "plan / decide / hope / want + to + 動詞の原形。続ける形は動詞ごとに決まっている。",
       ja: "その会社は大阪に新しい支店を開く予定です。" },
     { id: "grammar:107", topic: "inf", lv: 2,
       s: "Ms. Reed enjoys ____ with international clients.", ans: "working",
@@ -1141,8 +1141,8 @@ window.GRAMMAR = {
         ["following", "It is essential の後ろに -ing の形を置く形は、ここでは合いません。to + 動詞のもとの形を使います。"],
         ["followed", "followed は過去形・過去分詞です。It is essential の後ろには合いません。"]
       ],
-      why: "It is essential(大切だ)の後ろには、「〜することが」を表す to + 動詞のもとの形が来ます。It は後ろの to follow を指します。",
-      point: "It is + 形容詞 + to + 動詞のもとの形 = 〜することは…だ。",
+      why: "It is essential の It は形式主語です。実際に「何が不可欠なのか」を表すのは、後ろの to follow all safety rules です。",
+      point: "It is + 形容詞 + to + 動詞の原形 = 〜することは…だ。この形では It を形式主語、to 不定詞を真主語と呼ぶ。",
       ja: "工場では、すべての安全規則に従うことが不可欠です。" },
     { id: "grammar:112", topic: "inf", lv: 3,
       s: "The old printer is not worth ____ any more.", ans: "repairing",
@@ -1207,12 +1207,12 @@ window.GRAMMAR = {
     { id: "grammar:118", topic: "part", lv: 3,
       s: "While ____ the report, I noticed several errors.", ans: "reviewing",
       wrong: [
-        ["reviewed", "While の後ろの reviewed は、「確認された」という受け身の意味になります。「私が確認している」には合いません。"],
+        ["reviewed", "この文では I が確認する側なので、能動の意味を表す reviewing が適切です。reviewed は「確認された」側を表します。"],
         ["review", "While の後ろに動詞のもとの形だけを置く形は誤りです。-ing の形が必要です。"],
         ["to review", "While の後ろに to + 動詞は置けません。-ing の形にします。"]
       ],
-      why: "「報告書を確認している間に」は、while の後ろに -ing の形を置いて表します。主語 I が「確認する」側です。",
-      point: "while / when / before + -ing = 〜している間に / 〜するときに。",
+      why: "主節の主語 I と、報告書を確認する人が同じです。while I was reviewing the report の「I was」を省略して、while reviewing the report とできます。",
+      point: "主節と主語が同じ場合、接続詞 + 主語 + be動詞を省略して、while + -ing などの形にできることがある。",
       ja: "報告書を確認している間に、私はいくつか誤りに気づきました。" },
     { id: "grammar:119", topic: "part", lv: 3,
       s: "____ to improve her sales, Ms. Tanaka enrolled in a course.", ans: "Hoping",
@@ -1225,14 +1225,314 @@ window.GRAMMAR = {
       point: "分詞構文(-ing)は理由などを表せる。",
       ja: "売上を伸ばしたいと考え、Tanaka さんは講座に申し込みました。" },
     { id: "grammar:120", topic: "part", lv: 4,
-      s: "____ the position for five years, Ms. Wu knows the clients well.", ans: "Having held",
+      s: "____ the training, Ms. Wu is now qualified to manage the team.", ans: "Having completed",
       wrong: [
-        ["Held", "Held は過去分詞で、「保たれた」という受け身の意味です。Ms. Wu が「務めた」側なので合いません。"],
-        ["Being held", "Being held は「保たれている」という受け身の形で、意味が合いません。"],
-        ["Holds", "Holds は 3人称単数の現在形です。文の前に置く形としては誤りです。"]
+        ["Completed", "Completed は過去分詞で「完了された」という受け身です。Ms. Wu は研修を修了した側なので合いません。"],
+        ["Being completed", "Being completed は「完了されている」という受け身で、意味が合いません。"],
+        ["Completes", "Completes は 3人称単数の現在形です。文の前に置いて「〜して」を表す形としては誤りです。"]
       ],
-      why: "「5年間務めてきた」ことが、顧客をよく知っている理由です。それより前のことは Having + 過去分詞で表します。",
-      point: "「それより前のこと」→ Having + 過去分詞。",
-      ja: "5年間その職を務めてきたので、Wu さんは顧客をよく知っています。" }
+      why: "「今、資格がある」より前に研修を修了しています。主節より前に完了したことは Having + 過去分詞で表します。",
+      point: "完了形の分詞構文は、主節より前に完了した動作を表す。(Having + 過去分詞)",
+      ja: "必要な研修を修了したため、Wu さんは現在チームを管理する資格を持っています。" },
+    { id: "grammar:121", topic: "comp", lv: 1,
+      s: "This laptop is ____ than the old one.", ans: "lighter",
+      wrong: [
+        ["light", "than(〜より)があるので、比べる形(比較級)が必要です。light のままでは「より軽い」になりません。"],
+        ["lightest", "lightest は最上級で「いちばん軽い」です。than を使う比べ方には合いません。"],
+        ["the lighter", "than を使う比べ方では、lighter の前に the は付けません。"]
+      ],
+      why: "than(〜より)があるときは、2つを比べる形(比較級)にします。短い語は -er を付けて lighter です。",
+      point: "〜 + than = 比較級(短い語は -er、長い語は more + 原形)。",
+      ja: "このノートパソコンは、古いものより軽いです。" },
+    { id: "grammar:122", topic: "comp", lv: 2,
+      s: "Of the three plans, Plan B is by far the ____ expensive.", ans: "least",
+      wrong: [
+        ["lesser", "lesser は「小さいほうの」という別の意味の形容詞で、expensive の前には置けません。"],
+        ["little", "little を the little expensive の形では使えません。「いちばん〜でない」は least を使います。"],
+        ["lessen", "lessen は「減らす」という動詞です。expensive の前には置けません。"]
+      ],
+      why: "3つの中で「いちばん高くない」と言うときは、the least + 形容詞を使います。least は little の最上級です。",
+      point: "the least + 形容詞 = いちばん〜でない。the most + 形容詞 = いちばん〜。",
+      ja: "3つの案のうち、B案が断然いちばん安いです。" },
+    { id: "grammar:123", topic: "comp", lv: 2,
+      s: "The new model is ____ more reliable than the previous one.", ans: "much",
+      wrong: [
+        ["very", "very は more reliable のような比較級を強めることができません。"],
+        ["so", "so は more reliable のような比較級を強めることができません。"],
+        ["too", "too は more reliable のような比較級を強めることができません。"]
+      ],
+      why: "「ずっと〜」と比較級を強めるときは、much / far / even / still を使います。very は比較級の前には置けません。",
+      point: "比較級を強める言葉: much, far, even, still(very は不可)。",
+      ja: "新モデルは、前のモデルよりずっと信頼できます。" },
+    { id: "grammar:124", topic: "comp", lv: 1,
+      s: "Our sales this year are higher ____ last year.", ans: "than",
+      wrong: [
+        ["that", "that は「比べる相手」を導く言葉ではありません。higher の後ろは than です。"],
+        ["as", "as は as 〜 as の形で使います。higher(比較級)の後ろには than が必要です。"],
+        ["from", "from は「〜から」という意味で、比べる相手を表す言葉ではありません。"]
+      ],
+      why: "higher のような比較級の後ろには、比べる相手を導く than が来ます。",
+      point: "比較級 + than = 〜より…。",
+      ja: "今年の売上は昨年より高いです。" },
+    { id: "grammar:125", topic: "comp", lv: 2,
+      s: "The new office is not ____ spacious as the old one.", ans: "as",
+      wrong: [
+        ["than", "not 〜 than という形はありません。「同じくらい〜でない」は not as 〜 as です。"],
+        ["more", "more spacious の後ろには than が来ます。後ろが as なので合いません。"],
+        ["much", "much spacious という形はありません。ここは not as 〜 as の形です。"]
+      ],
+      why: "「〜ほど…ではない」は not as + 形容詞 + as で表します。後ろに as があるので、前も as です。",
+      point: "as + 形容詞 + as = 〜と同じくらい…。not as 〜 as = 〜ほど…ではない。",
+      ja: "新しい事務所は、古い事務所ほど広くありません。" },
+    { id: "grammar:126", topic: "comp", lv: 3,
+      s: "The more you practice, the ____ you become.", ans: "better",
+      wrong: [
+        ["best", "best は最上級で「いちばん」です。the + 比較級, the + 比較級 の形には合いません。"],
+        ["good", "good は原級です。the + 比較級 の形にするので、good のままでは合いません。"],
+        ["well", "well は原級です。「上手になる」の意味では、比較級 better が必要です。"]
+      ],
+      why: "「〜すればするほど…」は、the + 比較級, the + 比較級 の形です。前が the more なので、後ろも比較級 the better にします。",
+      point: "the + 比較級, the + 比較級 = 〜すればするほど…。",
+      ja: "練習すればするほど、上達します。" },
+    { id: "grammar:127", topic: "comp", lv: 3,
+      s: "Our new warehouse is twice as ____ as the old one.", ans: "large",
+      wrong: [
+        ["larger", "as 〜 as の間には、比較級ではなく原級(large)を入れます。"],
+        ["largest", "as 〜 as の間に最上級は入りません。原級の large です。"],
+        ["more large", "as 〜 as の間に more は入りません。原級の large を使います。"]
+      ],
+      why: "「〜の2倍…」は twice as + 原級 + as の形です。as 〜 as の間は、形容詞をそのままの形(原級)にします。",
+      point: "twice as + 原級 + as = 〜の2倍…。as 〜 as の間は原級。",
+      ja: "新しい倉庫は、古いものの2倍の広さです。" },
+    { id: "grammar:128", topic: "comp", lv: 3,
+      s: "Our new design is far superior ____ the old one.", ans: "to",
+      wrong: [
+        ["than", "superior は than ではなく to を使います。(superior to 〜 = 〜より優れている)"],
+        ["as", "as は superior の後ろに使いません。superior の後ろは to です。"],
+        ["from", "from は superior の後ろに使いません。superior の後ろは to です。"]
+      ],
+      why: "superior(優れている)や inferior(劣っている)は、比べる相手の前に than ではなく to を使います。",
+      point: "superior to 〜 / inferior to 〜 / prefer A to B は than ではなく to。",
+      ja: "新しいデザインは、古いものよりはるかに優れています。" },
+    { id: "grammar:129", topic: "conj", lv: 2,
+      s: "The product is expensive. ____, it is very durable.", ans: "However",
+      wrong: [
+        ["Because", "Because は文と文をつなぐ言葉で、文頭でカンマの後ろに文を続ける形にはなりません。意味も合いません。"],
+        ["Although", "Although の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"],
+        ["Unless", "Unless の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"]
+      ],
+      why: "前の文は「高い」、後ろの文は「とても丈夫」と反対の内容です。「しかし」と文をつなぐ副詞の However を使います。",
+      point: "However, 〜 = しかし〜。前の文との関係を示す副詞。",
+      ja: "その製品は高価です。しかし、とても丈夫です。" },
+    { id: "grammar:130", topic: "conj", lv: 3,
+      s: "We must reduce costs. ____, the company may not survive.", ans: "Otherwise",
+      wrong: [
+        ["Although", "Although の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"],
+        ["Because", "Because の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"],
+        ["Unless", "Unless の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"]
+      ],
+      why: "「そうしなければ」という意味で、前の文を受けて文をつなぐ副詞は Otherwise です。",
+      point: "Otherwise, 〜 = そうしなければ〜。",
+      ja: "私たちは経費を減らさなければなりません。そうしなければ、会社は存続できないかもしれません。" },
+    { id: "grammar:131", topic: "conj", lv: 3,
+      s: "Please speak clearly ____ everyone can hear you.", ans: "so that",
+      wrong: [
+        ["so as", "so as の後ろには、to + 動詞の原形が続きます。everyone can hear のような文は続きません。"],
+        ["in order", "in order の後ろには、to + 動詞の原形が続きます。文は続きません。"],
+        ["because of", "because of の後ろには名詞が来ます。everyone can hear のような文は続きません。"]
+      ],
+      why: "「〜するように」と目的を表し、後ろに文(主語 + 動詞)を続けられるのは so that です。",
+      point: "so that + 主語 + 動詞 = 〜するように。so as to / in order to + 動詞の原形。",
+      ja: "みんなに聞こえるように、はっきり話してください。" },
+    { id: "grammar:132", topic: "conj", lv: 2,
+      s: "The software is not only fast ____ also easy to use.", ans: "but",
+      wrong: [
+        ["so", "not only の後ろは so ではなく but also の形で使います。"],
+        ["or", "not only の後ろは or ではなく but also の形で使います。"],
+        ["than", "than は比べるときの言葉です。not only 〜 but also の形には合いません。"]
+      ],
+      why: "not only A but also B で「A だけでなく B も」という意味です。決まった組み合わせで覚えます。",
+      point: "not only A but also B = A だけでなく B も。",
+      ja: "そのソフトは速いだけでなく、使いやすくもあります。" },
+    { id: "grammar:133", topic: "conj", lv: 3,
+      s: "Please bring an umbrella ____ it rains.", ans: "in case",
+      wrong: [
+        ["in case of", "in case of の後ろには名詞が来ます。it rains のような文は続きません。"],
+        ["because of", "because of の後ろには名詞が来ます。it rains のような文は続きません。"],
+        ["instead of", "instead of の後ろには名詞か -ing の形が来ます。文は続きません。"]
+      ],
+      why: "「雨が降るといけないから」と、備えを表すのは in case です。後ろには文(it rains)が続きます。",
+      point: "in case + 文 = 〜といけないから。in case of + 名詞 = 〜の場合には。",
+      ja: "雨が降るといけないので、傘を持ってきてください。" },
+    { id: "grammar:134", topic: "conj", lv: 1,
+      s: "Both Ms. Ito ____ Mr. Lee attended the workshop.", ans: "and",
+      wrong: [
+        ["or", "both は or ではなく and と組み合わせて使います。"],
+        ["nor", "nor は neither と組み合わせて使います。both とは使いません。"],
+        ["but", "both は but ではなく and と組み合わせて使います。"]
+      ],
+      why: "both A and B で「A も B も両方」という意味です。決まった組み合わせです。",
+      point: "both A and B = A も B も両方。",
+      ja: "Ito さんも Lee さんも、そのワークショップに出席しました。" },
+    { id: "grammar:135", topic: "conj", lv: 2,
+      s: "The shipment has ____ arrived, so you can pick it up.", ans: "just",
+      wrong: [
+        ["yet", "yet は否定文や疑問文で使います。肯定の文に has yet arrived とは言いません。"],
+        ["ever", "ever は「今までに」という意味で、「ちょうど届いた」という意味にはなりません。"],
+        ["still", "still は「まだ〜している」という意味です。has still arrived という形では使いません。"]
+      ],
+      why: "has と過去分詞の間に入れて、「ちょうど〜したところ」を表す副詞は just です。",
+      point: "has just + 過去分詞 = ちょうど〜したところ。",
+      ja: "荷物はちょうど届いたので、受け取れます。" },
+    { id: "grammar:136", topic: "conj", lv: 3,
+      s: "The instructions were ____ clear that no one had any questions.", ans: "so",
+      wrong: [
+        ["such", "such は名詞の前に付く言葉です。clear(形容詞)の前には so を使います。"],
+        ["too", "too は「〜すぎる」という意味で、that 以下の「とても〜なので…」にはなりません。"],
+        ["enough", "enough は形容詞の後ろに置きます。clear の前には置きません。"]
+      ],
+      why: "「とても〜なので…」は、so + 形容詞 + that + 文 の形です。clear は形容詞なので so を使います。",
+      point: "so + 形容詞 + that 〜 = とても…なので〜。such + 名詞 + that 〜。",
+      ja: "説明がとても分かりやすかったので、だれも質問がありませんでした。" },
+    { id: "grammar:137", topic: "agr", lv: 1,
+      s: "The manager ____ the report every Friday.", ans: "reviews",
+      wrong: [
+        ["review", "主語 The manager は1人(単数)です。現在形では動詞に s を付けて reviews にします。"],
+        ["reviewing", "reviewing だけでは動詞になりません。be動詞が必要です。"],
+        ["have reviewed", "主語 The manager は単数なので have は合いません。また every Friday は習慣を表します。"]
+      ],
+      why: "主語 The manager は1人(単数)で、every Friday(毎週金曜)は習慣です。現在形の動詞に s を付けて reviews にします。",
+      point: "主語が単数(he / she / it など)の現在形 → 動詞に s。",
+      ja: "マネージャーは毎週金曜日に報告書を確認します。" },
+    { id: "grammar:138", topic: "agr", lv: 2,
+      s: "A list of new products ____ attached to this e-mail.", ans: "is",
+      wrong: [
+        ["are", "主語は A list(1つ)です。of new products は list を説明しているだけなので、be動詞は is です。"],
+        ["were", "主語は A list(単数)なので were は合いません。"],
+        ["have been", "主語は A list(単数)なので have been は合いません。"]
+      ],
+      why: "主語は A list(リスト1つ)です。of new products は後ろからの説明で、動詞の形は list に合わせます。単数なので is です。",
+      point: "動詞は、名詞 + of 〜 の「名詞」(主語の中心)に合わせる。",
+      ja: "新製品のリストが、このメールに添付されています。" },
+    { id: "grammar:139", topic: "agr", lv: 2,
+      s: "There ____ several errors in the invoice.", ans: "are",
+      wrong: [
+        ["is", "errors は複数なので、be動詞は is ではなく are です。There is / are の後ろの名詞に合わせます。"],
+        ["was", "errors は複数で、was は単数用です。"],
+        ["has", "There has という形はありません。There is / are を使います。"]
+      ],
+      why: "There is / are の後ろの名詞が、本当の主語です。errors は複数なので are を使います。",
+      point: "There + be動詞 + 名詞 → be動詞は後ろの名詞に合わせる。",
+      ja: "請求書にはいくつか間違いがあります。" },
+    { id: "grammar:140", topic: "agr", lv: 3,
+      s: "Neither the director nor the managers ____ the new plan.", ans: "support",
+      wrong: [
+        ["supports", "近いほうの managers は複数なので、s の付く supports は合いません。"],
+        ["supporting", "supporting だけでは動詞になりません。"],
+        ["has supported", "has は単数用です。近いほうの managers は複数なので合いません。"]
+      ],
+      why: "neither A nor B は、動詞に近いほうの名詞に合わせます。近いのは複数の the managers なので support です。",
+      point: "neither A nor B / either A or B → 動詞は近いほうの名詞に合わせる。",
+      ja: "部長もマネージャーたちも、新しい計画を支持していません。" },
+    { id: "grammar:141", topic: "agr", lv: 3,
+      s: "The number of applicants ____ increased this year.", ans: "has",
+      wrong: [
+        ["have", "The number of 〜 は「〜の数」という意味で、主語は number(単数)です。have は合いません。"],
+        ["are", "主語は number(単数)なので are は合いません。"],
+        ["were", "主語は number(単数)で、were は複数・過去の形です。this year とも合いません。"]
+      ],
+      why: "The number of 〜 の主語は「数(number)」です。単数なので、has increased(現在完了)にします。",
+      point: "The number of 〜 = 〜の数 → 単数扱い。A number of 〜 = たくさんの〜 → 複数扱い。",
+      ja: "応募者の数は、今年増えました。" },
+    { id: "grammar:142", topic: "agr", lv: 4,
+      s: "Mr. Ito, along with his team members, ____ attending the conference.", ans: "is",
+      wrong: [
+        ["are", "along with 〜 は主語を増やしません。主語は Mr. Ito(1人)なので、are は合いません。"],
+        ["were", "主語は Mr. Ito(単数)なので、複数用の were は合いません。"],
+        ["have", "have attending という形はありません。主語が単数なので is です。"]
+      ],
+      why: "along with 〜(〜といっしょに)は、あとから付け足す言い方で、主語を複数にしません。主語は Mr. Ito 1人なので is です。",
+      point: "along with / as well as / together with 〜 は、動詞を最初の主語に合わせる。",
+      ja: "Ito さんは、チームメンバーとともに会議に出席します。" },
+    { id: "grammar:143", topic: "rel", lv: 3,
+      s: "Please check ____ is written in the contract.", ans: "what",
+      wrong: [
+        ["that", "that の前には、説明される名詞(先行詞)が必要です。ここには名詞がないので、that は合いません。"],
+        ["whom", "whom は人を表し、目的語になる形です。is written の主語としては合いません。"],
+        ["whose", "whose は「〜の」という意味で、後ろに名詞が来ます。ここは is written の主語が必要です。"]
+      ],
+      why: "「〜すること・〜するもの」を表し、名詞なしで使えるのは what です。what is written で「書かれていること」となります。",
+      point: "what = the thing(s) that。前に名詞がないときに使う。",
+      ja: "契約書に書かれていることを確認してください。" },
+    { id: "grammar:144", topic: "rel", lv: 3,
+      s: "The colleague with ____ I worked on the project has retired.", ans: "whom",
+      wrong: [
+        ["who", "前置詞(with)の直後には who ではなく whom を使います。"],
+        ["which", "which は人には使いません。colleague は人なので合いません。"],
+        ["whose", "whose は後ろに名詞が来ます。with whose I worked という形はありません。"]
+      ],
+      why: "人を表し、前置詞(with)の直後に来る関係代名詞は whom です。with whom I worked で「いっしょに働いた」となります。",
+      point: "前置詞 + 関係代名詞(人)= whom。物は which。",
+      ja: "いっしょにそのプロジェクトで働いた同僚は、退職しました。" },
+    { id: "grammar:145", topic: "rel", lv: 2,
+      s: "The day ____ the system will be updated has not been decided.", ans: "when",
+      wrong: [
+        ["where", "where は場所に使います。day(日)は時なので合いません。"],
+        ["which", "which だけでは、後ろの文(the system will be updated)に「いつ」の意味が足りません。on which なら使えます。"],
+        ["whose", "whose は「〜の」という意味で、後ろに名詞が来ます。ここには合いません。"]
+      ],
+      why: "day(日)のような「時」を表す名詞の後ろで、「その日に」の意味をつなぐ言葉は when です。",
+      point: "時(day, time, year)→ when。場所 → where。理由 → why。",
+      ja: "システムを更新する日は、まだ決まっていません。" },
+    { id: "grammar:146", topic: "rel", lv: 3,
+      s: "That is the reason ____ we changed the schedule.", ans: "why",
+      wrong: [
+        ["where", "where は場所に使います。reason(理由)には合いません。"],
+        ["when", "when は時に使います。reason(理由)には合いません。"],
+        ["what", "what の前には名詞を置けません。reason の後ろには why を使います。"]
+      ],
+      why: "reason(理由)の後ろで「その理由で」の意味をつなぐ言葉は why です。",
+      point: "reason + why 〜 = 〜する理由。",
+      ja: "それが、私たちが日程を変更した理由です。" },
+    { id: "grammar:147", topic: "rel", lv: 3,
+      s: "Ms. Kato, ____ is our sales director, will lead the meeting.", ans: "who",
+      wrong: [
+        ["that", "カンマの後ろで説明を足すときは、that は使えません。人なら who を使います。"],
+        ["whom", "whom は目的語になる形です。後ろの is の主語が必要なので who です。"],
+        ["which", "which は人には使いません。Ms. Kato は人です。"]
+      ],
+      why: "カンマの後ろで人の説明を足すとき、主語になる関係代名詞は who です。この場合 that は使えません。",
+      point: "カンマの後ろの関係代名詞は that 不可。人は who、物は which。",
+      ja: "営業部長の Kato さんが、会議を進行します。" },
+    { id: "grammar:148", topic: "rel", lv: 2,
+      s: "Everything ____ you need is in this folder.", ans: "that",
+      wrong: [
+        ["what", "what は名詞なしで使います。Everything の後ろでは that にします。"],
+        ["who", "who は人に使います。Everything は物なので合いません。"],
+        ["whose", "whose は「〜の」という意味で、後ろに名詞が来ます。ここには合いません。"]
+      ],
+      why: "Everything のような「すべてのもの」の後ろでは、関係代名詞は that を使います。what とは重ねて使いません。",
+      point: "all / everything / anything の後ろは that。what とは重ねない。",
+      ja: "必要なものはすべて、このフォルダーに入っています。" },
+    { id: "grammar:149", topic: "rel", lv: 4,
+      s: "She is an employee ____ I believe deserves a promotion.", ans: "who",
+      wrong: [
+        ["whom", "I believe を取り除くと、「〜が昇進に値する」と、who が deserves の主語になります。主語の働きなので whom は誤りです。"],
+        ["whose", "whose は「〜の」という意味で、後ろに名詞が来ます。ここには合いません。"],
+        ["which", "which は人には使いません。employee は人です。"]
+      ],
+      why: "I believe は「私は〜と思う」という挿入です。取り除くと、she is an employee who deserves a promotion となり、who が deserves の主語です。",
+      point: "I believe / I think が入っても、関係代名詞は後ろの動詞との関係で決める。",
+      ja: "彼女は、昇進に値すると私が思う従業員です。" },
+    { id: "grammar:150", topic: "rel", lv: 3,
+      s: "The firm, ____ clients include several banks, was founded in 1998.", ans: "whose",
+      wrong: [
+        ["that", "カンマの後ろで説明を足すときは、that は使えません。また that は「〜の」の意味になりません。"],
+        ["whom", "whom は人を表す目的語の形で、「〜の」の意味にはなりません。"],
+        ["which", "which だけでは、後ろの clients include(顧客が含む)が「その会社の顧客」という意味になりません。"]
+      ],
+      why: "「その会社の顧客」と、持ち主を表すのは whose です。whose clients で「その会社の顧客たち」となります。",
+      point: "whose + 名詞 = その〜の…。人にも物にも使える。",
+      ja: "その会社は、顧客にいくつかの銀行を含み、1998年に設立されました。" }
   ]
 };
