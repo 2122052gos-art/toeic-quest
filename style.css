@@ -125,7 +125,7 @@ textarea { width: 100%; min-height: 110px; border: 1.5px solid var(--line); bord
 .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
 /* ---------- 学習中の画面 ---------- */
-.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .top .quit { padding: 8px 14px; border-radius: 12px; background: #eceae3; font-weight: 700; font-size: 14px; }
 .top .count { font-weight: 800; color: var(--sub); }
 .flash { background: var(--card); border: 1.5px solid var(--line); border-radius: 26px; padding: 34px 22px; margin: 18px 0; text-align: center; min-height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
@@ -137,21 +137,24 @@ textarea { width: 100%; min-height: 110px; border: 1.5px solid var(--line); bord
 .flash .exja { color: var(--sub); font-size: 14px; margin-top: 4px; }
 .say { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: #eceae3; font-size: 22px; margin-top: 14px; }
 
-.q { text-align: center; margin: 16px 0 18px; }
+.q { text-align: center; margin: 10px 0 12px; }
+.word-row { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 2px; }
+.say.sm { width: 40px; height: 40px; font-size: 18px; margin: 0; flex: none; }
 .q .label { color: var(--sub); font-size: 14px; }
-.q .word { font-size: 38px; font-weight: 800; margin-top: 6px; word-break: break-word; }
-.q .word.ja { font-size: 28px; }
-.choices { display: grid; gap: 10px; }
-.choice { background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 17px 16px; font-size: 18px; font-weight: 700; text-align: left; width: 100%; }
+.q .word { font-size: 34px; font-weight: 800; line-height: 1.2; word-break: break-word; }
+.q .word.ja { font-size: 26px; }
+.choices { display: grid; gap: 8px; }
+.choice { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 12px 16px; font-size: 17px; font-weight: 700; text-align: left; width: 100%; }
 .choice.ok { border-color: var(--green); background: var(--green-soft); }
 .choice.ng { border-color: var(--red); background: var(--red-soft); }
 .choice.dim { opacity: .5; }
-.fb { margin-top: 16px; padding: 16px; border-radius: 18px; background: var(--card); border: 1.5px solid var(--line); }
-.fb .v { font-weight: 800; font-size: 18px; margin-bottom: 6px; }
+.fb { margin-top: 10px; padding: 11px 14px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); font-size: 15px; line-height: 1.45; }
+.fb .v { font-weight: 800; font-size: 17px; margin-bottom: 3px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.fb .fb-ex { margin-top: 3px; }
 .fb .v.ok { color: var(--green); }
 .fb .v.ng { color: var(--red); }
-.fb .exja { color: var(--sub); font-size: 14px; }
-.fb .mission { margin-top: 10px; padding: 8px 12px; background: var(--green-soft); color: var(--green); border-radius: 12px; font-weight: 800; font-size: 14px; }
+.fb .exja { color: var(--sub); font-size: 13px; }
+.fb .mission { padding: 2px 10px; background: var(--green-soft); color: var(--green); border-radius: 99px; font-weight: 800; font-size: 12.5px; }
 
 .result { text-align: center; padding-top: 30px; }
 .result .big { font-size: 64px; font-weight: 800; line-height: 1.1; }
@@ -178,7 +181,9 @@ textarea { width: 100%; min-height: 110px; border: 1.5px solid var(--line); bord
 #tabs button svg { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #tabs button.on { background: #eceae3; color: var(--ink); }
 body.in-session #tabs { display: none; }
-body.in-session #app { padding-bottom: calc(env(safe-area-inset-bottom) + 40px); }
+.next-bar { position: sticky; bottom: 0; padding: 10px 0 calc(env(safe-area-inset-bottom) + 6px); background: linear-gradient(to bottom, rgba(246,245,241,0), var(--bg) 18%); margin-top: 6px; }
+.next-bar .btn { margin-bottom: 0; padding: 15px 20px; }
+body.in-session #app { padding-top: calc(env(safe-area-inset-top) + 10px); padding-bottom: 8px; }
 
 /* ---------- 小さなお知らせ ---------- */
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom) + 100px); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 99px; font-size: 14px; font-weight: 700; z-index: 20; max-width: 90%; text-align: center; }

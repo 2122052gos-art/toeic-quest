@@ -282,8 +282,8 @@
     let h = sessionTop('問題 ' + (s.qi + 1) + ' / ' + s.qs.length);
     h += '<div class="bar a"><i style="width:' + Math.round((s.qi / s.qs.length) * 100) + '%"></i></div>';
     h += '<div class="q"><div class="label">' + (en2ja ? 'この英単語の意味は？' : 'この意味の英単語は？') + '</div>' +
-         '<div class="word ' + (en2ja ? '' : 'ja') + '">' + esc(en2ja ? q.w.en : q.w.ja) + '</div>' +
-         (en2ja ? '<span class="say" data-a="speak" data-t="' + esc(q.w.en) + '">🔊</span>' : '') + '</div>';
+         '<div class="word-row"><span class="word ' + (en2ja ? '' : 'ja') + '">' + esc(en2ja ? q.w.en : q.w.ja) + '</span>' +
+         (en2ja ? '<span class="say sm" data-a="speak" data-t="' + esc(q.w.en) + '">🔊</span>' : '') + '</div></div>';
     h += '<div class="choices">';
     q.choices.forEach(function (c, i) {
       let cls = '';
@@ -292,11 +292,12 @@
     });
     h += '</div>';
     if (answered) {
-      h += '<div class="fb"><div class="v ' + (s.lastOk ? 'ok' : 'ng') + '">' + (s.lastOk ? '正解！ +' + XP_OK + ' XP' : '不正解') + '</div>' +
-           '<div><b>' + esc(q.w.en) + '</b> = ' + esc(q.w.ja) + '</div><div style="margin-top:8px">' + esc(q.w.ex) + '</div>' +
-           '<div class="exja">' + esc(q.w.exJa) + '</div>' +
-           (s.missionNow ? '<div class="mission">🎉 今日のミッション達成！</div>' : '') + '</div>';
-      h += '<button class="btn dark center" style="margin-top:14px" data-a="nextq">' + (s.qi === s.qs.length - 1 ? '結果を見る' : '次の問題へ') + '</button>';
+      h += '<div class="fb"><div class="v ' + (s.lastOk ? 'ok' : 'ng') + '">' + (s.lastOk ? '正解！ +' + XP_OK + ' XP' : '不正解') +
+           (s.missionNow ? '<span class="mission">🎉 今日のミッション達成！</span>' : '') + '</div>' +
+           '<div class="fb-w"><b>' + esc(q.w.en) + '</b> = ' + esc(q.w.ja) + '</div><div class="fb-ex">' + esc(q.w.ex) + '</div>' +
+           '<div class="exja">' + esc(q.w.exJa) + '</div></div>';
+      // 次へのボタンは画面の下に固定し、スクロールしなくても押せるようにする
+      h += '<div class="next-bar"><button class="btn dark center" data-a="nextq">' + (s.qi === s.qs.length - 1 ? '結果を見る' : '次の問題へ') + '</button></div>';
     }
     return h;
   }
