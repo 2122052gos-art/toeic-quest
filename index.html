@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <title>TOEIC Quest</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1.2">
 </head>
 <body>
 <main id="app"></main>
@@ -25,13 +25,18 @@
   <button data-a="tab" data-tab="words" data-t="words">
     <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>単語</span>
   </button>
+  <button data-a="tab" data-tab="grammar" data-t="grammar">
+    <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>文法</span>
+  </button>
   <button data-a="tab" data-tab="settings" data-t="settings">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span>設定</span>
   </button>
 </nav>
 
-<!-- 画面の中身は app.js が作ります。単語データは words-toeic.js です。 -->
-<script src="words-toeic.js"></script>
-<script src="app.js"></script>
+<!-- 画面の中身は app.js が作ります。単語は words-toeic.js、文法は grammar-toeic.js です。
+     ?v=1.2 は「版番号」で、更新したときに古い内容が使い回されないようにするためのものです。 -->
+<script src="words-toeic.js?v=1.2"></script>
+<script src="grammar-toeic.js?v=1.2"></script>
+<script src="app.js?v=1.2"></script>
 </body>
 </html>

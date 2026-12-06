@@ -22,11 +22,22 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
+  const APP_VERSION = '1.2';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
+  const GRAMMAR_PER_SESSION = 10;        // 文法は1回10問
+  const ADD_THRESHOLD = 0.8;             // 「覚えた」がこの割合に達したら問題追加をお知らせ
 
   // ---------- 単語データを使いやすい形に ----------
   const WORDS = DECK.words.map(function (a) {
     return { id: DECK.id + ':' + a[1], tier: a[0], en: a[1], pos: a[2], ja: a[3], ex: a[4], exJa: a[5] };
   });
+
+  // 文法の問題(idは並び順で決まる。問題は必ず最後に追加すること)
+  const GQS = GR.questions.map(function (a, i) {
+    return { id: GR.id + ':' + String(i + 1).padStart(3, '0'), cat: a[0], s: a[1], ans: a[2], wrong: a[3], ex: a[4] };
+  });
+  const CAT_NAME = {};
+  GR.categories.forEach(function (c) { CAT_NAME[c.id] = c.name; });
 
   // ---------- 小さな道具 ----------
   function esc(s) {
@@ -53,7 +64,7 @@
   // ---------- 記録の保存・読み込み ----------
   function defaults() {
     return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true,
-             totalN: 0, totalC: 0, cards: {}, days: {} };
+             totalN: 0, totalC: 0, cards: {}, days: {}, notified: {} };
   }
   function load() {
     try {
@@ -97,14 +108,61 @@
       });
   }
   function newWords(n) { return WORDS.filter(function (w) { return !state.cards[w.id]; }).slice(0, n); }
-  function tierStats(tier) {
-    const ws = WORDS.filter(function (w) { return w.tier === tier; });
+  // 問題のまとまり(単語のレベル別、文法の分野別など)の集計
+  function statsOf(list) {
     let seen = 0, master = 0, ok = 0, ng = 0;
-    ws.forEach(function (w) {
-      const c = state.cards[w.id];
+    list.forEach(function (x) {
+      const c = state.cards[x.id];
       if (c) { seen++; ok += c.ok; ng += c.ng; if (c.box >= MASTER_BOX) master++; }
     });
-    return { total: ws.length, seen: seen, master: master, acc: (ok + ng) ? pct(ok, ok + ng) : null };
+    return { total: list.length, seen: seen, master: master, acc: (ok + ng) ? pct(ok, ok + ng) : null };
+  }
+  function tierStats(tier) { return statsOf(WORDS.filter(function (w) { return w.tier === tier; })); }
+  function catStats(cat) { return statsOf(GQS.filter(function (q) { return q.cat === cat; })); }
+
+  // ---------- 文法の出題選び ----------
+  function dueGrammar(cat) {
+    const t = today();
+    return GQS.filter(function (q) {
+      const c = state.cards[q.id];
+      return c && c.due <= t && (!cat || cat === 'all' || q.cat === cat);
+    }).sort(function (a, b) {
+      const ca = state.cards[a.id], cb = state.cards[b.id];
+      return ca.due === cb.due ? ca.box - cb.box : (ca.due < cb.due ? -1 : 1);
+    });
+  }
+  function newGrammar(cat, n) {
+    const unseen = GQS.filter(function (q) { return !state.cards[q.id] && (cat === 'all' || q.cat === cat); });
+    if (cat !== 'all') return unseen.slice(0, n);
+    // 全分野のときは、分野ごとに1問ずつ順番に取る(かたよりを防ぐ)
+    const lists = GR.categories.map(function (c) { return unseen.filter(function (q) { return q.cat === c.id; }); });
+    const out = [];
+    for (let i = 0; out.length < n && lists.some(function (l) { return l.length > i; }); i++) {
+      lists.forEach(function (l) { if (l[i] && out.length < n) out.push(l[i]); });
+    }
+    return out;
+  }
+
+  // ---------- 「問題を追加するタイミング」のお知らせ ----------
+  function pendingNotice() {
+    const decks = [
+      { key: 'vocab', name: '単語', st: statsOf(WORDS) },
+      { key: 'grammar', name: '文法', st: statsOf(GQS) }
+    ];
+    for (let i = 0; i < decks.length; i++) {
+      const d = decks[i];
+      // 覚えた割合が基準に達し、まだその問題数でお知らせしていないとき
+      if (d.st.total && d.st.master / d.st.total >= ADD_THRESHOLD && (state.notified || {})[d.key] !== d.st.total) return d;
+    }
+    return null;
+  }
+  function noticeHtml() {
+    const n = pendingNotice();
+    if (!n) return '';
+    return '<div class="modal-back"><div class="modal"><div class="modal-ic">🎯</div><h3>問題を追加するタイミングです</h3>' +
+      '<p>' + n.name + 'の「覚えた」が ' + pct(n.st.master, n.st.total) + '%（' + n.st.master + ' / ' + n.st.total + '）になりました。</p>' +
+      '<p class="note" style="margin-top:8px">新しい問題を足すと、さらに力がつきます。Claudeに「' + n.name + 'の問題を追加して」と伝えてください。</p>' +
+      '<button class="btn dark center" style="margin:18px 0 0" data-a="ack" data-k="' + n.key + '" data-n="' + n.st.total + '">わかりました</button></div></div>';
   }
 
   // ---------- 音声（端末の読み上げ機能を使う） ----------
@@ -135,7 +193,7 @@
       $app.innerHTML = renderSession();
     } else {
       document.body.classList.remove('in-session');
-      $app.innerHTML = ui.tab === 'home' ? renderHome() : ui.tab === 'words' ? renderWords() : renderSettings();
+      $app.innerHTML = ui.tab === 'home' ? renderHome() : ui.tab === 'words' ? renderWords() : ui.tab === 'grammar' ? renderGrammar() : renderSettings();
     }
     document.querySelectorAll('#tabs button').forEach(function (b) {
       b.classList.toggle('on', !ui.session && b.dataset.t === ui.tab);
@@ -157,6 +215,8 @@
     const t = today(), d = todayStat(), goal = state.goal;
     const left = Math.max(0, goal - d.n);
     const due = dueWords().length;
+    const dueG = dueGrammar('all').length;
+    const unseenG = GQS.filter(function (q) { return !state.cards[q.id]; }).length;
     const unseen = WORDS.filter(function (w) { return !state.cards[w.id]; }).length;
     const lv = levelOf(state.xp), a = levelStart(lv), b = levelStart(lv + 1);
     const xpPct = Math.round(((state.xp - a) / (b - a)) * 100);
@@ -166,11 +226,11 @@
 
     let h = '<div class="date">' + dateLabel + '</div><h1 class="page-title">TOEIC Quest</h1>';
     h += '<div class="hero">' + ringHtml(d.n, goal) + '<div class="hero-msg">' +
-      (left > 0 ? '<h2>今日はあと ' + left + ' 問</h2><p>新しい単語を覚えて、忘れかけた頃に復習します</p>'
+      (left > 0 ? '<h2>今日はあと ' + left + ' 問</h2><p>単語と文法、どちらを解いても数えられます</p>'
                 : '<h2>今日のミッション達成！</h2><p>よくがんばりました。続けて学ぶこともできます</p>') +
       '</div></div>';
     h += '<div class="meta"><div>継続<b>' + streakNow() + ' 日</b></div><div>レベル<b>Lv.' + lv + '</b></div>' +
-         '<div>復習待ち<b>' + due + ' 語</b></div><div>目標(2027年末)まで<b>' + daysLeft + ' 日</b></div></div>';
+         '<div>復習待ち<b>' + (due + dueG) + ' 問</b></div><div>目標(2027年末)まで<b>' + daysLeft + ' 日</b></div></div>';
     h += '<div class="xp-line"><div class="row"><span>経験値 <b>' + state.xp + ' XP</b></span><span>次のレベルまで ' + (b - state.xp) + ' XP</span></div>' +
          '<div class="bar a"><i style="width:' + xpPct + '%"></i></div></div>';
     h += '<div class="seg"><button data-a="htab" data-h="today" class="' + (ui.homeTab === 'today' ? 'on' : '') + '">今日の学習</button>' +
@@ -181,11 +241,13 @@
            (due ? '忘れかけた単語 ' + due + ' 語（1回' + REVIEW_PER_SESSION + '問まで）' : '今日の復習はありません') + '</small></span><span class="go">›</span></button>';
       h += '<button class="btn dark ' + (unseen ? '' : 'off') + '" data-a="learn"><span>新しい単語を学ぶ<small>' +
            (unseen ? NEW_PER_SESSION + '語ずつ、カードで見てからクイズ（残り ' + unseen + ' 語）' : 'すべての単語に取り組みました') + '</small></span><span class="go">›</span></button>';
-      h += '<p class="note">今後追加予定：文法・問題集・リスニング</p>';
+      h += '<button class="btn line ' + ((dueG || unseenG) ? '' : 'off') + '" data-a="gstart" data-m="all"><span>文法を解く<small>' +
+           ((dueG || unseenG) ? GRAMMAR_PER_SESSION + '問ずつ（復習 ' + dueG + ' 問＋新しい問題 残り ' + unseenG + ' 問）' : 'すべての問題に取り組みました') + '</small></span><span class="go">›</span></button>';
+      h += '<p class="note">今後追加予定：問題集・リスニング</p>';
     } else {
       h += renderProgress();
     }
-    return h;
+    return h + noticeHtml();
   }
 
   function renderProgress() {
@@ -193,6 +255,7 @@
       '<div class="tile"><b>' + state.totalN + '</b><span>累計解答数</span></div>' +
       '<div class="tile"><b>' + (state.totalN ? pct(state.totalC, state.totalN) + '%' : '—') + '</b><span>全体の正答率</span></div>' +
       '<div class="tile"><b>' + streakNow() + '日</b><span>継続日数</span></div></div>';
+    h += '<div class="tier-title" style="margin-top:6px">単語</div>';
     DECK.tiers.forEach(function (tier) {
       const s = tierStats(tier);
       h += '<div class="card"><div class="tier-head"><h3>' + tier + '点レベル</h3><span class="sub">単語 ' + s.total + ' 語</span></div>' +
@@ -201,6 +264,16 @@
         '<div class="bars"><div class="bar"><i style="width:' + pct(s.seen, s.total) + '%"></i></div>' +
         '<div class="bar g"><i style="width:' + pct(s.master, s.total) + '%"></i></div></div>' +
         '<p class="legend">上のバー：学習した単語（' + s.seen + '語）／下のバー：覚えた単語（' + s.master + '語）</p></div>';
+    });
+    h += '<div class="tier-title">文法</div>';
+    GR.categories.forEach(function (c) {
+      const s = catStats(c.id);
+      h += '<div class="card"><div class="tier-head"><h3>' + esc(c.name) + '</h3><span class="sub">問題 ' + s.total + ' 問</span></div>' +
+        '<div class="stats2"><div><small>正答率</small><b>' + (s.acc === null ? '—' : s.acc + '%') + '</b></div>' +
+        '<div><small>覚えた問題</small><b>' + s.master + '<small style="display:inline"> / ' + s.total + '</small></b></div></div>' +
+        '<div class="bars"><div class="bar"><i style="width:' + pct(s.seen, s.total) + '%"></i></div>' +
+        '<div class="bar g"><i style="width:' + pct(s.master, s.total) + '%"></i></div></div>' +
+        '<p class="legend">上のバー：解いた問題（' + s.seen + '問）／下のバー：覚えた問題（' + s.master + '問）</p></div>';
     });
     return h;
   }
@@ -247,6 +320,8 @@
          '<div class="btn-row"><button class="mini" data-a="import">読み込む</button></div></div>';
     h += '<div class="card"><h3>記録のリセット</h3><p class="note" style="margin:6px 0 12px">学習記録をすべて消して、最初からやり直します。</p>' +
          '<button class="mini danger" data-a="reset">すべて消す</button></div>';
+    h += '<p class="note" style="text-align:center;margin-top:6px">TOEIC Quest　バージョン ' + APP_VERSION + '</p>' +
+         '<p class="note" style="text-align:center">表示が古いときは、アプリを一度完全に閉じて開き直してください。</p>';
     return h;
   }
 
@@ -277,6 +352,7 @@
   }
 
   function renderQuiz(s) {
+    if (s.qs[s.qi].g) return renderGQuiz(s);
     const q = s.qs[s.qi], answered = s.picked !== null;
     const en2ja = q.dir === 'en2ja';
     let h = sessionTop('問題 ' + (s.qi + 1) + ' / ' + s.qs.length);
@@ -302,6 +378,50 @@
     return h;
   }
 
+  function renderGQuiz(s) {
+    const q = s.qs[s.qi], it = q.item, answered = s.picked !== null;
+    // 空欄(____)を、答える前は下線、答えたあとは正解の言葉に置きかえる
+    const blank = answered ? '<span class="fill">' + esc(it.ans) + '</span>' : '<span class="blank">______</span>';
+    const sentence = esc(it.s).replace('____', blank);
+    let h = sessionTop('問題 ' + (s.qi + 1) + ' / ' + s.qs.length);
+    h += '<div class="bar a"><i style="width:' + Math.round((s.qi / s.qs.length) * 100) + '%"></i></div>';
+    h += '<div class="gq"><div class="label">' + esc(CAT_NAME[it.cat]) + '｜空欄に入る最も適切なものは？</div><div class="gsent">' + sentence + '</div></div>';
+    h += '<div class="choices">';
+    q.choices.forEach(function (c, i) {
+      let cls = '';
+      if (answered) cls = c === it.ans ? 'ok' : (i === s.picked ? 'ng' : 'dim');
+      h += '<button class="choice ' + cls + '" data-a="pick" data-i="' + i + '">' + esc(c) + '</button>';
+    });
+    h += '</div>';
+    if (answered) {
+      h += '<div class="fb"><div class="v ' + (s.lastOk ? 'ok' : 'ng') + '">' + (s.lastOk ? '正解！ +' + XP_OK + ' XP' : '不正解　正解は ' + esc(it.ans)) +
+           (s.missionNow ? '<span class="mission">🎉 今日のミッション達成！</span>' : '') + '</div>' +
+           '<div class="fb-ex">' + esc(it.ex) + '</div></div>';
+      h += '<div class="next-bar"><button class="btn dark center" data-a="nextq">' + (s.qi === s.qs.length - 1 ? '結果を見る' : '次の問題へ') + '</button></div>';
+    }
+    return h;
+  }
+
+  function renderGrammar() {
+    const all = statsOf(GQS), dueG = dueGrammar('all').length;
+    let h = '<h1 class="page-title">文法</h1>';
+    h += '<div class="card"><p class="sub">解いた問題</p><h3 style="font-size:30px">' + all.seen + ' <small style="font-size:16px;color:var(--sub)">/ ' + all.total + ' 問</small></h3>' +
+         '<p class="sub" style="margin-top:6px">覚えた問題：' + all.master + ' 問　正答率：' + (all.acc === null ? '—' : all.acc + '%') + '</p></div>';
+    h += '<button class="btn dark" data-a="gstart" data-m="all"><span>今日の' + GRAMMAR_PER_SESSION + '問<small>復習を優先して、全分野から出題</small></span><span class="go">›</span></button>';
+    h += '<button class="btn primary ' + (dueG ? '' : 'off') + '" data-a="gstart" data-m="review"><span>間違えた問題を復習する<small>' +
+         (dueG ? '復習待ち ' + dueG + ' 問' : '今日の復習はありません') + '</small></span><span class="go">›</span></button>';
+    h += '<div class="tier-title">分野を選んで解く</div>';
+    GR.categories.forEach(function (c) {
+      const st = catStats(c.id);
+      h += '<button class="wrow" data-a="gstart" data-m="' + esc(c.id) + '"><div class="l1"><span class="en">' + esc(c.name) + '</span>' +
+           '<span class="ja">覚えた ' + st.master + ' / ' + st.total + '　›</span></div>' +
+           '<div class="bars" style="margin-top:8px"><div class="bar"><i style="width:' + pct(st.seen, st.total) + '%"></i></div>' +
+           '<div class="bar g"><i style="width:' + pct(st.master, st.total) + '%"></i></div></div></button>';
+    });
+    h += '<p class="legend">上のバー：解いた問題／下のバー：覚えた問題。問題はTOEIC公式ではなく、オリジナルです。</p>';
+    return h;
+  }
+
   function renderResult(s) {
     const lv1 = levelOf(state.xp);
     let h = '<div class="result"><p>おつかれさまでした！</p>' +
@@ -309,9 +429,14 @@
       '<div class="gain">+' + (s.correct * XP_OK + XP_DONE) + ' XP（やりきりボーナス +' + XP_DONE + '）</div>';
     if (lv1 > s.lv0) h += '<div class="lvup">🎉 レベルアップ！ Lv.' + lv1 + '</div>';
     h += '<div style="margin-top:20px">';
-    if (s.type === 'learn') h += '<button class="btn primary" data-a="learn"><span>続けて新しい単語を学ぶ</span><span class="go">›</span></button>';
-    h += '<button class="btn line" data-a="review"><span>復習する</span><span class="go">›</span></button>' +
-         '<button class="btn line" data-a="home"><span>ホームに戻る</span><span class="go">›</span></button></div></div>';
+    if (s.type === 'grammar') {
+      h += '<button class="btn primary" data-a="gstart" data-m="' + esc(s.mode) + '"><span>続けて文法を解く</span><span class="go">›</span></button>' +
+           '<button class="btn line" data-a="tab" data-tab="grammar"><span>文法の画面に戻る</span><span class="go">›</span></button>';
+    } else {
+      if (s.type === 'learn') h += '<button class="btn primary" data-a="learn"><span>続けて新しい単語を学ぶ</span><span class="go">›</span></button>';
+      h += '<button class="btn line" data-a="review"><span>復習する</span><span class="go">›</span></button>';
+    }
+    h += '<button class="btn line" data-a="home"><span>ホームに戻る</span><span class="go">›</span></button></div></div>';
     return h;
   }
 
@@ -347,6 +472,24 @@
     render();
   }
 
+  function makeGQ(it) {
+    return { g: true, item: it, choices: shuffle([it.ans].concat(it.wrong)) };
+  }
+
+  function startGrammar(mode) {
+    let items;
+    if (mode === 'review') {
+      items = dueGrammar('all').slice(0, GRAMMAR_PER_SESSION);
+    } else {
+      items = dueGrammar(mode).slice(0, GRAMMAR_PER_SESSION);       // 復習が先
+      if (items.length < GRAMMAR_PER_SESSION) items = items.concat(newGrammar(mode, GRAMMAR_PER_SESSION - items.length));
+    }
+    if (!items.length) { toast(mode === 'review' ? '今日の復習はありません' : 'この分野の問題はすべて解きました'); return; }
+    ui.session = { type: 'grammar', mode: mode, phase: 'quiz', words: [], idx: 0, revealed: false,
+                   qs: shuffle(items).map(makeGQ), qi: 0, picked: null, lastOk: false, correct: 0, lv0: levelOf(state.xp), missionNow: false };
+    render();
+  }
+
   function nextCard() {
     const s = ui.session;
     if (s.idx < s.words.length - 1) { s.idx++; s.revealed = false; }
@@ -361,15 +504,16 @@
     const s = ui.session;
     if (!s || s.phase !== 'quiz' || s.picked !== null) return;
     const q = s.qs[s.qi];
-    const ok = q.choices[i].id === q.w.id;
+    const id = q.g ? q.item.id : q.w.id;      // 文法か単語かで、記録のキーを切りかえる
+    const ok = q.g ? q.choices[i] === q.item.ans : q.choices[i].id === q.w.id;
     s.picked = i; s.lastOk = ok; s.missionNow = false;
 
-    // 単語の箱を更新
+    // 問題ごとの箱を更新
     const t = today();
-    const c = state.cards[q.w.id] || { box: 1, due: t, ok: 0, ng: 0 };
+    const c = state.cards[id] || { box: 1, due: t, ok: 0, ng: 0 };
     if (ok) { c.ok++; c.box = Math.min(6, c.box + 1); c.due = addDays(t, INTERVALS[c.box]); s.correct++; }
     else { c.ng++; c.box = 1; c.due = t; }
-    state.cards[q.w.id] = c;
+    state.cards[id] = c;
 
     // 今日の記録・経験値
     const d = state.days[t] || (state.days[t] = { n: 0, c: 0, xp: 0 });
@@ -383,7 +527,7 @@
       s.missionNow = true;
     }
     save();
-    if (state.voice) speak(q.w.en);
+    if (state.voice) speak(q.g ? q.item.s.replace('____', q.item.ans) : q.w.en);
     render(true);
   }
 
@@ -420,6 +564,8 @@
       case 'pick': pick(Number(t.dataset.i)); break;
       case 'nextq': nextQ(); break;
       case 'wd': ui.openWord = ui.openWord === t.dataset.id ? null : t.dataset.id; render(true); break;
+      case 'gstart': startGrammar(t.dataset.m); break;
+      case 'ack': state.notified = state.notified || {}; state.notified[t.dataset.k] = Number(t.dataset.n); save(); render(true); break;
       case 'goal': state.goal = Number(t.dataset.n); save(); render(true); break;
       case 'voice': state.voice = !state.voice; save(); render(true); break;
       case 'export': document.getElementById('backup').value = JSON.stringify(state); break;
