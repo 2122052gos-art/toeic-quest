@@ -933,6 +933,306 @@ window.GRAMMAR = {
       ],
       why: "a few of ～ で「～のうちのいくつか」です。Only a few は「ほんの少ししかない」という意味です。seats は数えられる複数形なので few を使います。",
       point: "a few は「少しある」、a のない few は「ほとんどない」。only a few は「ほんの少しだけ」と少なさを強める。数えられる名詞に使う(数えられない名詞は a little)。",
-      ja: "座席は、ほんの数席だけが空いていました。" }
+      ja: "座席は、ほんの数席だけが空いていました。" },
+    { id: "grammar:091", topic: "tense", lv: 1,
+      s: "Mr. Evans ____ the monthly report already.", ans: "has finished",
+      wrong: [
+        ["finish", "主語が Mr. Evans(1人)なので、現在形なら finishes になります。ここは「もう終えた」という意味で、動詞の形そのものが合いません。"],
+        ["finishing", "finishing だけでは動詞の働きをしません。is finishing のように be動詞が必要です。"],
+        ["to finish", "to finish は動詞の代わりにはなりません。文に動詞(述語)が必要です。"]
+      ],
+      why: "already(もう)は「もう〜してしまった」という意味で、現在完了(has + 過去分詞)とよく使います。",
+      point: "現在完了 = have / has + 過去分詞。already, yet, just と相性がよい。",
+      ja: "Evans さんは月次報告書をすでに仕上げました。" },
+    { id: "grammar:092", topic: "tense", lv: 2,
+      s: "The new manager ____ the company last Monday.", ans: "joined",
+      wrong: [
+        ["has joined", "last Monday のように「過去のはっきりした時」を表す言葉があるときは、現在完了ではなく過去形を使います。"],
+        ["will join", "will join は未来のことです。last Monday(先週の月曜日)は過去なので合いません。"],
+        ["is joining", "is joining は「いま加わろうとしている」という意味で、過去の last Monday とは合いません。"]
+      ],
+      why: "last Monday は過去のはっきりした時を表すので、動詞は過去形 joined にします。",
+      point: "過去のはっきりした時(yesterday, last week, in 2020)→ 過去形。現在完了は使えない。",
+      ja: "新しいマネージャーは先週の月曜日に入社しました。" },
+    { id: "grammar:093", topic: "tense", lv: 3,
+      s: "The train ____ already left when we reached the station.", ans: "had",
+      wrong: [
+        ["has", "has already left は「もう出た(いま)」の形です。when we reached(着いたとき)という過去の時点と合いません。"],
+        ["was", "was already left という形はありません。left は「出発した」という意味の動詞の過去分詞です。"],
+        ["will have", "will have は未来の形です。reached(着いた)という過去のことと合いません。"]
+      ],
+      why: "「着いた」という過去より前に、すでに「出発していた」ので、過去完了(had + 過去分詞)を使います。",
+      point: "過去のある時点より前のこと → 過去完了(had + 過去分詞)。",
+      ja: "私たちが駅に着いたときには、電車はすでに出発していました。" },
+    { id: "grammar:094", topic: "tense", lv: 3,
+      s: "At this time tomorrow, I ____ to Singapore.", ans: "will be flying",
+      wrong: [
+        ["was flying", "was flying は過去の「飛んでいた」です。tomorrow(明日)は未来なので合いません。"],
+        ["have flown", "have flown は「飛んだことがある・飛び終えた」で、tomorrow(明日)と一緒には使えません。"],
+        ["had flown", "had flown は過去のある時点より前のことを表します。tomorrow(明日)という未来とは合いません。"]
+      ],
+      why: "At this time tomorrow(明日のこの時間)は、未来のある時点で「〜している最中」を表す未来進行形(will be + -ing)がぴったりです。",
+      point: "未来のある時点で「〜しているところ」→ will be + -ing。",
+      ja: "明日のこの時間、私はシンガポールに向けて飛行機に乗っています。" },
+    { id: "grammar:095", topic: "tense", lv: 1,
+      s: "Mr. Davis ____ his report right now.", ans: "is writing",
+      wrong: [
+        ["write", "主語が Mr. Davis(1人)なので、現在形なら writes です。また right now(今まさに)には進行形が合います。"],
+        ["wrote", "wrote は過去形です。right now(今まさに)は現在のことなので合いません。"],
+        ["writing", "writing だけでは動詞になりません。be動詞(is)が必要です。"]
+      ],
+      why: "right now(今まさに)は「いま〜している最中」なので、現在進行形(is + -ing)を使います。",
+      point: "right now, at the moment → 現在進行形(be動詞 + -ing)。",
+      ja: "Davis さんは今まさに報告書を書いているところです。" },
+    { id: "grammar:096", topic: "tense", lv: 2,
+      s: "Over the past five years, the firm ____ its overseas offices from two to nine.", ans: "has expanded",
+      wrong: [
+        ["expands", "expands は「いつも広げる」という現在形です。over the past five years(この5年間で)は、いまにつながる期間なので合いません。"],
+        ["will expand", "will expand は未来のことです。the past five years(この5年間)は過去からいままでの話です。"],
+        ["had expanded", "had expanded は、過去のある時点より前のことを表します。ここにはそのような基準の時点がありません。"]
+      ],
+      why: "「この5年間で」は過去から今までの期間です。その間の変化は現在完了(has + 過去分詞)で表します。",
+      point: "over the past + 期間 → 現在完了。",
+      ja: "この5年間で、その会社は海外拠点を2つから9つに増やしました。" },
+    { id: "grammar:097", topic: "tense", lv: 4,
+      s: "The film ____ for two hours when the power went out.", ans: "had been running",
+      wrong: [
+        ["has been running", "has been running は「今までずっと続いている」という現在までの形です。when the power went out(停電したとき)という過去の時点と合いません。"],
+        ["is running", "is running は現在進行形です。went out(停電した)という過去の話と合いません。"],
+        ["will have been running", "will have been running は未来のある時点までの話です。停電は過去のことなので合いません。"]
+      ],
+      why: "停電した(過去)時点までの2時間「ずっと上映が続いていた」ので、過去完了進行形(had been + -ing)を使います。",
+      point: "過去のある時点まで続いていた動作 → had been + -ing。",
+      ja: "停電したとき、その映画は2時間上映され続けていました。" },
+    { id: "grammar:098", topic: "tense", lv: 2,
+      s: "Our department ____ be on the third floor, but it moved last year.", ans: "used to",
+      wrong: [
+        ["is used to", "is used to の後ろには、ふつう -ing の形が来ます。be on にはつながりません。"],
+        ["uses to", "uses to という言い方はありません。「以前は〜だった」は used to を使います。"],
+        ["using to", "using to という言い方はありません。「以前は〜だった」は used to です。"]
+      ],
+      why: "「以前は〜だった(いまは違う)」は used to + 動詞のもとの形で表します。but it moved(でも移った)という流れにも合います。",
+      point: "used to + 動詞のもとの形 = 以前は〜だった。be used to + -ing = 〜に慣れている。",
+      ja: "私たちの部署は以前は3階にありましたが、昨年移転しました。" },
+    { id: "grammar:099", topic: "pass", lv: 1,
+      s: "The new software ____ by our IT team last week.", ans: "was installed",
+      wrong: [
+        ["install", "install だけでは、「だれが何をした」という文になりません。「インストールされた」と言うには、was + 過去分詞が必要です。"],
+        ["installing", "installing だけでは動詞になりません。be動詞が必要ですし、意味も「インストールされた」になりません。"],
+        ["has installed", "has installed は「インストールした」という能動の形で、後ろに目的語(何を)が必要です。ここは「された」側の文です。"]
+      ],
+      why: "software(ソフトウェア)は「インストールされる」側です。by our IT team(ITチームによって)があるので、受動態(was + 過去分詞)にします。",
+      point: "「〜される」= be動詞 + 過去分詞。by ～ で「だれによって」を表す。",
+      ja: "新しいソフトウェアは、先週ITチームによってインストールされました。" },
+    { id: "grammar:100", topic: "pass", lv: 2,
+      s: "All visitors ____ to sign in at the front desk.", ans: "are asked",
+      wrong: [
+        ["asks", "主語 All visitors は複数なので、asks(3人称単数の形)は合いません。また、「求められる」側なので受動態が必要です。"],
+        ["asking", "asking だけでは動詞になりません。be動詞が必要です。意味も「求められる」にはなりません。"],
+        ["is asked", "受動態の形は合っていますが、主語 All visitors は複数なので be動詞は is ではなく are です。"]
+      ],
+      why: "visitors(訪問者)は「求められる」側なので受動態にします。主語が複数なので are asked です。",
+      point: "受動態は主語に合わせて be動詞を選ぶ(複数 → are / were)。",
+      ja: "訪問者は全員、受付で記帳するよう求められます。" },
+    { id: "grammar:101", topic: "pass", lv: 3,
+      s: "The main bridge is currently being ____ by city workers.", ans: "repaired",
+      wrong: [
+        ["repair", "being の後ろに動詞のもとの形は置けません。being + 過去分詞で「〜されているところ」を表します。"],
+        ["repairing", "being repairing という形はありません。「修理されている」は being + 過去分詞(repaired)です。"],
+        ["repairs", "being の後ろに repairs(3人称単数の形)は置けません。過去分詞が必要です。"]
+      ],
+      why: "橋は「修理されている最中」です。進行中の受動態は is / are being + 過去分詞で表します。",
+      point: "「〜されているところ」= be動詞 + being + 過去分詞。",
+      ja: "メインの橋は、現在、市の作業員によって修理されているところです。" },
+    { id: "grammar:102", topic: "pass", lv: 3,
+      s: "The accident ____ on Route 9 yesterday.", ans: "occurred",
+      wrong: [
+        ["was occurred", "occur(起こる)は、「〜される」の受動態にしない動詞です。was occurred という形は誤りです。"],
+        ["has been occurred", "occur は受動態にしません。また、yesterday(昨日)があるので現在完了も合いません。"],
+        ["is occurred", "occur は受動態にしません。また、yesterday は過去なので is では合いません。"]
+      ],
+      why: "occur(起こる)は「自然に起こる」という意味の動詞で、受動態にしません。yesterday があるので過去形 occurred です。",
+      point: "occur, happen, arrive などは受動態にしない(自動詞)。",
+      ja: "その事故は昨日、国道9号線で起こりました。" },
+    { id: "grammar:103", topic: "pass", lv: 3,
+      s: "The report needs to ____ before noon.", ans: "be reviewed",
+      wrong: [
+        ["review", "needs to review の後ろには目的語(何を)が必要です。報告書は「確認される」側なので、受動態にします。"],
+        ["reviewing", "needs to の後ろは動詞のもとの形です。reviewing は合いません。"],
+        ["have reviewed", "have reviewed は「確認し終えている」という能動の形で、目的語が必要です。報告書は「確認される」側です。"]
+      ],
+      why: "report(報告書)は「確認される」側です。to の後ろで受動態にするときは、to be + 過去分詞の形になります。",
+      point: "to + be + 過去分詞 = 〜される(ように)。need to be done など。",
+      ja: "その報告書は正午までに確認される必要があります。" },
+    { id: "grammar:104", topic: "pass", lv: 2,
+      s: "When ____ the new policy announced?", ans: "was",
+      wrong: [
+        ["did", "did の後ろには動詞のもとの形が来ます。announced(過去分詞)が続く形は誤りです。"],
+        ["does", "does の後ろには動詞のもとの形が来ます。announced(過去分詞)が続く形は誤りです。"],
+        ["were", "主語 the new policy は単数なので were は合いません。単数の過去は was です。"]
+      ],
+      why: "policy(方針)は「発表された」側です。疑問文の受動態は、be動詞(was)を主語の前に出します。主語は単数なので was です。",
+      point: "受動態の疑問文 = be動詞 + 主語 + 過去分詞?",
+      ja: "新しい方針はいつ発表されましたか。" },
+    { id: "grammar:105", topic: "pass", lv: 4,
+      s: "The building is said ____ in 1920.", ans: "to have been built",
+      wrong: [
+        ["to build", "to build は「建てる」という能動の形で、目的語が必要です。建物は「建てられた」側です。"],
+        ["building", "is said の後ろに building だけを置く形はありません。"],
+        ["to have built", "to have built は「建てた」という能動の形で、目的語が必要です。建物は「建てられた」側です。"]
+      ],
+      why: "建物は「建てられた」側で、しかも話している今より前のことです。完了形の受動 to have been + 過去分詞を使います。",
+      point: "is said to have + 過去分詞 = 〜だったと言われている。受動態なら to have been + 過去分詞。",
+      ja: "その建物は1920年に建てられたと言われています。" },
+    { id: "grammar:106", topic: "inf", lv: 1,
+      s: "The company plans ____ a new branch in Osaka.", ans: "to open",
+      wrong: [
+        ["open", "plan の後ろに動詞のもとの形だけを置くことはできません。plan は to + 動詞のもとの形を続けます。"],
+        ["opening", "plan は -ing の形を続けません。plan to + 動詞のもとの形です。"],
+        ["opened", "opened は過去形・過去分詞です。plan の後ろには to + 動詞のもとの形を使います。"]
+      ],
+      why: "plan(計画する)は、to + 動詞のもとの形を続けます。これからのことを表す動詞は to が合います。",
+      point: "plan / decide / hope / want + to + 動詞のもとの形。",
+      ja: "その会社は大阪に新しい支店を開く予定です。" },
+    { id: "grammar:107", topic: "inf", lv: 2,
+      s: "Ms. Reed enjoys ____ with international clients.", ans: "working",
+      wrong: [
+        ["to work", "enjoy の後ろは to + 動詞ではなく、-ing の形(動名詞)です。"],
+        ["work", "enjoy の後ろに動詞のもとの形だけを置くことはできません。-ing の形にします。"],
+        ["worked", "worked は過去形・過去分詞です。enjoy の後ろは -ing の形です。"]
+      ],
+      why: "enjoy は、-ing の形(動名詞)を続ける動詞です。「〜することを楽しむ」という意味になります。",
+      point: "enjoy / avoid / finish / consider + -ing(to は不可)。",
+      ja: "Reed さんは海外のお客様と仕事をするのを楽しんでいます。" },
+    { id: "grammar:108", topic: "inf", lv: 2,
+      s: "Please avoid ____ personal calls during working hours.", ans: "making",
+      wrong: [
+        ["to make", "avoid の後ろは to + 動詞ではなく、-ing の形(動名詞)です。"],
+        ["make", "avoid の後ろに動詞のもとの形だけを置くことはできません。-ing の形にします。"],
+        ["made", "made は過去形・過去分詞です。avoid の後ろは -ing の形です。"]
+      ],
+      why: "avoid(避ける)は、-ing の形(動名詞)を続けます。「〜することを避ける」という意味になります。",
+      point: "avoid + -ing = 〜するのを避ける。",
+      ja: "勤務時間中の私用電話は控えてください。" },
+    { id: "grammar:109", topic: "inf", lv: 2,
+      s: "Thank you for ____ us about the schedule change.", ans: "informing",
+      wrong: [
+        ["inform", "for は前置詞です。前置詞の後ろに動詞のもとの形は置けません。-ing の形にします。"],
+        ["to inform", "for の後ろに to + 動詞は置けません。前置詞の後ろは -ing の形です。"],
+        ["informed", "for の後ろに過去形は置けません。前置詞の後ろは -ing の形です。"]
+      ],
+      why: "for は前置詞なので、後ろには名詞か -ing の形(動名詞)が来ます。「知らせてくれてありがとう」となります。",
+      point: "前置詞(for, by, after など)の後ろ → 名詞か -ing の形。",
+      ja: "日程変更についてお知らせくださり、ありがとうございます。" },
+    { id: "grammar:110", topic: "inf", lv: 3,
+      s: "She sent the file by e-mail instead of ____ it by post.", ans: "mailing",
+      wrong: [
+        ["mail", "instead of は前置詞のまとまりです。後ろに動詞のもとの形は置けません。-ing の形にします。"],
+        ["to mail", "instead of の後ろに to + 動詞は置けません。前置詞の後ろは -ing の形です。"],
+        ["mailed", "instead of の後ろに過去形は置けません。前置詞の後ろは -ing の形です。"]
+      ],
+      why: "instead of(〜の代わりに)は前置詞のまとまりです。後ろは -ing の形(動名詞)になります。",
+      point: "instead of / in addition to / without + -ing。",
+      ja: "彼女は、そのファイルを郵送せず、メールで送りました。" },
+    { id: "grammar:111", topic: "inf", lv: 3,
+      s: "It is essential ____ all safety rules at the plant.", ans: "to follow",
+      wrong: [
+        ["follow", "It is essential の後ろに動詞のもとの形だけを置く形は誤りです。「〜することが大切」は to + 動詞のもとの形です。"],
+        ["following", "It is essential の後ろに -ing の形を置く形は、ここでは合いません。to + 動詞のもとの形を使います。"],
+        ["followed", "followed は過去形・過去分詞です。It is essential の後ろには合いません。"]
+      ],
+      why: "It is essential(大切だ)の後ろには、「〜することが」を表す to + 動詞のもとの形が来ます。It は後ろの to follow を指します。",
+      point: "It is + 形容詞 + to + 動詞のもとの形 = 〜することは…だ。",
+      ja: "工場では、すべての安全規則に従うことが不可欠です。" },
+    { id: "grammar:112", topic: "inf", lv: 3,
+      s: "The old printer is not worth ____ any more.", ans: "repairing",
+      wrong: [
+        ["to repair", "worth の後ろは to + 動詞ではなく、-ing の形です。"],
+        ["repaired", "worth の後ろに過去分詞は置けません。-ing の形にします。"],
+        ["to be repaired", "worth の後ろに to be + 過去分詞は置けません。-ing の形にします。"]
+      ],
+      why: "worth(〜する価値がある)の後ろには、-ing の形(動名詞)が来ます。not worth repairing で「修理する価値がない」です。",
+      point: "be worth + -ing = 〜する価値がある。",
+      ja: "その古いプリンターは、もう修理する価値がありません。" },
+    { id: "grammar:113", topic: "inf", lv: 3,
+      s: "____ the deadline will require extra staff.", ans: "Meeting",
+      wrong: [
+        ["Meets", "文の先頭で主語になる動詞は、-ing の形にします。Meets は主語になれません。"],
+        ["Met", "Met は過去形・過去分詞です。文の主語にはなれません。"],
+        ["Meet", "Meet だけでは主語になりません。「〜すること」は -ing の形にします。"]
+      ],
+      why: "文の主語が「〜すること」のときは、-ing の形(動名詞)にします。Meeting the deadline で「締め切りを守ること」です。",
+      point: "動名詞(-ing)は「〜すること」として主語になれる。",
+      ja: "締め切りを守るには、追加の人員が必要になります。" },
+    { id: "grammar:114", topic: "part", lv: 2,
+      s: "The audience was ____ by the long speech.", ans: "bored",
+      wrong: [
+        ["boring", "boring は「退屈させる」という意味です。聴衆は退屈させられた側なので、「退屈した」の bored を使います。"],
+        ["bore", "bore は動詞のもとの形です。was の後ろには置けません。"],
+        ["bores", "bores は 3人称単数の現在形です。was の後ろには置けません。"]
+      ],
+      why: "聴衆は話によって「退屈させられた」側です。人の気持ちを表すときは、過去分詞(-ed)の bored を使います。",
+      point: "人の気持ち → -ed(bored)。気持ちを起こさせるもの → -ing(boring)。",
+      ja: "聴衆は、その長い演説にうんざりしていました。" },
+    { id: "grammar:115", topic: "part", lv: 1,
+      s: "Please review the ____ document before the meeting.", ans: "attached",
+      wrong: [
+        ["attach", "attach は動詞のもとの形です。document を説明する言葉としては使えません。"],
+        ["attaching", "attaching は「添付している」という意味で、書類が自分で添付することになり、合いません。"],
+        ["attaches", "attaches は 3人称単数の現在形で、名詞の前には置けません。"]
+      ],
+      why: "書類は「添付された」ものです。名詞の前で「〜された」を表すときは、過去分詞(attached)を使います。",
+      point: "名詞を説明する過去分詞 = 「〜された」。the attached file / document。",
+      ja: "会議の前に、添付の書類に目を通してください。" },
+    { id: "grammar:116", topic: "part", lv: 2,
+      s: "Anyone ____ the lab must wear a safety badge.", ans: "entering",
+      wrong: [
+        ["entered", "entered だけでは、Anyone の後ろで「〜する人」を表せません。-ing の形が必要です。"],
+        ["enters", "enters を置くと、Anyone の後ろに動詞が2つ並び、must wear と合わせて文として成立しません。"],
+        ["enter", "enter を置くと、Anyone の後ろに動詞が2つ並び、must wear と合わせて文として成立しません。"]
+      ],
+      why: "Anyone を後ろから説明して「その研究室に入る人」とするには、現在分詞(-ing)の entering を使います。",
+      point: "名詞 + -ing + 〜 = 〜している(する)名詞。",
+      ja: "研究室に入る人は全員、安全バッジを着用しなければなりません。" },
+    { id: "grammar:117", topic: "part", lv: 3,
+      s: "____ the instructions carefully, Ms. Gray assembled the desk in an hour.", ans: "Following",
+      wrong: [
+        ["Followed", "Followed は過去分詞で、「〜された」という意味です。Ms. Gray が「従った」側なので合いません。"],
+        ["Follow", "Follow だけでは、文の前に置いて「〜して」という意味になりません。-ing の形が必要です。"],
+        ["To following", "To の後ろに -ing の形は置けません。To following という形は誤りです。"]
+      ],
+      why: "Ms. Gray が「従って」組み立てたので、「〜して」を表す分詞構文(-ing)の Following を使います。",
+      point: "分詞構文: -ing + 〜, 主語 + 動詞 = 〜して、…する。",
+      ja: "説明書に注意深く従って、Gray さんは1時間で机を組み立てました。" },
+    { id: "grammar:118", topic: "part", lv: 3,
+      s: "While ____ the report, I noticed several errors.", ans: "reviewing",
+      wrong: [
+        ["reviewed", "While の後ろの reviewed は、「確認された」という受け身の意味になります。「私が確認している」には合いません。"],
+        ["review", "While の後ろに動詞のもとの形だけを置く形は誤りです。-ing の形が必要です。"],
+        ["to review", "While の後ろに to + 動詞は置けません。-ing の形にします。"]
+      ],
+      why: "「報告書を確認している間に」は、while の後ろに -ing の形を置いて表します。主語 I が「確認する」側です。",
+      point: "while / when / before + -ing = 〜している間に / 〜するときに。",
+      ja: "報告書を確認している間に、私はいくつか誤りに気づきました。" },
+    { id: "grammar:119", topic: "part", lv: 3,
+      s: "____ to improve her sales, Ms. Tanaka enrolled in a course.", ans: "Hoping",
+      wrong: [
+        ["Hoped", "Hoped は過去形・過去分詞です。文の前に置いて「〜して」を表す形としては合いません。"],
+        ["Hope", "Hope だけでは、文の前に置いて「〜して」という意味になりません。-ing の形が必要です。"],
+        ["Hopes", "Hopes は 3人称単数の現在形です。文の前に置く形としては誤りです。"]
+      ],
+      why: "「〜したいと思って」という理由を表す分詞構文(-ing)です。主語が「望む」側なので Hoping を使います。",
+      point: "分詞構文(-ing)は理由などを表せる。",
+      ja: "売上を伸ばしたいと考え、Tanaka さんは講座に申し込みました。" },
+    { id: "grammar:120", topic: "part", lv: 4,
+      s: "____ the position for five years, Ms. Wu knows the clients well.", ans: "Having held",
+      wrong: [
+        ["Held", "Held は過去分詞で、「保たれた」という受け身の意味です。Ms. Wu が「務めた」側なので合いません。"],
+        ["Being held", "Being held は「保たれている」という受け身の形で、意味が合いません。"],
+        ["Holds", "Holds は 3人称単数の現在形です。文の前に置く形としては誤りです。"]
+      ],
+      why: "「5年間務めてきた」ことが、顧客をよく知っている理由です。それより前のことは Having + 過去分詞で表します。",
+      point: "「それより前のこと」→ Having + 過去分詞。",
+      ja: "5年間その職を務めてきたので、Wu さんは顧客をよく知っています。" }
   ]
 };
