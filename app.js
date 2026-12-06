@@ -22,7 +22,7 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.9';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.10';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const LS = window.LISTENING;           // リスニングデータ(listening-toeic.js)
   const LEVELS = GR.levels;              // 4段階のレベル(基礎・標準・応用・上級)
@@ -77,13 +77,14 @@
 
   // ---------- 記録の保存・読み込み ----------
   function defaults() {
-    return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true, lslow: false,
+    return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true, lslow: false, lonce: false,
              totalN: 0, totalC: 0, cards: {}, days: {}, notified: {}, level: 1, tests: [], badges: {} };
   }
   // 旧版(挑戦レベルが400〜800の点数)の保存データを、1〜4のレベルに直す
   function normalize(st) {
     if (st.level >= 100) st.level = LV_OF_TIER[st.level] || 1;
     if (!(st.level >= 1 && st.level <= LEVELS.length)) st.level = 1;
+    st.lonce = !!st.lonce;
     if (!Array.isArray(st.tests)) st.tests = [];
     if (!st.badges || typeof st.badges !== 'object') st.badges = {};
     return st;
@@ -236,14 +237,23 @@
   }
 
   // ---------- 音声（端末の読み上げ機能を使う） ----------
-  function speak(text, rate) {
+  // cb(省略可)：{start, end, err} 読み上げの開始・終了・失敗を知らせる(1回だけ再生モードで使う)。読み上げを始められたら true を返す
+  function hookUtter(u, cb, isLast) {
+    if (!cb) return;
+    u.onstart = function () { if (cb.start) cb.start(); };
+    u.onerror = function (ev) { if (cb.err) cb.err(ev); };
+    if (isLast) u.onend = function () { if (cb.end) cb.end(); };
+  }
+  function speak(text, rate, cb) {
     try {
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window)) return false;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = DECK.lang; u.rate = rate || 0.9;
+      hookUtter(u, cb, true);
       window.speechSynthesis.speak(u);
-    } catch (e) { /* 読み上げできなくても学習は続けられる */ }
+      return true;
+    } catch (e) { return false; /* 読み上げできなくても学習は続けられる */ }
   }
 
   // 会話の読み上げ：男性・女性で声を切りかえる(端末に声が複数あるとき)。1つしかないときは、声の高さで区別する
@@ -261,21 +271,23 @@
     return { F: find(['Samantha', 'Ava', 'Allison', 'Susan', 'Karen', 'Moira', 'Tessa', 'Victoria', 'Zoe']),
              M: find(['Daniel', 'Alex', 'Aaron', 'Fred', 'Tom', 'Oliver', 'Arthur', 'Gordon', 'Rishi']) };
   }
-  function speakConv(turns, rate) {
+  function speakConv(turns, rate, cb) {
     try {
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window)) return false;
       window.speechSynthesis.cancel();
       const V = pickVoices();
       const two = V.F && V.M && V.F !== V.M;
-      turns.forEach(function (t) {
+      turns.forEach(function (t, ti) {
         const u = new SpeechSynthesisUtterance(t[1]);
         u.lang = DECK.lang; u.rate = rate || 0.9;
+        hookUtter(u, cb, ti === turns.length - 1);
         const v = t[0] === 'M' ? V.M : V.F;
         if (v) u.voice = v;
         if (!two) u.pitch = t[0] === 'M' ? 0.75 : 1.2;     // 声が1つのときは高さで区別する
         window.speechSynthesis.speak(u);
       });
-    } catch (e) { /* 読み上げできなくても学習は続けられる */ }
+      return true;
+    } catch (e) { return false; /* 読み上げできなくても学習は続けられる */ }
   }
 
   function stopSpeech() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* 何もしない */ } }
@@ -363,7 +375,7 @@
         mcard('acc', 'gstart', 'review', '文法を復習', dueG ? dueG + '問 待ち' : '待ちなし', !dueG) +
         '</div>';
       h += '<button class="mcard dark wide listen' + ((dueL || unseenL) ? '' : ' off') + '" data-a="lstart" data-m="all"><b>🎧 リスニング</b><small>' +
-           ((dueL || unseenL) ? (dueL ? '復習 ' + dueL + '問・' : '') + LISTEN_PER_SESSION + '問・残り' + unseenL + '問' : 'このレベルは解き終えた') + '</small></button>';
+           ((dueL || unseenL) ? (dueL ? '復習 ' + dueL + '問・' : '') + LISTEN_PER_SESSION + '問・残り' + unseenL + '問' + (state.lonce ? '・1回だけ' : '') : 'このレベルは解き終えた') + '</small></button>';
     } else {
       h += renderProgress();
     }
@@ -506,6 +518,9 @@
     h += '</div></div>';
     h += '<div class="card"><div class="set-row"><div><b>答えたときの読み上げ</b><div class="sub">回答すると英単語を読み上げます</div></div>' +
          '<button class="chip ' + (state.voice ? 'on' : '') + '" data-a="voice">' + (state.voice ? 'オン' : 'オフ') + '</button></div></div>';
+    h += '<div class="card"><div class="set-row"><div><b>リスニングの再生</b><div class="sub">本番モードは、音声が1回だけ流れます(答えたあとは聞き直せます)</div></div></div><div class="chips">' +
+         '<button class="chip ' + (state.lonce ? '' : 'on') + '" data-a="lmode" data-v="0">何度でも</button>' +
+         '<button class="chip ' + (state.lonce ? 'on' : '') + '" data-a="lmode" data-v="1">1回だけ(本番モード)</button></div></div>';
     h += '<div class="card"><h3>記録の引き継ぎ・バックアップ</h3><p class="note" style="margin:6px 0">学習の記録は、この端末の中だけに保存されます。iPhoneとiPadで同じ記録を使うときや、端末の変更・Safariのデータ削除に備えるときに使います。</p>' +
          '<ol class="steps"><li>元の端末で「コピー」を押す</li><li>メモ・メッセージなどに貼り付けて、もう一方の端末へ送る</li><li>もう一方の端末で、この下の枠に貼り付けて「読み込む」を押す</li></ol>' +
          '<p class="note" style="margin:6px 0">※読み込むと、その端末の記録は置き換わります。2台を行き来するときは、使い終えた端末から新しい端末へ引き継いでください。</p>' +
@@ -627,7 +642,14 @@
     let h = sessionTop('リスニング ' + (s.qi + 1) + ' / ' + s.qs.length);
     h += '<div class="bar a"><i style="width:' + Math.round((s.qi / s.qs.length) * 100) + '%"></i></div>';
     h += '<div class="gq"><div class="label">' + esc(T.name) + '｜' + esc(T.guide) + '</div>';
-    h += '<div class="lctl"><button class="play" data-a="lplay"><span>▶</span> 再生</button>' +
+    let playBtn = '<button class="play" data-a="lplay"><span>▶</span> ' + (state.lonce ? 'もう一度聞く' : '再生') + '</button>';
+    if (onceNow(s)) {
+      const lp = s.lps[s.qi] || { st: 'idle', rescue: false };
+      if (lp.st === 'done') playBtn = '<button class="play off" disabled>✓ 再生ずみ</button>';
+      else if (lp.st === 'fail') playBtn = lp.rescue ? '<button class="play off" disabled>再生できませんでした</button>' : '<button class="play" data-a="lplay"><span>▶</span> もう一度だけ再生する</button>';
+      else playBtn = '<button class="play off" disabled>🎧 再生中…</button>';
+    }
+    h += '<div class="lctl">' + playBtn +
          '<button class="chip' + (state.lslow ? '' : ' on') + '" data-a="lspeed" data-v="0">ふつう</button>' +
          '<button class="chip' + (state.lslow ? ' on' : '') + '" data-a="lspeed" data-v="1">ゆっくり</button></div>';
     if (it.type === 'dict') {
@@ -847,16 +869,37 @@
     if (mode !== 'review' && items.length < LISTEN_PER_SESSION) items = items.concat(newListening(LISTEN_PER_SESSION - items.length, lv));
     if (!items.length) { toast('このレベルのリスニングは、すべて解きました'); return; }
     ui.session = { type: 'listen', mode: mode, phase: 'quiz', words: [], idx: 0, revealed: false,
-                   qs: shuffle(items).map(makeLQ), qi: 0, picked: null, lastOk: false, correct: 0, lv0: levelOf(state.xp), missionNow: false };
+                   qs: shuffle(items).map(makeLQ), qi: 0, picked: null, lastOk: false, correct: 0, lv0: levelOf(state.xp), missionNow: false, lps: {} };
     render();
     playListen();
   }
   // 読み上げ(端末によっては、自動で再生されないことがあります。そのときは「再生」を押します)
+  // 「1回だけ」モード：問題ごとに lps[問題の番号] = { st: 'idle'|'playing'|'done'|'fail', rescue: 救済を使ったか } を持つ
+  function onceNow(s) { return !!state.lonce && s.picked === null; }
   function playListen() {
     const s = ui.session;
     if (!s || s.type !== 'listen' || s.phase !== 'quiz') return;
     const it = s.qs[s.qi].item, rate = state.lslow ? 0.65 : 0.9;
-    if (it.type === 'conv') speakConv(it.turns, rate); else speak(lText(it), rate);
+    let cb = null, lp = null;
+    if (onceNow(s)) {
+      const qi = s.qi;
+      lp = s.lps[qi] || (s.lps[qi] = { st: 'idle', rescue: false });
+      if (lp.st === 'playing' || lp.st === 'done') return;                 // 1回だけ：2回目は流さない
+      if (lp.st === 'fail') { if (lp.rescue) return; lp.rescue = true; }  // 失敗したときだけ、もう1回
+      lp.st = 'playing'; lp.started = false;
+      const alive = function () { return ui.session === s && s.qi === qi && lp.st === 'playing' && s.picked === null; };
+      const finish = function (st) { if (!alive()) return; clearTimeout(lp.t1); clearTimeout(lp.t2); lp.st = st; render(true); };
+      cb = { start: function () { lp.started = true; clearTimeout(lp.t1); },
+             end: function () { finish('done'); },
+             err: function (ev) { if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return; finish('fail'); } };
+      clearTimeout(lp.t1); clearTimeout(lp.t2);
+      lp.t1 = setTimeout(function () { if (alive() && !lp.started) finish('fail'); }, 3000);   // 3秒たっても始まらない＝再生失敗
+      const words = lText(it).split(/\s+/).length;
+      lp.t2 = setTimeout(function () { finish('done'); }, Math.round((words * 0.55 / (rate / 0.9) + 4) * 1000));   // 終了の知らせが来ないときの保険
+    }
+    const ok = it.type === 'conv' ? speakConv(it.turns, rate, cb) : speak(lText(it), rate, cb);
+    if (lp && !ok) { lp.st = 'fail'; clearTimeout(lp.t1); clearTimeout(lp.t2); }
+    if (lp) render(true);   // ボタンの表示(再生中…など)を最新にする
   }
   function lpick(i) {
     const s = ui.session;
@@ -993,7 +1036,8 @@
       case 'pick': pick(Number(t.dataset.i)); break;
       case 'lstart': startListening(t.dataset.m); break;
       case 'lplay': playListen(); break;
-      case 'lspeed': state.lslow = t.dataset.v === '1'; save(); render(true); playListen(); break;
+      case 'lspeed': state.lslow = t.dataset.v === '1'; save(); render(true); if (!onceNow(ui.session)) playListen(); break;
+      case 'lmode': state.lonce = t.dataset.v === '1'; save(); render(true); break;
       case 'lpick': lpick(Number(t.dataset.i)); break;
       case 'tstart': startTestIntro(); break;
       case 'tgo': startTest(Number(t.dataset.n)); break;

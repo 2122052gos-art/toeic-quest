@@ -342,3 +342,6 @@ body.in-session #app { padding-top: calc(var(--sat) + 10px); padding-bottom: 8px
 .gsent.conv .gja { font-size: 12.5px; margin-top: 6px; }
 @media (max-height: 780px) { .gsent.conv { padding: 8px 12px; } .gsent.conv .cq { font-size: 16px; margin-top: 6px; padding-top: 6px; } .gsent.conv .lhide { padding: 8px 10px; } }
 @media (max-height: 700px) { .gsent.conv { font-size: 13.5px; line-height: 1.35; } .gsent.conv .gja { font-size: 11.5px; margin-top: 4px; line-height: 1.4; } .gsent.conv .cq { font-size: 15px; } }
+
+/* v1.10 リスニング：再生中・再生ずみのボタン */
+.lctl .play.off { background: #b9b6ab; color: #fff; }
