@@ -38,7 +38,7 @@ window.LISTENING = {
         ["fifth", "fifth は「5番目」です。音声は third(3番目) です。"],
         ["sixth", "sixth は「6番目」です。音声は third(3番目) です。"]
       ],
-      why: "音声は「third(3番目)」です。最後の th の音も聞きます。", ja: "会議室は3階です。" },
+      why: "third は語頭の /θ/ と母音の /ɜːr/ に注目しましょう。fifth や sixth とは語頭や母音の音が異なります。", ja: "会議室は3階です。" },
     { id: "listen:004", type: "dict", lv: 1,
       s: "She ____ the report yesterday.", ans: "finished",
       wrong: [
@@ -118,7 +118,7 @@ window.LISTENING = {
         ["revise", "revise は「修正する」です。音声は review(見直す) です。"],
         ["reveal", "reveal は「明かす」です。音声は review(見直す) です。"]
       ],
-      why: "音声は「review(見直す)」です。2つ目の音(v)が決め手です。", ja: "彼女は私に、契約書を見直すよう頼みました。" },
+      why: "review は /rɪˈvjuː/ と発音します。revise は後半が /vaɪz/、reveal は /viːl/ となるため、後半の母音や語尾まで聞き分けましょう。", ja: "彼女は私に、契約書を見直すよう頼みました。" },
     { id: "listen:014", type: "dict", lv: 3,
       s: "We need to ____ the deadline.", ans: "extend",
       wrong: [
@@ -134,7 +134,7 @@ window.LISTENING = {
         ["denied", "denied は「拒否された」です。音声は delayed(遅れた) です。"],
         ["detailed", "detailed は「詳しく説明された」です。音声は delayed(遅れた) です。"]
       ],
-      why: "音声は「delayed(遅れた)」です。語の終わりまで聞きます。", ja: "通関の問題で、積み荷は遅れました。" },
+      why: "delayed は後半が /leɪd/、denied は /naɪd/ です。語の中央の母音と子音の違いに注意しましょう。", ja: "通関の問題で、積み荷は遅れました。" },
     { id: "listen:016", type: "dict", lv: 3,
       s: "We will ____ the results next week.", ans: "release",
       wrong: [
@@ -142,7 +142,7 @@ window.LISTENING = {
         ["relieve", "relieve は「和らげる」です。音声は release(公表する) です。"],
         ["reveal", "reveal は「明かす」です。音声は release(公表する) です。"]
       ],
-      why: "音声は「release(公表する)」です。re- の後ろの音のちがいに注意します。", ja: "私たちは来週、結果を公表します。" },
+      why: "release は /rɪˈliːs/、receive は /rɪˈsiːv/ と発音します。後半の子音や語尾の音まで聞き分けましょう。", ja: "私たちは来週、結果を公表します。" },
     { id: "listen:017", type: "dict", lv: 3,
       s: "The company ____ its profits last year.", ans: "doubled",
       wrong: [
@@ -170,11 +170,11 @@ window.LISTENING = {
     { id: "listen:020", type: "dict", lv: 4,
       s: "The ____ was approved unanimously at the meeting.", ans: "proposal",
       wrong: [
-        ["proposition", "proposition は「命題・提案」(別の語)です。音声は proposal(提案) です。"],
+        ["population", "population は「人口」です。音声は proposal(提案) です。"],
         ["position", "position は「地位・立場」です。音声は proposal(提案) です。"],
         ["promotion", "promotion は「昇進・販売促進」です。音声は proposal(提案) です。"]
       ],
-      why: "音声は「proposal(提案)」です。proposition とは、語の終わりの音がちがいます。", ja: "その提案は、会議で全員一致で承認されました。" },
+      why: "音声は「proposal(提案)」です。population(人口)とは、後ろの音がちがいます。", ja: "その提案は、会議で全員一致で承認されました。" },
     { id: "listen:021", type: "resp", lv: 1,
       q: "Where is the meeting room?", ans: "It's on the second floor.",
       wrong: [
@@ -314,7 +314,7 @@ window.LISTENING = {
         ["No, the season is in summer.", "季節の話で、人を増やすべきだったかへの返事になっていません。"],
         ["Yes, she was hired last year.", "話題の人が違い、増員の話への返事になっていません。"]
       ],
-      why: "would have の後ろには hired more staff が省略されています。", ja: "質問：繁忙期の前に増員すべきでは?／答え：増員していたでしょうが、予算が削減されました。" },
+      why: "would have の後ろには hired more staff が省略されています。", ja: "質問：繁忙期の前に増員すべきでは?／答え：増員したかったのですが、予算が削減されてしまいました。" },
     { id: "listen:041", type: "dict", lv: 1,
       s: "The office opens at ____ in the morning.", ans: "eight",
       wrong: [
@@ -563,7 +563,7 @@ window.LISTENING = {
       turns: [
         ["F", "Is this seat taken?"],
         ["M", "No, please sit down."],
-        ["F", "Thanks. It's a very full train today."]
+        ["F", "Thanks. The train is really crowded today."]
       ],
       q: "Where are the speakers?", ans: "On a train",
       wrong: [
@@ -611,7 +611,7 @@ window.LISTENING = {
       turns: [
         ["F", "The printer on this floor isn't working."],
         ["M", "Did you check the paper?"],
-        ["F", "Yes, it's full. I think it's broken."],
+        ["F", "Yes, there's plenty of paper. I think it's broken."],
         ["M", "I'll call the repair service."]
       ],
       q: "What will the man do?", ans: "Call the repair service",
@@ -619,7 +619,7 @@ window.LISTENING = {
         ["Buy more paper", "紙は十分に入っていると女性が言っています。"],
         ["Fix the printer himself", "自分で直すとは言わず、業者に電話します。"]
       ],
-      why: "最後に男性が「修理業者に電話する」と言っています。", ja: "女性：このフロアのプリンターが動きません。／男性：紙は確認しましたか。／女性：はい、たくさん入っています。壊れていると思います。／男性：修理業者に電話します。" },
+      why: "最後に男性が「修理業者に電話する」と言っています。", ja: "女性：このフロアのプリンターが動きません。／男性：紙は確認しましたか。／女性：はい、紙は十分に入っています。壊れていると思います。／男性：修理業者に電話します。" },
     { id: "listen:078", type: "conv", lv: 2,
       turns: [
         ["M", "Are you coming to the staff lunch on Friday?"],
@@ -639,12 +639,12 @@ window.LISTENING = {
         ["F", "It's 4-5-2-9."],
         ["M", "Thank you. It will arrive tomorrow morning."]
       ],
-      q: "Why is the woman calling?", ans: "An order has not arrived",
+      q: "Why is the woman calling?", ans: "To ask about a delayed order.",
       wrong: [
         ["She wants to cancel an order", "取り消したいとは言っていません。届かない件です。"],
         ["She wants a refund", "返金の話は出てきません。届いていない注文の確認です。"]
       ],
-      why: "女性は「まだ届いていない」と伝えています。", ja: "女性：こんにちは、注文の件でお電話しました。まだ届いていません。／男性：確認します。注文番号を教えていただけますか。／女性：4529です。／男性：ありがとうございます。明日の朝に届きます。" },
+      why: "女性は、注文品が届いていないことを確認するために電話しています。", ja: "女性：こんにちは、注文の件でお電話しました。まだ届いていません。／男性：確認します。注文番号を教えていただけますか。／女性：4529です。／男性：ありがとうございます。明日の朝に届きます。" },
     { id: "listen:080", type: "conv", lv: 2,
       turns: [
         ["M", "Do you want to share a taxi to the airport?"],
@@ -829,7 +829,7 @@ window.LISTENING = {
       why: "cut the travel costs は「出張費を減らす」という意味です。", ja: "男性：予算案は見ましたか。／女性：見ました。正直、私たちは求めすぎだと思います。／男性：取締役会が承認しないかもしれません。／女性：出張費を減らして、出し直しましょう。" },
     { id: "listen:094", type: "conv", lv: 4,
       turns: [
-        ["F", "I'm still waiting for the contractor to call me back."],
+        ["F", "I'm still waiting for the contractor to arrive."],
         ["M", "Didn't he say he'd be here by ten?"],
         ["F", "Yes, and it's almost noon."],
         ["M", "Maybe you should try a different company."]
@@ -839,7 +839,7 @@ window.LISTENING = {
         ["The contractor has arrived", "来ておらず、まだ待っています。"],
         ["The woman should wait longer", "もっと待つのではなく、別の会社を勧めています。"]
       ],
-      why: "約束を守らない業者なので、別の会社を勧めています。", ja: "女性：業者からの折り返しの電話をまだ待っています。／男性：10時までに来ると言っていませんでしたか。／女性：はい、それにもう正午近くです。／男性：別の会社を試したほうがいいかもしれません。" },
+      why: "約束を守らない業者なので、別の会社を勧めています。", ja: "女性：業者が来るのをまだ待っています。／男性：10時までに来ると言っていませんでしたか。／女性：はい、それにもう正午近くです。／男性：別の会社を試したほうがいいかもしれません。" },
     { id: "listen:095", type: "conv", lv: 4,
       turns: [
         ["M", "Would you mind covering my shift on Saturday?"],
@@ -860,12 +860,12 @@ window.LISTENING = {
         ["F", "Not yet. Most visitors leave without buying anything."],
         ["M", "Then we need to look at the checkout page."]
       ],
-      q: "What concern does the man raise?", ans: "Sales have not increased",
+      q: "What problem do they identify?", ans: "Sales have not increased",
       wrong: [
         ["Traffic is too low", "アクセスは2倍になっており、少なくはありません。"],
         ["The ad campaign is too expensive", "広告費の話は出てきません。売上の話です。"]
       ],
-      why: "男性は「売上も増えているか」を心配しています。", ja: "女性：新しい広告を始めてから、サイトのアクセスが2倍になりました。／男性：いい知らせですが、売上も増えていますか。／女性：まだです。ほとんどの訪問者は何も買わずに帰ります。／男性：それなら、会計ページを見直す必要がありますね。" },
+      why: "アクセス数は2倍になりましたが、売上がまだ増えていない点が問題です。", ja: "女性：新しい広告を始めてから、サイトのアクセスが2倍になりました。／男性：いい知らせですが、売上も増えていますか。／女性：まだです。ほとんどの訪問者は何も買わずに帰ります。／男性：それなら、会計ページを見直す必要がありますね。" },
     { id: "listen:097", type: "conv", lv: 4,
       turns: [
         ["M", "I just got the quote for the office renovation."],

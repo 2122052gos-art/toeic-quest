@@ -22,7 +22,7 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.8';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.8.1';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const LS = window.LISTENING;           // リスニングデータ(listening-toeic.js)
   const LEVELS = GR.levels;              // 4段階のレベル(基礎・標準・応用・上級)
