@@ -44,7 +44,7 @@ window.LISTENING = {
         ["checked", "checked は「確認した」です。音声は finished(終えた) です。"],
         ["printed", "printed は「印刷した」です。音声は finished(終えた) です。"]
       ],
-      why: "音声は「finished(終えた)」です。過去を表す語の終わりの音(-ed)も聞き取りましょう。", ja: "彼女は昨日、報告書を仕上げました。" },
+      why: "音声は「finished」です。-ed は /t/ /d/ /ɪd/ の3種類。finished と checked は /t/、started と printed は /ɪd/ です。", ja: "彼女は昨日、報告書を仕上げました。" },
     { id: "listen:005", type: "dict", lv: 1,
       s: "We are ____ a new office next month.", ans: "opening",
       wrong: [
@@ -60,7 +60,7 @@ window.LISTENING = {
         ["seven thirty", "seven thirty は「7時30分」です。音声は six thirty(6時30分) です。"],
         ["six fifty", "six fifty は「6時50分」です。音声は six thirty(6時30分) です。"]
       ],
-      why: "音声は「six thirty」です。thirty は前の th を強く、thirteen は後ろの teen を強く言います。", ja: "電車は6時30分に出ます。" },
+      why: "音声は「six thirty」です。thirty は最初の音節、thirteen は後ろの teen を強く発音します。強く聞こえる位置に注目しましょう。", ja: "電車は6時30分に出ます。" },
     { id: "listen:007", type: "dict", lv: 2,
       s: "Please send me the ____ by Friday.", ans: "invoice",
       wrong: [
@@ -144,11 +144,11 @@ window.LISTENING = {
     { id: "listen:017", type: "dict", lv: 3,
       s: "The company ____ its profits last year.", ans: "doubled",
       wrong: [
-        ["doubted", "doubted は「疑った」です。音声は doubled(2倍にした) です。"],
-        ["troubled", "troubled は「悩ませた」です。音声は doubled(2倍にした) です。"],
-        ["double", "double は「2倍の・2倍にする(現在の形)」です。音声は doubled(2倍にした) です。"]
+        ["doubted", "doubted は「疑った」です。音声は doubled です。"],
+        ["troubled", "troubled は「悩ませた」です。音声は doubled です。"],
+        ["double", "double は「2倍の」で、現在の形です。音声は doubled です。"]
       ],
-      why: "音声は「doubled(2倍にした)」です。語の終わりの音(-led)まで聞き取りましょう。", ja: "その会社は昨年、利益を2倍にしました。" },
+      why: "音声は「doubled(2倍にした)」です。最後の音まで聞きましょう。", ja: "その会社は昨年、利益を2倍にしました。" },
     { id: "listen:018", type: "dict", lv: 4,
       s: "The ____ of the new policy has been postponed.", ans: "implementation",
       wrong: [
@@ -284,7 +284,7 @@ window.LISTENING = {
         ["I'll pay in cash.", "支払い方法の話で、「請求書を受け取ったか」への答えになりません。"],
         ["It was a great trip.", "旅行の話で、質問と関係がありません。"]
       ],
-      why: "「まだ受け取っていませんか」と聞かれたので、「はい、まだ届いていません」の意味で No, it hasn't arrived. が合います。", ja: "質問：まだ請求書を受け取っていないのですか。／答え：ええ、まだ届いていません。" },
+      why: "英語の No は「受け取っていない」という否定を表します。日本語の「はい、まだです」とは、答え方が逆になることがあります。", ja: "質問：まだ請求書を受け取っていないのですか。／答え：いいえ、まだ届いていません。" },
     { id: "listen:037", type: "resp", lv: 3,
       q: "How long will the renovation take?", ans: "About three weeks.",
       wrong: [
@@ -293,25 +293,245 @@ window.LISTENING = {
       ],
       why: "期間を聞かれたので、期間を答える「約3週間です」が合います。", ja: "質問：改装にはどれくらいかかりますか。／答え：約3週間です。" },
     { id: "listen:038", type: "resp", lv: 4,
-      q: "I thought the client was coming at noon.", ans: "No, the meeting was pushed back to two.",
+      q: "I thought the client was coming at noon.", ans: "Actually, the client isn't expected until two.",
       wrong: [
         ["She is from Seoul.", "客の出身地の話で、来る時間についての話になっていません。"],
-        ["Yes, I had lunch at noon.", "noon という言葉につられやすい答えですが、客の来る時間への返事になっていません。"]
+        ["Yes, I had lunch at noon.", "noon につられやすい答えですが、来る時間への返事ではありません。"]
       ],
-      why: "「正午だと思っていた」に、時間が変わったと伝える返事が合います。", ja: "質問：お客様は正午に来ると思っていました。／答え：いいえ、会議は2時に延びました。" },
+      why: "「正午」に対し、実際の時間を伝える返事が合います。", ja: "発言：お客様は正午に来ると思っていました。／答え：実際は2時までは来ません。" },
     { id: "listen:039", type: "resp", lv: 4,
-      q: "Would you rather take the train or drive?", ans: "Driving is faster.",
+      q: "Would you rather take the train or drive?", ans: "I'd rather drive. It's faster.",
       wrong: [
         ["Yes, I'd love to.", "A or B を選ぶ質問で、Yes / No では答えられません。"],
         ["She drove yesterday.", "過去の別の人の話で、自分がどちらを選ぶかを答えていません。"]
       ],
-      why: "「電車と車のどちらがよいか」を聞かれたので、片方を選ぶ「運転のほうが速いです」が合います。", ja: "質問：電車で行きますか、運転しますか。／答え：運転のほうが速いです。" },
+      why: "「電車と車のどちらか」を聞かれたので、どちらを選ぶかを直接答える I'd rather drive. が合います。", ja: "質問：電車で行きますか、運転しますか。／答え：車で行きたいです。その方が速いので。" },
     { id: "listen:040", type: "resp", lv: 4,
       q: "Shouldn't we have hired more staff before the busy season?", ans: "We would have, but the budget was cut.",
       wrong: [
         ["No, the season is in summer.", "季節の話で、人を増やすべきだったかへの返事になっていません。"],
-        ["Yes, she was hired last year.", "話題の人が違い、質問の内容(スタッフ増員)への返事になっていません。"]
+        ["Yes, she was hired last year.", "話題の人が違い、増員の話への返事になっていません。"]
       ],
-      why: "「増員すべきだったのでは」に、事情を答える返事が合います。", ja: "質問：繁忙期の前に増員すべきでは?／答え：そうしたかったが、予算が削られました。" }
+      why: "would have の後ろには hired more staff が省略されています。", ja: "質問：繁忙期の前に増員すべきでは?／答え：増員したかったが、予算が減りました。" },
+    { id: "listen:041", type: "dict", lv: 1,
+      s: "The office opens at ____ in the morning.", ans: "eight",
+      wrong: [
+        ["seven", "seven は「7」です。音声は eight(8) です。"],
+        ["eleven", "eleven は「11」です。音声は eight(8) です。"],
+        ["six", "six は「6」です。音声は eight(8) です。"]
+      ],
+      why: "音声は「eight(8)」です。数字は、音のちがいをつかみましょう。", ja: "事務所は朝8時に開きます。" },
+    { id: "listen:042", type: "dict", lv: 1,
+      s: "The bank is next to the ____.", ans: "station",
+      wrong: [
+        ["stadium", "stadium は「競技場」です。音声は station(駅) です。"],
+        ["statue", "statue は「像」です。音声は station(駅) です。"],
+        ["store", "store は「店」です。音声は station(駅) です。"]
+      ],
+      why: "音声は「station(駅)」です。st で始まる語が並ぶので、後ろの音まで聞きます。", ja: "銀行は駅のとなりです。" },
+    { id: "listen:043", type: "dict", lv: 2,
+      s: "The ____ costs twelve dollars.", ans: "ticket",
+      wrong: [
+        ["jacket", "jacket は「上着」です。音声は ticket(チケット) です。"],
+        ["packet", "packet は「小包」です。音声は ticket(チケット) です。"],
+        ["pocket", "pocket は「ポケット」です。音声は ticket(チケット) です。"]
+      ],
+      why: "音声は「ticket(チケット)」です。語の最初の音に注意します。", ja: "そのチケットは12ドルです。" },
+    { id: "listen:044", type: "dict", lv: 2,
+      s: "The price rose from twelve to ____ dollars.", ans: "twenty",
+      wrong: [
+        ["fifteen", "fifteen は「15」です。音声は twenty(20) です。"],
+        ["thirty", "thirty は「30」です。音声は twenty(20) です。"],
+        ["sixty", "sixty は「60」です。音声は twenty(20) です。"]
+      ],
+      why: "音声は「twenty(20)」です。-teen の数字は、後ろの teen を強く言います。", ja: "価格は12ドルから20ドルに上がりました。" },
+    { id: "listen:045", type: "dict", lv: 3,
+      s: "The manager will ____ the new policy tomorrow.", ans: "announce",
+      wrong: [
+        ["pronounce", "pronounce は「発音する」です。音声は announce(発表する) です。"],
+        ["renounce", "renounce は「放棄する」です。音声は announce(発表する) です。"],
+        ["denounce", "denounce は「非難する」です。音声は announce(発表する) です。"]
+      ],
+      why: "音声は「announce(発表する)」です。最初の音が決め手です。", ja: "マネージャーは明日、新しい方針を発表します。" },
+    { id: "listen:046", type: "dict", lv: 3,
+      s: "We need to ____ the budget before the meeting.", ans: "approve",
+      wrong: [
+        ["improve", "improve は「改善する」です。音声は approve(承認する) です。"],
+        ["remove", "remove は「取り除く」です。音声は approve(承認する) です。"],
+        ["prove", "prove は「証明する」です。音声は approve(承認する) です。"]
+      ],
+      why: "音声は「approve(承認する)」です。語の最初の音に注意します。", ja: "会議の前に、予算を承認する必要があります。" },
+    { id: "listen:047", type: "dict", lv: 3,
+      s: "The ____ was held in the main hall last week.", ans: "ceremony",
+      wrong: [
+        ["seminar", "seminar は「セミナー」です。音声は ceremony(式典) です。"],
+        ["symphony", "symphony は「交響曲」です。音声は ceremony(式典) です。"],
+        ["celebration", "celebration は「お祝い」です。音声は ceremony(式典) です。"]
+      ],
+      why: "音声は「ceremony(式典)」です。語の最初の音が決め手です。", ja: "式典は先週、大ホールで行われました。" },
+    { id: "listen:048", type: "dict", lv: 4,
+      s: "The supplier failed to ____ the order on time.", ans: "fulfill",
+      wrong: [
+        ["fill", "fill は「満たす・記入する」です。音声は fulfill(果たす) です。"],
+        ["refund", "refund は「返金する」です。音声は fulfill(果たす) です。"],
+        ["forfeit", "forfeit は「失う」です。音声は fulfill(果たす) です。"]
+      ],
+      why: "音声は「fulfill(果たす)」です。fill とは、最初の音がちがいます。", ja: "仕入先は、期日どおりに注文を果たせませんでした。" },
+    { id: "listen:049", type: "dict", lv: 4,
+      s: "The board will ____ the merger next month.", ans: "finalize",
+      wrong: [
+        ["finance", "finance は「資金を出す」です。音声は finalize(最終決定する) です。"],
+        ["finish", "finish は「終える」です。音声は finalize(最終決定する) です。"],
+        ["refine", "refine は「磨き上げる」です。音声は finalize(最終決定する) です。"]
+      ],
+      why: "音声は「finalize(最終決定する)」です。語の中ほどの音まで聞きます。", ja: "取締役会は来月、合併を最終決定します。" },
+    { id: "listen:050", type: "dict", lv: 4,
+      s: "Mr. Lee was ____ to the regional office last month.", ans: "transferred",
+      wrong: [
+        ["transmitted", "transmitted は「送信された」です。音声と別の語です。"],
+        ["transformed", "transformed は「変えられた」です。音声と別の語です。"],
+        ["translated", "translated は「翻訳された」です。音声と別の語です。"]
+      ],
+      why: "音声は「transferred(異動した)」です。後ろの音まで聞きましょう。", ja: "Lee さんは先月、地方事務所へ異動しました。" },
+    { id: "listen:051", type: "resp", lv: 1,
+      q: "Where did you put the report?", ans: "It's on your desk.",
+      wrong: [
+        ["Yes, I read the report.", "Where は場所を聞く質問です。Yes / No では答えられません。"],
+        ["By the end of the week.", "期限を答えています。Where には場所で答えます。"]
+      ],
+      why: "「どこ」と聞かれたので、場所を答える「あなたの机の上です」が合います。", ja: "質問：報告書をどこに置きましたか。／答え：あなたの机の上です。" },
+    { id: "listen:052", type: "resp", lv: 1,
+      q: "How much is this jacket?", ans: "It's forty dollars.",
+      wrong: [
+        ["Yes, it's very warm.", "値段を聞かれているので、Yes / No では答えられません。"],
+        ["On the second floor.", "場所を答えています。How much には値段で答えます。"]
+      ],
+      why: "「いくら」と聞かれたので、値段を答える「40ドルです」が合います。", ja: "質問：この上着はいくらですか。／答え：40ドルです。" },
+    { id: "listen:053", type: "resp", lv: 1,
+      q: "Does this bus go to the airport?", ans: "Yes, every thirty minutes.",
+      wrong: [
+        ["Yes, she is a pilot.", "人の話で、バスが空港に行くかへの答えになっていません。"],
+        ["It was very expensive.", "値段の話で、バスが空港に行くかへの答えになっていません。"]
+      ],
+      why: "「空港に行きますか」に Yes と答え、30分ごとに出ると付け足す返事が合います。", ja: "質問：このバスは空港に行きますか。／答え：はい、30分ごとに出ます。" },
+    { id: "listen:054", type: "resp", lv: 2,
+      q: "Who will lead the training session?", ans: "Ms. Brown, I believe.",
+      wrong: [
+        ["It will be in Room 5.", "場所を答えています。Who には人で答えます。"],
+        ["Yes, it was very long.", "Who は人を聞く質問で、Yes / No では答えられません。"]
+      ],
+      why: "「だれが」と聞かれたので、人を答える「Brown さんだと思います」が合います。", ja: "質問：研修はだれが進行しますか。／答え：Brown さんだと思います。" },
+    { id: "listen:055", type: "resp", lv: 2,
+      q: "Would you like to join us for lunch?", ans: "Thanks, I'd love to.",
+      wrong: [
+        ["It was a long lunch.", "誘いへの返事になっていません。「ぜひ」「すみません」などで答えます。"],
+        ["At noon yesterday.", "時を答えています。誘いに答えていません。"]
+      ],
+      why: "昼食に誘われたので、「ありがとう、ぜひ」と答える返事が合います。", ja: "質問：私たちと昼食をごいっしょしませんか。／答え：ありがとう、ぜひ。" },
+    { id: "listen:056", type: "resp", lv: 2,
+      q: "What's the best way to get to the museum?", ans: "You can take the subway.",
+      wrong: [
+        ["It closes at five.", "閉館時間の話で、行き方を聞かれたことへの答えになっていません。"],
+        ["Yes, it's a good museum.", "What で始まる質問なので、Yes / No では答えられません。"]
+      ],
+      why: "行き方を聞かれたので、方法を答える「地下鉄に乗れます」が合います。", ja: "質問：美術館への行き方で、いちばんよいのは何ですか。／答え：地下鉄に乗れます。" },
+    { id: "listen:057", type: "resp", lv: 2,
+      q: "Why is the printer not working?", ans: "It's out of paper.",
+      wrong: [
+        ["Next to the copy machine.", "場所を答えています。Why には理由で答えます。"],
+        ["Yes, I printed it.", "Why は理由を聞く質問で、Yes / No では答えられません。"]
+      ],
+      why: "「なぜ動かないのか」と聞かれたので、理由を答える「紙切れです」が合います。", ja: "質問：なぜプリンターが動かないのですか。／答え：紙切れです。" },
+    { id: "listen:058", type: "resp", lv: 2,
+      q: "Could I speak to the manager?", ans: "She's in a meeting right now.",
+      wrong: [
+        ["Yes, I could speak French.", "Could I は取り次ぎを頼む言い方です。言語の話になっていません。"],
+        ["The meeting was great.", "meeting という言葉につられやすい答えですが、取り次ぎへの返事になっていません。"]
+      ],
+      why: "取り次ぎを頼まれたので、「いまは会議中です」と、今すぐは無理な事情を答える返事が合います。", ja: "質問：マネージャーとお話しできますか。／答え：彼女はいま会議中です。" },
+    { id: "listen:059", type: "resp", lv: 3,
+      q: "When is the project deadline?", ans: "It was extended until next Friday.",
+      wrong: [
+        ["The project manager is Mr. Lee.", "project という言葉につられやすい答えですが、When(いつ)に答えていません。"],
+        ["In the main conference room.", "場所を答えています。When には時で答えます。"]
+      ],
+      why: "「いつ」と聞かれたので、時を答える「来週の金曜日まで延びました」が合います。", ja: "質問：プロジェクトの締め切りはいつですか。／答え：来週の金曜日まで延びました。" },
+    { id: "listen:060", type: "resp", lv: 3,
+      q: "Do you have a copy of the schedule?", ans: "I think Sam has one.",
+      wrong: [
+        ["Yes, it's scheduled for ten o'clock.", "schedule という言葉につられやすい答えですが、コピーを持っているかへの返事になっていません。"],
+        ["The copy machine is on the third floor.", "copy という言葉につられやすい答えですが、持っているかへの返事になっていません。"]
+      ],
+      why: "「持っていますか」に、「Sam が持っていると思います」と、持っている人を教える返事が合います。", ja: "質問：予定表のコピーを持っていますか。／答え：Sam が持っていると思います。" },
+    { id: "listen:061", type: "resp", lv: 3,
+      q: "How was the sales presentation?", ans: "It went better than expected.",
+      wrong: [
+        ["Yes, I presented it.", "How was 〜 は感想を聞く質問で、Yes / No では答えられません。"],
+        ["The sales office is closed.", "sales という言葉につられやすい答えですが、発表の感想になっていません。"]
+      ],
+      why: "「どうでしたか」と感想を聞かれたので、「思ったよりうまくいきました」が合います。", ja: "質問：販売の発表はどうでしたか。／答え：思ったよりうまくいきました。" },
+    { id: "listen:062", type: "resp", lv: 3,
+      q: "Would you mind sending the file again?", ans: "No problem, I'll do it now.",
+      wrong: [
+        ["Yes, the file is large.", "Would you mind 〜? に Yes と答えると、「いやです」の意味になり、この返事では意味も合いません。"],
+        ["It's in the red folder.", "場所を答えています。再送の依頼への返事になっていません。"]
+      ],
+      why: "再送を頼まれたので、「かまいません、すぐにやります」と引き受ける返事が合います。", ja: "質問：ファイルをもう一度送っていただけますか。／答え：いいですよ、すぐにやります。" },
+    { id: "listen:063", type: "resp", lv: 3,
+      q: "Who should I contact about the invoice?", ans: "Try the accounting department.",
+      wrong: [
+        ["It's due on the fifth.", "invoice の期限の話で、Who(だれ)に答えていません。"],
+        ["Yes, I contacted them.", "Who は人や部署を聞く質問で、Yes / No では答えられません。"]
+      ],
+      why: "「だれに連絡すべきか」と聞かれたので、部署を答える「経理部に聞いてみて」が合います。", ja: "質問：請求書については、だれに連絡すればよいですか。／答え：経理部に聞いてみてください。" },
+    { id: "listen:064", type: "resp", lv: 3,
+      q: "Is the conference room available this afternoon?", ans: "It's booked until three.",
+      wrong: [
+        ["Yes, the conference was great.", "conference という言葉につられやすい答えですが、部屋が空いているかへの返事になっていません。"],
+        ["Her afternoon flight was late.", "afternoon という言葉につられやすい答えですが、部屋の空き状況への返事になっていません。"]
+      ],
+      why: "「空いていますか」に、「3時まで予約が入っています」と、空き状況を答える返事が合います。", ja: "質問：会議室は今日の午後、空いていますか。／答え：3時まで予約が入っています。" },
+    { id: "listen:065", type: "resp", lv: 4,
+      q: "Haven't the new employees received their badges?", ans: "They're being printed today.",
+      wrong: [
+        ["Yes, they received a warm welcome.", "received につられやすい答えですが、バッジの話ではありません。"],
+        ["The employees' lounge is closed.", "employees につられやすい答えですが、バッジの状況ではありません。"]
+      ],
+      why: "「まだ?」に、「今日印刷中です」と状況を答える返事が合います。", ja: "質問：新入社員は、まだバッジを受け取っていないのですか。／答え：今日印刷中です。" },
+    { id: "listen:066", type: "resp", lv: 4,
+      q: "I'd like to reschedule my appointment.", ans: "Certainly. When would be convenient?",
+      wrong: [
+        ["Yes, I like the schedule.", "like や schedule につられやすい答えですが、日程変更の申し出への返事になっていません。"],
+        ["My appointment is at the dentist.", "appointment という言葉につられやすい答えですが、変更の申し出への対応になっていません。"]
+      ],
+      why: "日程の変更を申し出られたので、「承知しました。いつがよろしいですか」と次を聞く返事が合います。", ja: "発言：予約の日時を変更したいのですが。／答え：承知しました。いつがよろしいですか。" },
+    { id: "listen:067", type: "resp", lv: 4,
+      q: "Why don't you take tomorrow off?", ans: "That's a good idea. I need a break.",
+      wrong: [
+        ["Because tomorrow is a holiday.", "Why don't you 〜 は提案です。理由を答える形では、返事になりません。"],
+        ["Yes, I took the day off yesterday.", "提案への返事のようですが、過去の話で「明日休むか」への答えになっていません。"]
+      ],
+      why: "Why don't you 〜 は「〜してはどうですか」という提案です。「いい考えですね」と受け入れる返事が合います。", ja: "質問：明日、休みをとってはどうですか。／答え：いい考えですね。休憩が必要です。" },
+    { id: "listen:068", type: "resp", lv: 4,
+      q: "Do you know if the vendor has confirmed the order?", ans: "I haven't heard back yet.",
+      wrong: [
+        ["Yes, the order form is online.", "order という言葉につられやすい答えですが、確認されたかへの返事になっていません。"],
+        ["The vendor is from Spain.", "vendor の話ですが、注文が確認されたかに答えていません。"]
+      ],
+      why: "「確認されたか知っていますか」に、「まだ返事が来ていません」と、分からない事情を答える返事が合います。", ja: "質問：業者が注文を確認したか、ご存じですか。／答え：まだ返事が来ていません。" },
+    { id: "listen:069", type: "resp", lv: 4,
+      q: "The quarterly report isn't finished, is it?", ans: "It will be ready by noon.",
+      wrong: [
+        ["Yes, I read the quarterly newsletter.", "quarterly という言葉につられやすい答えですが、報告書が終わったかへの返事になっていません。"],
+        ["No, the finish line is over there.", "finished と似た finish につられやすい答えですが、意味が合いません。"]
+      ],
+      why: "「終わっていないですよね」に、「正午までには用意できます」と、仕上がる時期を答える返事が合います。", ja: "質問：四半期報告書は、まだ終わっていないのですよね。／答え：正午までには用意できます。" },
+    { id: "listen:070", type: "resp", lv: 4,
+      q: "How soon can you deliver the replacement parts?", ans: "Within two business days.",
+      wrong: [
+        ["They are replacements for the old model.", "parts につられやすい答えですが、期間を答えていません。"],
+        ["Yes, we deliver on weekends.", "How soon は時間を聞くので、Yes / No では答えられません。"]
+      ],
+      why: "「どれくらい早く」には、期間で答えます。", ja: "質問：交換部品は、どれくらい早く届きますか。／答え：営業日で2日以内です。" }
   ]
 };

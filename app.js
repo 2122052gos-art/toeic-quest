@@ -22,7 +22,7 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.6';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.6.1';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const LS = window.LISTENING;           // リスニングデータ(listening-toeic.js)
   const LEVELS = GR.levels;              // 4段階のレベル(基礎・標準・応用・上級)
@@ -535,7 +535,7 @@
     } else if (answered) {
       h += '<div class="gsent">' + esc(it.q) + '<div class="gja">' + esc(it.ja) + '</div></div>';
     } else {
-      h += '<div class="gsent lhide">🎧 質問は音声だけです。聞いてから選びましょう</div>';
+      h += '<div class="gsent lhide">🎧 ' + (/\?\s*$/.test(it.q) ? '質問' : '発言') + 'は音声だけです。聞いてから選びましょう</div>';
     }
     h += '</div><div class="choices">';
     q.choices.forEach(function (c, i) {
