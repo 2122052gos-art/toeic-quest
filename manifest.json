@@ -1,0 +1,13 @@
+{
+  "name": "TOEIC Quest",
+  "short_name": "TOEIC Quest",
+  "description": "TOEIC学習アプリ（単語・ゲーム要素）",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f1",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
