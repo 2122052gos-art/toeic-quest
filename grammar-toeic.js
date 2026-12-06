@@ -431,7 +431,7 @@ window.GRAMMAR = {
         ["despite", "despite は前置詞で、あとに名詞が続きます。意味も合いません。"],
         ["because of", "because of は前置詞で、あとに名詞が続きます。文は続けられません。"]
       ],
-      why: "あとが文(fewer than ten people sign up)なので、文をつなぐ接続詞が必要です。「もし〜なら」の条件を表す if です。ほかの3つは前置詞で、あとに名詞が続きます。なお unless は「〜でない限り」で意味が逆になるので、if と区別しましょう。",
+      why: "あとが文なので、文をつなぐ接続詞が必要です。「もし〜なら」は if です。ほかは前置詞です。なお unless(〜でない限り)は意味が逆になります。",
       point: "if は「もし〜なら」(条件)。接続詞のあとは文が続く。",
       ja: "申込みが10人に満たなければ、ツアーを中止します。" },
     { id: "grammar:041", topic: "conj", lv: 2,
@@ -633,6 +633,306 @@ window.GRAMMAR = {
       ],
       why: "人(Anyone)を説明し、あとの動詞 wants の主語になるので who です。",
       point: "人 + who + 動詞。",
-      ja: "チームへの参加を希望する人は、イトウさんに連絡してください。" }
+      ja: "チームへの参加を希望する人は、イトウさんに連絡してください。" },
+    { id: "grammar:061", topic: "art", lv: 1,
+      s: "The seminar will last about ____ hour.", ans: "an",
+      wrong: [
+        ["a", "a は子音の音で始まる語の前に使います。hour の h は発音しないので、母音の音(アワー)で始まり、an が必要です。"],
+        ["the", "the は特定のものを指すときに使います。「約1時間」と数えるときには、a / an を使います。"],
+        ["any", "any は「どんな〜でも」などの意味で、「1時間」と数える言い方にはなりません。"]
+      ],
+      why: "「約1時間」は a / an + 数えられる名詞です。hour の h は発音しないので、母音の音で始まる語の前に使う an になります。",
+      point: "a / an は、つづりではなく発音で決まる(an hour, an MBA, a university)。",
+      ja: "そのセミナーは約1時間続きます。" },
+    { id: "grammar:062", topic: "art", lv: 1,
+      s: "Mr. Lee is ____ excellent negotiator.", ans: "an",
+      wrong: [
+        ["a", "excellent は母音の音(エ)で始まるので、a ではなく an を使います。"],
+        ["many", "many は複数のものに使う言葉です。negotiator は1人なので合いません。"],
+        ["these", "these は複数のものに使う言葉です。negotiator は1人を表す単数形なので合いません。"]
+      ],
+      why: "negotiator(交渉人)は1人で、数えられる名詞です。excellent は母音の音で始まるので、an を使います。",
+      point: "a / an は、次に来る語(形容詞を含む)の最初の音で決まる。",
+      ja: "リーさんは優れた交渉人です。" },
+    { id: "grammar:063", topic: "art", lv: 2,
+      s: "She was ____ first employee to reach the sales goal.", ans: "the",
+      wrong: [
+        ["a", "「最初の」のように順番を表す語(first, second)の前には、a ではなく the を使います。"],
+        ["an", "an は母音の音で始まる語の前に使います。first は子音の音で、順番を表す語には the を使います。"],
+        ["each", "each は「それぞれの」という意味で、「最初の1人」という順番の意味と合いません。"]
+      ],
+      why: "first(最初の)のような順番を表す語の前には、ふつう the を付けます。「最初に達成した1人」とひとつに決まるからです。",
+      point: "first / second / last / only / same の前は the。",
+      ja: "彼女は、売上目標に最初に到達した社員でした。" },
+    { id: "grammar:064", topic: "art", lv: 2,
+      s: "We ordered ____ same printer as last year.", ans: "the",
+      wrong: [
+        ["a", "same(同じ)の前には a は使えません。same は the とセットで使います。"],
+        ["an", "same の前には a / an とも使えません。「同じ〜」は the same と言います。"],
+        ["some", "some は「いくつかの」という意味で、same とは一緒に使いません。"]
+      ],
+      why: "「同じ〜」は the same と言います。the same ～ as … で「…と同じ〜」です。",
+      point: "the same ～ as … ＝「…と同じ〜」。same の前は必ず the。",
+      ja: "私たちは、昨年と同じプリンターを注文しました。" },
+    { id: "grammar:065", topic: "art", lv: 3,
+      s: "Mr. Abe received ____ MBA from a university in Canada.", ans: "an",
+      wrong: [
+        ["a", "MBA は「エム・ビー・エー」と母音の音(エ)で始まるので、a ではなく an を使います。"],
+        ["many", "many は複数のものに使います。MBA(学位)は1つなので合いません。"],
+        ["these", "these は複数のものに使います。ここは学位が1つなので合いません。"]
+      ],
+      why: "MBA は「エム」と母音の音で始まるので an を使います。(つづりは M で子音ですが、発音で決まります。)",
+      point: "a / an は、つづりでなく発音で決める。MBA, FAQ, X-ray は an。",
+      ja: "アベさんは、カナダの大学でMBA(経営学修士)を取得しました。" },
+    { id: "grammar:066", topic: "art", lv: 3,
+      s: "It was such ____ successful event that we plan to hold it again next year.", ans: "a",
+      wrong: [
+        ["an", "successful は子音の音(サ)で始まるので、an ではなく a です。"],
+        ["the", "such のあとに the は置きません。such a + 形容詞 + 名詞 の形です。"],
+        ["one", "one は such のあとには置けません。単数の event には a が必要です。"]
+      ],
+      why: "such のあとは a / an + 形容詞 + 名詞 の順になります。successful は子音の音で始まるので a です。",
+      point: "such a + 形容詞 + 名詞(「とても〜な…」)。",
+      ja: "それはとても成功したイベントだったので、来年もまた開催するつもりです。" },
+    { id: "grammar:067", topic: "art", lv: 3,
+      s: "The training session starts in half ____ hour.", ans: "an",
+      wrong: [
+        ["a", "hour は h を発音せず母音の音で始まるので、a ではなく an です。"],
+        ["another", "another は「もうひとつの」という意味で、half のあとに置く言い方がありません。"],
+        ["every", "every は「毎〜」の意味で、「30分」という言い方とは関係がありません。"]
+      ],
+      why: "「30分」は half an hour と言います。hour は母音の音で始まるので an です。",
+      point: "half an hour ＝「30分」。hour は母音の音なので an。",
+      ja: "研修は30分後に始まります。" },
+    { id: "grammar:068", topic: "art", lv: 3,
+      s: "Ms. Cruz is by far ____ most experienced member of the team.", ans: "the",
+      wrong: [
+        ["a", "by far(はるかに)のあとの「最も〜」という最上級には、a ではなく the を付けます。"],
+        ["an", "an は母音の音の前に使います。most は子音の音で、最上級には the が必要です。"],
+        ["that", "that は「あの」と指す言葉で、最上級の most とは一緒に使いません。"]
+      ],
+      why: "most experienced(最も経験豊富な)は最上級です。最上級にはふつう the を付けます。",
+      point: "最上級(the most ～ / the ～est)の前は the。",
+      ja: "クルーズさんは、チームの中でずば抜けて経験豊富な人です。" },
+    { id: "grammar:069", topic: "art", lv: 2,
+      s: "She is ____ only employee who speaks Portuguese.", ans: "the",
+      wrong: [
+        ["a", "only(唯一の)の前には a は使いません。「ひとつに決まる」ので the です。"],
+        ["an", "「唯一の」と言うときは the only です。an only は an only child(ひとりっ子)のように、決まった言い方でしか使いません。"],
+        ["each", "each は「それぞれの」の意味で、「唯一の」という意味と矛盾します。"]
+      ],
+      why: "「唯一の〜」は the only ～ と言います。ひとつに決まるので the です。",
+      point: "the only / the same / the first など、ひとつに決まる語の前は the。",
+      ja: "彼女はポルトガル語を話せる唯一の社員です。" },
+    { id: "grammar:070", topic: "art", lv: 4,
+      s: "It was too difficult ____ problem for the new staff to solve.", ans: "a",
+      wrong: [
+        ["an", "problem は子音の音で始まるので、an ではなく a です。"],
+        ["the", "too + 形容詞 のあとの形は a + 名詞 です。the は使いません。"],
+        ["one", "one は too difficult のあとに置く形が成り立ちません。"]
+      ],
+      why: "too + 形容詞 + a + 名詞 の語順です(a difficult problem の a が、形容詞のうしろに移ります)。problem は子音の音なので a です。",
+      point: "too / so / as / how + 形容詞 + a + 名詞 の語順になる。",
+      ja: "それは新人スタッフが解くには難しすぎる問題でした。" },
+    { id: "grammar:071", topic: "cnt", lv: 1,
+      s: "Please give me some ____ about the new schedule.", ans: "information",
+      wrong: [
+        ["informations", "information は数えられない名詞(不可算名詞)なので、s を付けて複数形にしません。"],
+        ["informational", "形容詞(情報の)です。some のあとには名詞が必要です。"],
+        ["inform", "動詞(知らせる)です。some のあとには名詞が必要です。information(名詞)とつづりが似ているので注意しましょう。"]
+      ],
+      why: "information(情報)は数えられない名詞で、some information の形で使います。",
+      point: "information / advice / equipment / furniture / luggage / news は数えられない。a や s を付けない。",
+      ja: "新しいスケジュールについて、情報を教えてください。" },
+    { id: "grammar:072", topic: "cnt", lv: 2,
+      s: "The company bought new ____ for the factory.", ans: "equipment",
+      wrong: [
+        ["equipments", "equipment は数えられない名詞で、複数形の s は付けません。"],
+        ["equipped", "equip(備え付ける)の過去分詞です。new のあとには名詞が必要で、for the factory とも合いません。"],
+        ["equipment's", "「機器の」という所有を表す形で、for the factory の前に置く形としては合いません。"]
+      ],
+      why: "equipment(機器)は数えられない名詞です。複数形にせず、そのまま使います。",
+      point: "数えるときは a piece of equipment。",
+      ja: "その会社は、工場のために新しい機器を購入しました。" },
+    { id: "grammar:073", topic: "cnt", lv: 2,
+      s: "Ms. Lee gave us useful ____ on how to write a résumé.", ans: "advice",
+      wrong: [
+        ["advices", "advice は数えられない名詞で、複数形にしません。"],
+        ["advise", "動詞(助言する)です。useful のあとには名詞が必要です。advice(名詞)とつづりが似ているので注意しましょう。"],
+        ["advising", "advise の -ing の形(助言すること)で、useful のあとの名詞としては意味が合いません。"]
+      ],
+      why: "advice(助言)は数えられない名詞です。useful advice の形で使います。動詞は advise です。",
+      point: "名詞は advice(ス)、動詞は advise(ズ)。",
+      ja: "リーさんは、履歴書の書き方について役に立つ助言をしてくれました。" },
+    { id: "grammar:074", topic: "cnt", lv: 3,
+      s: "We received a lot of positive ____ from our customers.", ans: "feedback",
+      wrong: [
+        ["feedbacks", "feedback は数えられない名詞で、複数形の s は付けません。"],
+        ["feedback's", "「意見の」という所有を表す形で、a lot of positive のあとの名詞としては合いません。"],
+        ["feeding", "「食べ物を与えること」という別の意味の語で、「お客様からの意見」には合いません。"]
+      ],
+      why: "feedback(意見・反応)は数えられない名詞です。a lot of positive feedback の形になります。",
+      point: "a lot of は、数えられる名詞にも数えられない名詞にも使える。",
+      ja: "私たちはお客様から、多くの好意的なご意見をいただきました。" },
+    { id: "grammar:075", topic: "cnt", lv: 2,
+      s: "Please keep your ____ with you at all times.", ans: "luggage",
+      wrong: [
+        ["luggages", "luggage は数えられない名詞で、複数形にしません。"],
+        ["baggages", "baggage(手荷物)も数えられない名詞で、複数形にしません。"],
+        ["carrying", "動詞 carry の -ing の形で、your のあとの名詞としては合いません。"]
+      ],
+      why: "luggage(手荷物)は数えられない名詞です。your luggage の形で、s は付けません。",
+      point: "数えるときは a piece of luggage / two pieces of luggage。",
+      ja: "手荷物は、常にお手元に置いてください。" },
+    { id: "grammar:076", topic: "cnt", lv: 2,
+      s: "The showroom has a large selection of ____.", ans: "furniture",
+      wrong: [
+        ["furnitures", "furniture は数えられない名詞で、複数形の s は付けません。"],
+        ["furnish", "動詞(備え付ける)です。of のあとには名詞が必要です。"],
+        ["furnished", "furnish の過去分詞(備え付けられた)で、of のあとの名詞としては合いません。"]
+      ],
+      why: "furniture(家具)は数えられない名詞です。a large selection of furniture の形になります。",
+      point: "家具1つは a piece of furniture。",
+      ja: "そのショールームには、豊富な種類の家具があります。" },
+    { id: "grammar:077", topic: "cnt", lv: 2,
+      s: "The ____ about the merger surprised everyone.", ans: "news",
+      wrong: [
+        ["newses", "news は s で終わりますが、複数形ではなく数えられない名詞です。newses という形はありません。"],
+        ["new", "new は形容詞(新しい)です。The のあとには名詞が必要です。"],
+        ["newly", "副詞(最近)です。The のあとには名詞が必要です。"]
+      ],
+      why: "news(ニュース)は数えられない名詞です。s で終わっていても複数形ではありません。",
+      point: "news は単数扱い。1つは a piece of news。",
+      ja: "合併についての知らせは、みんなを驚かせました。" },
+    { id: "grammar:078", topic: "cnt", lv: 3,
+      s: "We thank everyone for the ____ provided during the renovation.", ans: "assistance",
+      wrong: [
+        ["assistances", "assistance は数えられない名詞で、複数形にしません。"],
+        ["assisting", "assist の -ing の形で、「手伝うこと」という動作の意味です。the assisting provided では意味が通りません。"],
+        ["assisted", "assist の過去分詞(手伝われた)で、the のあとの名詞としては合いません。"]
+      ],
+      why: "assistance(手助け)は数えられない名詞です。the assistance provided(提供された手助け)の形になります。",
+      point: "assistance は数えられない名詞。provided は「提供された」と後ろから説明している。",
+      ja: "改装中にお力添えくださった皆さまに感謝いたします。" },
+    { id: "grammar:079", topic: "plu", lv: 1,
+      s: "Two ____ from the Tokyo office will attend the meeting.", ans: "employees",
+      wrong: [
+        ["employee", "Two(2人の)のあとの名詞は複数形が必要です。employee は単数形です。"],
+        ["employee's", "「従業員の」という持ち主を表す形で、「2人の従業員」という人数を表せません。"],
+        ["employed", "動詞 employ(雇う)の過去分詞です。Two のあとには名詞が必要です。"]
+      ],
+      why: "Two(2つの)のあとには、複数形の名詞が来ます。employees です。",
+      point: "2つ以上の数のあとは複数形(two employees)。",
+      ja: "東京オフィスの従業員2人が会議に出席します。" },
+    { id: "grammar:080", topic: "plu", lv: 1,
+      s: "Each ____ must sign the form before the interview.", ans: "applicant",
+      wrong: [
+        ["applicants", "Each(それぞれの)のあとには単数形が来ます。複数形の applicants は合いません。"],
+        ["applicants'", "複数の人の持ち物を表す形で、Each のあとの主語になる名詞ではありません。"],
+        ["apply", "動詞(応募する)です。Each のあとには名詞が必要です。"]
+      ],
+      why: "Each のあとの名詞は、1人1人を表す単数形です。applicant(応募者)が入ります。",
+      point: "each / every + 単数名詞。",
+      ja: "応募者は、面接の前にそれぞれ書類に署名しなければなりません。" },
+    { id: "grammar:081", topic: "plu", lv: 2,
+      s: "The two ____ of the building are both open to the public.", ans: "entrances",
+      wrong: [
+        ["entrance", "two(2つの)のあとは複数形が必要です。entrance は単数形で、動詞 are とも合いません。"],
+        ["entrance's", "「入口の」という所有を表す形で、主語になる名詞としては合いません。"],
+        ["entering", "動詞 enter の -ing の形で、「入ること」の意味になり、both open(どちらも開いている)と合いません。"]
+      ],
+      why: "two と both(どちらも)があるので、複数形の entrances です。動詞も are になっています。",
+      point: "two / both / several / many のあとは複数形。",
+      ja: "そのビルの2つの入口は、どちらも一般に開放されています。" },
+    { id: "grammar:082", topic: "plu", lv: 2,
+      s: "We have received many ____ about the delayed shipment.", ans: "complaints",
+      wrong: [
+        ["complaint", "many のあとには複数形が来ます。complaint は単数形です。"],
+        ["complaint's", "「苦情の」という所有を表す形で、many のあとの名詞としては合いません。"],
+        ["complained", "動詞 complain(苦情を言う)の過去形です。many のあとには名詞が必要です。"]
+      ],
+      why: "many(多くの)のあとは複数形の名詞です。complaints(苦情)が入ります。",
+      point: "many + 複数名詞 / much + 数えられない名詞。",
+      ja: "配送の遅れについて、多くの苦情が寄せられています。" },
+    { id: "grammar:083", topic: "plu", lv: 3,
+      s: "One of our ____ will contact you within two days.", ans: "representatives",
+      wrong: [
+        ["representative", "One of(〜のうちの1人)のあとは複数形が来ます。representative は単数形です。"],
+        ["representative's", "「担当者の」という所有を表す形で、One of のあとには使えません。"],
+        ["representing", "動詞 represent の -ing の形で、One of our のあとの名詞としては合いません。"]
+      ],
+      why: "One of ～ の「～」は、複数形の名詞です。「私たちの担当者たちのうちの1人」という意味になります。",
+      point: "one of + 複数名詞 + 単数の動詞。",
+      ja: "担当者の1人が、2日以内にご連絡いたします。" },
+    { id: "grammar:084", topic: "plu", lv: 3,
+      s: "Several ____ were left on the desk after the meeting.", ans: "documents",
+      wrong: [
+        ["document", "Several(いくつかの)のあとには複数形が来ます。document は単数形で、were とも合いません。"],
+        ["document's", "「書類の」という所有を表す形で、Several のあとの名詞としては合いません。"],
+        ["documentary", "documentary は単数形です。Several のあとには複数形が必要です。"]
+      ],
+      why: "Several のあとは複数形で、動詞も were になっています。documents が入ります。",
+      point: "several / a few / both のあとは複数形。",
+      ja: "会議のあと、机の上に何枚かの書類が置き忘れられていました。" },
+    { id: "grammar:085", topic: "plu", lv: 4,
+      s: "The two ____ produced different results.", ans: "analyses",
+      wrong: [
+        ["analysis", "two のあとには複数形が必要です。analysis は単数形です。"],
+        ["analysises", "analysis の複数形は analyses です。-es を付けた analysises という形はありません。"],
+        ["analyst", "「分析する人」という別の意味の単数形で、two のあとには複数形が必要です。"]
+      ],
+      why: "analysis(分析)の複数形は analyses です。-is で終わる語は、複数形で -es になります。",
+      point: "特別な複数形：analysis → analyses、crisis → crises。",
+      ja: "2つの分析は、異なる結果を出しました。" },
+    { id: "grammar:086", topic: "plu", lv: 4,
+      s: "The conference includes a three-____ workshop on marketing.", ans: "day",
+      wrong: [
+        ["days", "ハイフンでつないで名詞を説明するとき、day は単数形のままにします。three-days とは言いません。"],
+        ["days'", "「日々の」という所有の形で、ハイフンでつなぐ形には使いません。"],
+        ["daily", "形容詞(毎日の)です。three-daily という言い方はありません。"]
+      ],
+      why: "three-day workshop(3日間の研修)のように、数字+名詞をハイフンでつなぐときは、名詞は単数形にします。",
+      point: "a three-day trip / a ten-page report。数字のあとの名詞は単数形。",
+      ja: "その会議には、マーケティングについての3日間のワークショップがあります。" },
+    { id: "grammar:087", topic: "qty", lv: 2,
+      s: "We have ____ time left, so please finish quickly.", ans: "little",
+      wrong: [
+        ["few", "few は数えられる名詞(複数形)に使います。time は数えられないので合いません。"],
+        ["many", "many は数えられる名詞(複数形)に使います。time には使えません。"],
+        ["a number of", "a number of は複数形の名詞に使います。time は数えられないので合いません。"]
+      ],
+      why: "time(時間)は数えられない名詞です。数えられない名詞の「ほとんどない」は little です。",
+      point: "little + 数えられない名詞(ほとんどない) / few + 複数名詞(ほとんどない)。",
+      ja: "残り時間がほとんどないので、急いで終えてください。" },
+    { id: "grammar:088", topic: "qty", lv: 3,
+      s: "____ of the participants completed the survey.", ans: "Most",
+      wrong: [
+        ["Much", "Much は数えられない名詞に使います。participants は複数形で、数えられます。"],
+        ["Every", "Every のあとに of は続きません(Every one of ～ なら使えます)。"],
+        ["Almost", "Almost は副詞で、of の前には置けません。Almost all of ～ の形なら使えます。"]
+      ],
+      why: "Most of ～ で「～のほとんど」です。participants(参加者)のような数えられる複数形にも使えます。",
+      point: "most of / all of / some of + the + 名詞。almost は all や every と一緒に使う。",
+      ja: "参加者のほとんどがアンケートに答えました。" },
+    { id: "grammar:089", topic: "qty", lv: 4,
+      s: "A number of applicants ____ interviewed on Monday.", ans: "were",
+      wrong: [
+        ["was", "A number of ～ は「たくさんの～」で、複数扱いです。was は単数用なので合いません。"],
+        ["has been", "has been は単数用の形です。A number of ～ は複数扱いなので合いません。"],
+        ["is", "is は単数用の形です。A number of ～ は複数扱いなので合いません。"]
+      ],
+      why: "A number of + 複数名詞 は「たくさんの～」で複数扱いです。動詞は were になります。",
+      point: "a number of(たくさんの)は複数扱い、the number of(～の数)は単数扱い。",
+      ja: "月曜日に、多数の応募者が面接を受けました。" },
+    { id: "grammar:090", topic: "qty", lv: 2,
+      s: "Only a ____ of the seats were still available.", ans: "few",
+      wrong: [
+        ["little", "a little は数えられない名詞に使います。seats は数えられる複数形です。"],
+        ["much", "much は数えられない名詞に使い、「a much of」という形はありません。"],
+        ["least", "least は「最も少ない」という意味で、「a least of」という形はありません。"]
+      ],
+      why: "a few of ～ で「～のうちのいくつか」です。seats(座席)は数えられる複数形なので few を使います。",
+      point: "a few + 複数名詞 / a little + 数えられない名詞(「少しある」)。",
+      ja: "座席は、ほんの数席だけが空いていました。" }
   ]
 };
