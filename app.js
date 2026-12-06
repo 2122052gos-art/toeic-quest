@@ -22,12 +22,14 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.5.4';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.6';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
+  const LS = window.LISTENING;           // リスニングデータ(listening-toeic.js)
   const LEVELS = GR.levels;              // 4段階のレベル(基礎・標準・応用・上級)
   // 単語データは旧来の点数(400〜800)で作ってあるので、4段階のレベルに対応づける
   const LV_OF_TIER = { 400: 1, 500: 2, 600: 3, 700: 4, 800: 4 };
   const GRAMMAR_PER_SESSION = 10;        // 文法は1回10問
+  const LISTEN_PER_SESSION = 10;         // リスニングは1回10問
   const TEST_SECONDS = 30;               // ミニテスト: 1問の制限時間(秒)
   const ADD_THRESHOLD = 0.8;             // 「覚えた」がこの割合に達したら問題追加をお知らせ
 
@@ -40,6 +42,12 @@
   const GQS = GR.questions.map(function (q) {
     return { id: q.id, cat: q.topic, level: q.lv, s: q.s, ans: q.ans, wrong: q.wrong, why: q.why, point: q.point, ja: q.ja };
   });
+  // リスニングの問題(文法と同じく、idで記録する)
+  const LQS = LS.questions.map(function (q) {
+    return { id: q.id, type: q.type, level: q.lv, s: q.s, q: q.q, ans: q.ans, wrong: q.wrong, why: q.why, ja: q.ja };
+  });
+  const LTYPE = {};
+  LS.types.forEach(function (t) { LTYPE[t.id] = t; });
   const CAT_NAME = {};
   GR.topics.forEach(function (c) { CAT_NAME[c.id] = c.name; });
   function lvTitle(L) { return 'LEVEL ' + L.lv + ' ' + L.name + '（' + L.range + '）'; }
@@ -69,7 +77,7 @@
 
   // ---------- 記録の保存・読み込み ----------
   function defaults() {
-    return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true,
+    return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true, lslow: false,
              totalN: 0, totalC: 0, cards: {}, days: {}, notified: {}, level: 1, tests: [] };
   }
   // 旧版(挑戦レベルが400〜800の点数)の保存データを、1〜4のレベルに直す
@@ -160,6 +168,29 @@
     return out;
   }
 
+  // ---------- リスニングの出題選び ----------
+  function dueListening(level) {
+    const t = today();
+    return LQS.filter(function (q) {
+      const c = state.cards[q.id];
+      return c && c.due <= t && (level == null || q.level === level);
+    }).sort(function (a, b) {
+      const ca = state.cards[a.id], cb = state.cards[b.id];
+      return ca.due === cb.due ? ca.box - cb.box : (ca.due < cb.due ? -1 : 1);
+    });
+  }
+  function newListening(n, level) {
+    const unseen = LQS.filter(function (q) { return !state.cards[q.id] && q.level === level; });
+    // 2つの種類(ディクテーションと応答選び)を、交互に出す
+    const lists = LS.types.map(function (t) { return unseen.filter(function (q) { return q.type === t.id; }); });
+    const out = [];
+    for (let i = 0; out.length < n && lists.some(function (l) { return l.length > i; }); i++) {
+      lists.forEach(function (l) { if (l[i] && out.length < n) out.push(l[i]); });
+    }
+    return out;
+  }
+  function listenStats(level) { return statsOf(LQS.filter(function (q) { return q.level === level; })); }
+
   // ---------- 挑戦レベルの選択 ----------
   function levelChips() {
     const cur = curLevel();
@@ -167,7 +198,7 @@
     LEVELS.forEach(function (L) {
       const t = L.lv;
       // ほかのレベルに復習待ちがあれば、数字で知らせる
-      const n = dueWords(t).length + dueGrammar('all', t).length;
+      const n = dueWords(t).length + dueGrammar('all', t).length + dueListening(t).length;
       h += '<button class="chip ' + (t === cur ? 'on' : '') + '" data-a="level" data-l="' + t + '">LV' + t +
            (n && t !== cur ? '<i class="badge">' + n + '</i>' : '') + '</button>';
     });
@@ -203,15 +234,17 @@
   }
 
   // ---------- 音声（端末の読み上げ機能を使う） ----------
-  function speak(text) {
+  function speak(text, rate) {
     try {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = DECK.lang; u.rate = 0.9;
+      u.lang = DECK.lang; u.rate = rate || 0.9;
       window.speechSynthesis.speak(u);
     } catch (e) { /* 読み上げできなくても学習は続けられる */ }
   }
+
+  function stopSpeech() { try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) { /* 何もしない */ } }
 
   function toast(msg) {
     const el = document.createElement('div');
@@ -230,6 +263,7 @@
       $app.innerHTML = renderSession();
     } else {
       document.body.classList.remove('in-session');
+      stopSpeech();
       $app.innerHTML = ui.tab === 'home' ? renderHome() : ui.tab === 'words' ? renderWords() : ui.tab === 'grammar' ? renderGrammar() : renderSettings();
     }
     document.querySelectorAll('#tabs button').forEach(function (b) {
@@ -256,11 +290,13 @@
     const t = today(), d = todayStat(), goal = state.goal;
     const left = Math.max(0, goal - d.n);
     const cl = curLevel();
-    const dueAll = dueWords(null).length + dueGrammar('all', null).length;   // 全レベルの復習待ち
+    const dueAll = dueWords(null).length + dueGrammar('all', null).length + dueListening(null).length;   // 全レベルの復習待ち
     const due = dueWords(cl).length;                                         // 選んだレベルの復習待ち
     const dueG = dueGrammar('all', cl).length;
     const unseenG = GQS.filter(function (q) { return !state.cards[q.id] && q.level === cl; }).length;
     const unseen = WORDS.filter(function (w) { return !state.cards[w.id] && w.lv === cl; }).length;
+    const dueL = dueListening(cl).length;
+    const unseenL = LQS.filter(function (q) { return !state.cards[q.id] && q.level === cl; }).length;
     const lv = levelOf(state.xp), a = levelStart(lv), b = levelStart(lv + 1);
     const xpPct = Math.round(((state.xp - a) / (b - a)) * 100);
     const dt = new Date();
@@ -269,7 +305,7 @@
 
     let h = '<div class="home-head"><h1 class="home-title">TOEIC Quest</h1><span class="date">' + dateLabel + '</span></div>';
     h += '<div class="hero">' + ringHtml(d.n, goal) + '<div class="hero-msg">' +
-      (left > 0 ? '<h2>今日はあと ' + left + ' 問</h2><p>単語と文法、どちらを解いても数えられます</p>'
+      (left > 0 ? '<h2>今日はあと ' + left + ' 問</h2><p>単語・文法・リスニング、どれを解いても数えられます</p>'
                 : '<h2>今日のミッション達成！</h2><p>よくがんばりました。続けて学ぶこともできます</p>') +
       '</div></div>';
     h += '<div class="meta"><div>継続<b>' + streakNow() + ' 日</b></div><div>レベル<b>Lv.' + lv + '</b></div>' +
@@ -292,6 +328,8 @@
         mcard('acc', 'review', '', '単語を復習', due ? due + '語 待ち' : '待ちなし', !due) +
         mcard('acc', 'gstart', 'review', '文法を復習', dueG ? dueG + '問 待ち' : '待ちなし', !dueG) +
         '</div>';
+      h += '<button class="mcard dark wide listen' + ((dueL || unseenL) ? '' : ' off') + '" data-a="lstart" data-m="all"><b>🎧 リスニング</b><small>' +
+           ((dueL || unseenL) ? (dueL ? '復習 ' + dueL + '問・' : '') + LISTEN_PER_SESSION + '問・残り' + unseenL + '問' : 'このレベルは解き終えた') + '</small></button>';
     } else {
       h += renderProgress();
     }
@@ -316,6 +354,16 @@
     h += '<div class="tier-title">文法</div>';
     LEVELS.forEach(function (L) {
       const s = levelStats(L.lv);
+      h += '<div class="card"><div class="tier-head"><h3>' + lvTitle(L) + '</h3><span class="sub">問題 ' + s.total + ' 問</span></div>' +
+        '<div class="stats2"><div><small>正答率</small><b>' + (s.acc === null ? '—' : s.acc + '%') + '</b></div>' +
+        '<div><small>覚えた問題</small><b>' + s.master + '<small style="display:inline"> / ' + s.total + '</small></b></div></div>' +
+        '<div class="bars"><div class="bar"><i style="width:' + pct(s.seen, s.total) + '%"></i></div>' +
+        '<div class="bar g"><i style="width:' + pct(s.master, s.total) + '%"></i></div></div>' +
+        '<p class="legend">上のバー：解いた問題（' + s.seen + '問）／下のバー：覚えた問題（' + s.master + '問）</p></div>';
+    });
+    h += '<div class="tier-title">リスニング</div>';
+    LEVELS.forEach(function (L) {
+      const s = listenStats(L.lv);
       h += '<div class="card"><div class="tier-head"><h3>' + lvTitle(L) + '</h3><span class="sub">問題 ' + s.total + ' 問</span></div>' +
         '<div class="stats2"><div><small>正答率</small><b>' + (s.acc === null ? '—' : s.acc + '%') + '</b></div>' +
         '<div><small>覚えた問題</small><b>' + s.master + '<small style="display:inline"> / ' + s.total + '</small></b></div></div>' +
@@ -380,6 +428,7 @@
 
   function renderSession() {
     const s = ui.session;
+    if (s.type === 'listen') return s.phase === 'quiz' ? renderLQuiz(s) : renderResult(s);
     if (s.type === 'test') return s.phase === 'intro' ? renderTestIntro(s) : s.phase === 'test' ? renderTest(s) : renderTestResult(s);
     if (s.phase === 'cards') return renderCard(s);
     if (s.phase === 'quiz') return renderQuiz(s);
@@ -458,6 +507,49 @@
            '<div class="fb-ex">' + esc(it.why) +
            ' <button class="more" data-a="exp">' + (s.openExp ? 'とじる ▲' : 'くわしく ▼') + '</button></div>' +
            (s.openExp ? explainHtml(it, q.choices[s.picked]) : '') + '</div>';
+      h += '<div class="next-bar"><button class="btn dark center" data-a="nextq">' + (s.qi === s.qs.length - 1 ? '結果を見る' : '次の問題へ') + '</button></div>';
+    }
+    return h;
+  }
+
+  // ----- リスニング -----
+  function lText(it) { return it.type === 'dict' ? it.s.replace('____', it.ans) : it.q; }   // 読み上げる文
+  function lExplainHtml(it, mine) {
+    let h = '<div class="more-box"><div class="mb-title">ほかの選択肢が正解でない理由</div>';
+    it.wrong.slice().sort(function (a, b) { return (b[0] === mine) - (a[0] === mine); }).forEach(function (w) {
+      h += '<div class="wx' + (w[0] === mine ? ' mine' : '') + '"><b>' + esc(w[0]) + (w[0] === mine ? '<i>あなたの答え</i>' : '') + '</b>' + esc(w[1]) + '</div>';
+    });
+    return h + '</div>';
+  }
+  function renderLQuiz(s) {
+    const q = s.qs[s.qi], it = q.item, answered = s.picked !== null, T = LTYPE[it.type];
+    let h = sessionTop('リスニング ' + (s.qi + 1) + ' / ' + s.qs.length);
+    h += '<div class="bar a"><i style="width:' + Math.round((s.qi / s.qs.length) * 100) + '%"></i></div>';
+    h += '<div class="gq"><div class="label">' + esc(T.name) + '｜' + esc(T.guide) + '</div>';
+    h += '<div class="lctl"><button class="play" data-a="lplay"><span>▶</span> 再生</button>' +
+         '<button class="chip' + (state.lslow ? '' : ' on') + '" data-a="lspeed" data-v="0">ふつう</button>' +
+         '<button class="chip' + (state.lslow ? ' on' : '') + '" data-a="lspeed" data-v="1">ゆっくり</button></div>';
+    if (it.type === 'dict') {
+      const blank = answered ? '<span class="fill">' + esc(it.ans) + '</span>' : '<span class="blank">______</span>';
+      h += '<div class="gsent">' + esc(it.s).replace('____', blank) + (answered ? '<div class="gja">' + esc(it.ja) + '</div>' : '') + '</div>';
+    } else if (answered) {
+      h += '<div class="gsent">' + esc(it.q) + '<div class="gja">' + esc(it.ja) + '</div></div>';
+    } else {
+      h += '<div class="gsent lhide">🎧 質問は音声だけです。聞いてから選びましょう</div>';
+    }
+    h += '</div><div class="choices">';
+    q.choices.forEach(function (c, i) {
+      let cls = '';
+      if (answered) cls = c === it.ans ? 'ok' : (i === s.picked ? 'ng' : 'dim');
+      h += '<button class="choice ' + cls + '" data-a="lpick" data-i="' + i + '">' + esc(c) + '</button>';
+    });
+    h += '</div>';
+    if (answered) {
+      h += '<div class="fb"><div class="v ' + (s.lastOk ? 'ok' : 'ng') + '">' + (s.lastOk ? '正解！ +' + XP_OK + ' XP' : '不正解　正解は ' + esc(it.ans)) +
+           (s.missionNow ? '<span class="mission">🎉 今日のミッション達成！</span>' : '') + '</div>' +
+           '<div class="fb-ex">' + esc(it.why) +
+           ' <button class="more" data-a="exp">' + (s.openExp ? 'とじる ▲' : 'くわしく ▼') + '</button></div>' +
+           (s.openExp ? lExplainHtml(it, q.choices[s.picked]) : '') + '</div>';
       h += '<div class="next-bar"><button class="btn dark center" data-a="nextq">' + (s.qi === s.qs.length - 1 ? '結果を見る' : '次の問題へ') + '</button></div>';
     }
     return h;
@@ -571,7 +663,9 @@
       '<div class="gain">+' + (s.correct * XP_OK + XP_DONE) + ' XP（やりきりボーナス +' + XP_DONE + '）</div>';
     if (lv1 > s.lv0) h += '<div class="lvup">🎉 レベルアップ！ Lv.' + lv1 + '</div>';
     h += '<div style="margin-top:20px">';
-    if (s.type === 'grammar') {
+    if (s.type === 'listen') {
+      h += '<button class="btn primary" data-a="lstart" data-m="all"><span>続けてリスニングを解く</span><span class="go">›</span></button>';
+    } else if (s.type === 'grammar') {
       h += '<button class="btn primary" data-a="gstart" data-m="' + esc(s.mode) + '"><span>続けて文法を解く</span><span class="go">›</span></button>' +
            '<button class="btn line" data-a="tab" data-tab="grammar"><span>文法の画面に戻る</span><span class="go">›</span></button>';
     } else {
@@ -632,6 +726,35 @@
     ui.session = { type: 'grammar', mode: mode, phase: 'quiz', words: [], idx: 0, revealed: false,
                    qs: shuffle(items).map(makeGQ), qi: 0, picked: null, lastOk: false, correct: 0, lv0: levelOf(state.xp), missionNow: false };
     render();
+  }
+
+  function makeLQ(it) {
+    return { l: true, item: it, choices: shuffle([it.ans].concat(it.wrong.map(function (w) { return w[0]; }))) };
+  }
+  function startListening(mode) {
+    const lv = curLevel();
+    let items = dueListening(lv).slice(0, LISTEN_PER_SESSION);          // 復習が先
+    if (mode !== 'review' && items.length < LISTEN_PER_SESSION) items = items.concat(newListening(LISTEN_PER_SESSION - items.length, lv));
+    if (!items.length) { toast('このレベルのリスニングは、すべて解きました'); return; }
+    ui.session = { type: 'listen', mode: mode, phase: 'quiz', words: [], idx: 0, revealed: false,
+                   qs: shuffle(items).map(makeLQ), qi: 0, picked: null, lastOk: false, correct: 0, lv0: levelOf(state.xp), missionNow: false };
+    render();
+    playListen();
+  }
+  // 読み上げ(端末によっては、自動で再生されないことがあります。そのときは「再生」を押します)
+  function playListen() {
+    const s = ui.session;
+    if (!s || s.type !== 'listen' || s.phase !== 'quiz') return;
+    speak(lText(s.qs[s.qi].item), state.lslow ? 0.65 : 0.9);
+  }
+  function lpick(i) {
+    const s = ui.session;
+    if (!s || s.type !== 'listen' || s.phase !== 'quiz' || s.picked !== null) return;
+    const q = s.qs[s.qi];
+    const ok = q.choices[i] === q.item.ans;
+    s.picked = i; s.lastOk = ok; s.missionNow = false; s.openExp = false;
+    record(q.item.id, ok, s);
+    render(true);
   }
 
   // ----- ミニテストの進行 -----
@@ -731,6 +854,7 @@
     if (s.qi < s.qs.length - 1) { s.qi++; s.picked = null; s.missionNow = false; s.openExp = false; }
     else { state.xp += XP_DONE; save(); s.phase = 'result'; }
     render();
+    if (s.type === 'listen') playListen();
   }
 
   // =====================================================================
@@ -756,6 +880,10 @@
       case 'speak': e.stopPropagation(); speak(t.dataset.t); break;
       case 'nextcard': nextCard(); break;
       case 'pick': pick(Number(t.dataset.i)); break;
+      case 'lstart': startListening(t.dataset.m); break;
+      case 'lplay': playListen(); break;
+      case 'lspeed': state.lslow = t.dataset.v === '1'; save(); render(true); playListen(); break;
+      case 'lpick': lpick(Number(t.dataset.i)); break;
       case 'tstart': startTestIntro(); break;
       case 'tgo': startTest(Number(t.dataset.n)); break;
       case 'tpick': answerTest(Number(t.dataset.i)); break;

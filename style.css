@@ -292,3 +292,25 @@ body.in-session #app { padding-top: calc(var(--sat) + 10px); padding-bottom: 8px
 .rv .rv-me { margin-top: 8px; font-size: 14px; color: var(--sub); }
 .rv .rv-me b { color: var(--ink); }
 .rv .fb-ex { margin-top: 6px; font-size: 14px; line-height: 1.5; }
+
+/* v1.6：リスニング */
+.lctl { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.lctl .play { flex: 1; background: var(--acc); color: #fff; border-radius: 16px; padding: 12px 0; font-size: 18px; font-weight: 800; text-align: center; }
+.lctl .play span { font-size: 15px; margin-right: 4px; }
+.lctl .chip { padding: 10px 14px; font-size: 14px; }
+.gsent.lhide { font-size: 15px; font-weight: 600; color: var(--sub); text-align: center; background: #f1efe8; border-style: dashed; }
+.mcard.wide.listen { margin-top: 0; }
+.mcard.wide.listen b { font-size: 15.5px; }
+@media (max-height: 780px) {
+  .lctl { margin-top: 6px; }
+  .lctl .play { padding: 9px 0; font-size: 17px; }
+  .lctl .chip { padding: 8px 12px; }
+  .gsent.lhide { padding: 10px 12px; }
+}
+/* v1.6：高さ700px以下(iPhone SEなど)では、リスニングの操作部分をさらに詰める */
+@media (max-height: 700px) {
+  .lctl { margin-top: 4px; gap: 6px; }
+  .lctl .play { padding: 7px 0; font-size: 16px; border-radius: 14px; }
+  .lctl .chip { padding: 7px 10px; font-size: 13px; }
+  .gsent.lhide { padding: 8px 10px; font-size: 14px; }
+}
