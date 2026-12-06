@@ -1258,10 +1258,10 @@ window.GRAMMAR = {
       s: "The new model is ____ more reliable than the previous one.", ans: "much",
       wrong: [
         ["very", "very は more reliable のような比較級を強めることができません。"],
-        ["so", "so は more reliable のような比較級を強めることができません。"],
+        ["so", "so は so much more reliable のように much と組むなら使えますが、so だけを more reliable の前に置くことはできません。"],
         ["too", "too は more reliable のような比較級を強めることができません。"]
       ],
-      why: "「ずっと〜」と比較級を強めるときは、much / far / even / still を使います。very は比較級の前には置けません。",
+      why: "much は比較級を強めて「はるかに」の意味にします。much, far, even, still などが使えます。",
       point: "比較級を強める言葉: much, far, even, still(very は不可)。",
       ja: "新モデルは、前のモデルよりずっと信頼できます。" },
     { id: "grammar:124", topic: "comp", lv: 1,
@@ -1294,7 +1294,7 @@ window.GRAMMAR = {
       why: "「〜すればするほど…」は、the + 比較級, the + 比較級 の形です。前が the more なので、後ろも比較級 the better にします。",
       point: "the + 比較級, the + 比較級 = 〜すればするほど…。",
       ja: "練習すればするほど、上達します。" },
-    { id: "grammar:127", topic: "comp", lv: 3,
+    { id: "grammar:127", topic: "comp", lv: 2,
       s: "Our new warehouse is twice as ____ as the old one.", ans: "large",
       wrong: [
         ["larger", "as 〜 as の間には、比較級ではなく原級(large)を入れます。"],
@@ -1317,24 +1317,24 @@ window.GRAMMAR = {
     { id: "grammar:129", topic: "conj", lv: 2,
       s: "The product is expensive. ____, it is very durable.", ans: "However",
       wrong: [
-        ["Because", "Because は文と文をつなぐ言葉で、文頭でカンマの後ろに文を続ける形にはなりません。意味も合いません。"],
-        ["Although", "Although の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"],
-        ["Unless", "Unless の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"]
+        ["Because", "Because は従属接続詞で、後ろの節を別の文(主節)につなぐ言葉です。ここは後ろが独立した文なので使えません。"],
+        ["Although", "Although は従属接続詞で、後ろの節を別の文(主節)につなぐ言葉です。独立した文の前には置けません。"],
+        ["Unless", "Unless は従属接続詞で「〜でない限り」の意味です。独立した文の前には置けず、意味も合いません。"]
       ],
-      why: "前の文は「高い」、後ろの文は「とても丈夫」と反対の内容です。「しかし」と文をつなぐ副詞の However を使います。",
-      point: "However, 〜 = しかし〜。前の文との関係を示す副詞。",
+      why: "However は接続副詞で、前の文と対比する内容をつなぎ、後ろに独立した文を続けられます。Because や Although は従属接続詞で、節を別の文につなぐ言葉です。",
+      point: "However = 接続副詞(前の文と対比)。Because / Although = 従属接続詞(節と節をつなぐ)。",
       ja: "その製品は高価です。しかし、とても丈夫です。" },
     { id: "grammar:130", topic: "conj", lv: 3,
       s: "We must reduce costs. ____, the company may not survive.", ans: "Otherwise",
       wrong: [
-        ["Although", "Although の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"],
-        ["Because", "Because の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"],
-        ["Unless", "Unless の後ろには、すぐ文が続きます。カンマの後ろに続ける形にはなりません。"]
+        ["Although", "Although は従属接続詞で、後ろの節を別の文につなぐ言葉です。独立した文の前には適しません。"],
+        ["Because", "Because は従属接続詞で、後ろの節を別の文につなぐ言葉です。独立した文の前には適しません。"],
+        ["Unless", "Unless は従属接続詞で「〜でない限り」の意味です。独立した文の前には適しません。"]
       ],
-      why: "「そうしなければ」という意味で、前の文を受けて文をつなぐ副詞は Otherwise です。",
-      point: "Otherwise, 〜 = そうしなければ〜。",
-      ja: "私たちは経費を減らさなければなりません。そうしなければ、会社は存続できないかもしれません。" },
-    { id: "grammar:131", topic: "conj", lv: 3,
+      why: "Otherwise は「そうしなければ」の意味で、前の文をしなかった場合の結果を示す副詞です。",
+      point: "Otherwise, 〜 = そうしなければ〜(副詞)。",
+      ja: "経費を減らさねば。さもなくば会社は存続できないかもしれません。" },
+    { id: "grammar:131", topic: "conj", lv: 2,
       s: "Please speak clearly ____ everyone can hear you.", ans: "so that",
       wrong: [
         ["so as", "so as の後ろには、to + 動詞の原形が続きます。everyone can hear のような文は続きません。"],
@@ -1437,23 +1437,23 @@ window.GRAMMAR = {
     { id: "grammar:141", topic: "agr", lv: 3,
       s: "The number of applicants ____ increased this year.", ans: "has",
       wrong: [
-        ["have", "The number of 〜 は「〜の数」という意味で、主語は number(単数)です。have は合いません。"],
-        ["are", "主語は number(単数)なので are は合いません。"],
-        ["were", "主語は number(単数)で、were は複数・過去の形です。this year とも合いません。"]
+        ["have", "主語の中心は number(単数)なので、have は合いません。"],
+        ["are", "主語の中心は number(単数)なので、are は合いません。"],
+        ["were", "were は、this year があるからではなく、主語が単数なので合いません。"]
       ],
-      why: "The number of 〜 の主語は「数(number)」です。単数なので、has increased(現在完了)にします。",
-      point: "The number of 〜 = 〜の数 → 単数扱い。A number of 〜 = たくさんの〜 → 複数扱い。",
+      why: "The number of 〜 は「〜の数」で、主語の中心は number(単数)です。現在完了は has increased になります。",
+      point: "The number of 〜 = 〜の数(単数扱い)。A number of 〜 = 多数の〜(複数扱い)。",
       ja: "応募者の数は、今年増えました。" },
     { id: "grammar:142", topic: "agr", lv: 4,
       s: "Mr. Ito, along with his team members, ____ attending the conference.", ans: "is",
       wrong: [
         ["are", "along with 〜 は主語を増やしません。主語は Mr. Ito(1人)なので、are は合いません。"],
         ["were", "主語は Mr. Ito(単数)なので、複数用の were は合いません。"],
-        ["have", "have attending という形はありません。主語が単数なので is です。"]
+        ["have", "have attending という形は文法的に成立しません。進行形は be動詞 + -ing です。"]
       ],
-      why: "along with 〜(〜といっしょに)は、あとから付け足す言い方で、主語を複数にしません。主語は Mr. Ito 1人なので is です。",
+      why: "along with 〜 は「〜と一緒に」の意味で、主語の数を変えません。主語の中心は Mr. Ito なので、単数の is です。",
       point: "along with / as well as / together with 〜 は、動詞を最初の主語に合わせる。",
-      ja: "Ito さんは、チームメンバーとともに会議に出席します。" },
+      ja: "Ito さんは、チームメンバーとともに会議に出席する予定です。" },
     { id: "grammar:143", topic: "rel", lv: 3,
       s: "Please check ____ is written in the contract.", ans: "what",
       wrong: [
@@ -1461,18 +1461,18 @@ window.GRAMMAR = {
         ["whom", "whom は人を表し、目的語になる形です。is written の主語としては合いません。"],
         ["whose", "whose は「〜の」という意味で、後ろに名詞が来ます。ここは is written の主語が必要です。"]
       ],
-      why: "「〜すること・〜するもの」を表し、名詞なしで使えるのは what です。what is written で「書かれていること」となります。",
-      point: "what = the thing(s) that。前に名詞がないときに使う。",
+      why: "what is written は「書かれていること」です。what 自体に「〜すること」の意味が含まれ、前に名詞(先行詞)を置く必要はありません。",
+      point: "what = the thing(s) that。先行詞を含むので、前に名詞はいらない。",
       ja: "契約書に書かれていることを確認してください。" },
     { id: "grammar:144", topic: "rel", lv: 3,
       s: "The colleague with ____ I worked on the project has retired.", ans: "whom",
       wrong: [
-        ["who", "前置詞(with)の直後には who ではなく whom を使います。"],
+        ["who", "前置詞 with の直後には、who ではなく whom を使います。"],
         ["which", "which は人には使いません。colleague は人なので合いません。"],
         ["whose", "whose は後ろに名詞が来ます。with whose I worked という形はありません。"]
       ],
-      why: "人を表し、前置詞(with)の直後に来る関係代名詞は whom です。with whom I worked で「いっしょに働いた」となります。",
-      point: "前置詞 + 関係代名詞(人)= whom。物は which。",
+      why: "空欄の前に前置詞 with があるので、目的格の whom を使います。with whom I worked は、フォーマルな語順です。",
+      point: "前置詞 + 関係代名詞(人)= whom。話し言葉では the colleague who I worked with とも言う。",
       ja: "いっしょにそのプロジェクトで働いた同僚は、退職しました。" },
     { id: "grammar:145", topic: "rel", lv: 2,
       s: "The day ____ the system will be updated has not been decided.", ans: "when",
@@ -1507,12 +1507,12 @@ window.GRAMMAR = {
     { id: "grammar:148", topic: "rel", lv: 2,
       s: "Everything ____ you need is in this folder.", ans: "that",
       wrong: [
-        ["what", "what は名詞なしで使います。Everything の後ろでは that にします。"],
+        ["what", "what は先行詞を含む関係代名詞なので、Everything の後ろに重ねて置けません。"],
         ["who", "who は人に使います。Everything は物なので合いません。"],
         ["whose", "whose は「〜の」という意味で、後ろに名詞が来ます。ここには合いません。"]
       ],
-      why: "Everything のような「すべてのもの」の後ろでは、関係代名詞は that を使います。what とは重ねて使いません。",
-      point: "all / everything / anything の後ろは that。what とは重ねない。",
+      why: "that は need の目的語になる関係代名詞です。目的語の関係代名詞は省略できるので、Everything you need is in this folder. も正しい文です。",
+      point: "all / everything / anything の後ろは that。目的語の that は省略できる。",
       ja: "必要なものはすべて、このフォルダーに入っています。" },
     { id: "grammar:149", topic: "rel", lv: 4,
       s: "She is an employee ____ I believe deserves a promotion.", ans: "who",
@@ -1524,15 +1524,315 @@ window.GRAMMAR = {
       why: "I believe は「私は〜と思う」という挿入です。取り除くと、she is an employee who deserves a promotion となり、who が deserves の主語です。",
       point: "I believe / I think が入っても、関係代名詞は後ろの動詞との関係で決める。",
       ja: "彼女は、昇進に値すると私が思う従業員です。" },
-    { id: "grammar:150", topic: "rel", lv: 3,
+    { id: "grammar:150", topic: "rel", lv: 2,
       s: "The firm, ____ clients include several banks, was founded in 1998.", ans: "whose",
       wrong: [
         ["that", "カンマの後ろで説明を足すときは、that は使えません。また that は「〜の」の意味になりません。"],
         ["whom", "whom は人を表す目的語の形で、「〜の」の意味にはなりません。"],
-        ["which", "which だけでは、後ろの clients include(顧客が含む)が「その会社の顧客」という意味になりません。"]
+        ["which", "which は所有を表せません。「その会社の顧客」という関係が作れないので、この文には適しません。"]
       ],
-      why: "「その会社の顧客」と、持ち主を表すのは whose です。whose clients で「その会社の顧客たち」となります。",
-      point: "whose + 名詞 = その〜の…。人にも物にも使える。",
-      ja: "その会社は、顧客にいくつかの銀行を含み、1998年に設立されました。" }
+      why: "whose は「その会社の〜」と所有を表します。whose は人だけでなく、会社や物にも使えます。",
+      point: "whose + 名詞 = その〜の…。人にも会社・物にも使える。",
+      ja: "その会社は、顧客にいくつかの銀行を含み、1998年に設立されました。" },
+    { id: "grammar:151", topic: "cond", lv: 2,
+      s: "If I ____ you, I would accept the offer.", ans: "were",
+      wrong: [
+        ["am", "「もし私があなたなら」は、現実とは違う仮定です。この場合 If の後ろは過去の形(were)にします。"],
+        ["be", "If I be という形は、ふつうの会話や仕事の文では使いません。仮定の話では were にします。"],
+        ["will be", "If の後ろに will は置きません。また、現実と違う仮定には were を使います。"]
+      ],
+      why: "「もし私があなたなら」は、現実とは違う仮定です。If の後ろは過去の形にし、be動詞は主語に関係なく were を使います。",
+      point: "現実と違う仮定(いま) → If + 過去形(be動詞は were), 主語 + would + 動詞の原形。",
+      ja: "もし私があなたなら、その申し出を受けるでしょう。" },
+    { id: "grammar:152", topic: "cond", lv: 2,
+      s: "If we had more staff, we ____ the project sooner.", ans: "would finish",
+      wrong: [
+        ["will finish", "If we had(過去形)は、現実と違う仮定です。後ろは will ではなく would にします。"],
+        ["finishing", "finishing だけでは動詞になりません。仮定の文の主節には would + 動詞の原形が必要です。"],
+        ["to finish", "to finish だけでは動詞になりません。仮定の文の主節には would + 動詞の原形が必要です。"]
+      ],
+      why: "If we had(過去形)は、「いま人手が足りない」という現実と違う仮定です。主節は would + 動詞の原形にします。",
+      point: "If + 過去形, 主語 + would + 動詞の原形 = もし〜なら…するのに。",
+      ja: "もっと人手があれば、そのプロジェクトをもっと早く終えられるのに。" },
+    { id: "grammar:153", topic: "cond", lv: 3,
+      s: "If the supplier had delivered on time, we ____ the deadline.", ans: "would have met",
+      wrong: [
+        ["will meet", "If の後ろが had delivered(過去完了)なので、主節は would have + 過去分詞です。will meet は合いません。"],
+        ["meeting", "meeting だけでは動詞になりません。主節には would have + 過去分詞が必要です。"],
+        ["to meet", "to meet だけでは動詞になりません。主節には would have + 過去分詞が必要です。"]
+      ],
+      why: "If の後ろが had + 過去分詞なので、「過去に実際はそうならなかった」ことの仮定です。主節は would have + 過去分詞にします。",
+      point: "If + had + 過去分詞, 主語 + would have + 過去分詞 = もし〜だったら…だったのに。",
+      ja: "もし納入業者が時間どおりに納品していたら、私たちは納期に間に合ったでしょう。" },
+    { id: "grammar:154", topic: "cond", lv: 3,
+      s: "I wish I ____ more time to prepare.", ans: "had",
+      wrong: [
+        ["have", "I wish の後ろで、いまの現実と違う願いを言うときは過去形にします。have のままでは合いません。"],
+        ["will have", "I wish の後ろに will は置きません。現実と違う願いは過去形にします。"],
+        ["would have", "I wish の後ろに would have は置けません。現実と違う願いは、そのまま過去形(had)です。"]
+      ],
+      why: "「〜だったらいいのに」とは、いまの現実と違う願いです。I wish の後ろは過去形(had)にします。",
+      point: "I wish + 過去形 = 〜だったらいいのに(いまの願い)。",
+      ja: "準備する時間がもっとあればいいのに。" },
+    { id: "grammar:155", topic: "cond", lv: 1,
+      s: "If you ____ any questions, please contact our office.", ans: "have",
+      wrong: [
+        ["will have", "If の後ろに will は置きません。「もし〜があれば」は現在形です。"],
+        ["would have", "If の後ろに would は置きません。「もし〜があれば」は現在形です。"],
+        ["having", "having だけでは動詞になりません。If の後ろには主語 + 動詞が続きます。"]
+      ],
+      why: "「もし質問があれば」は、現実にありうることです。If の後ろは、未来のことでも現在形(have)にします。",
+      point: "現実にありうる条件 → If + 現在形, 〜(will は使わない)。",
+      ja: "ご質問があれば、事務所までご連絡ください。" },
+    { id: "grammar:156", topic: "cond", lv: 4,
+      s: "____ you need further assistance, please call us.", ans: "Should",
+      wrong: [
+        ["Would", "Would you need という形はありません。If you should need を短くした形は Should you need です。"],
+        ["Could", "Could you need という形はありません。If you should need を短くした形は Should you need です。"],
+        ["Did", "Did you need は「必要でしたか」という過去の疑問文です。条件の意味にはなりません。"]
+      ],
+      why: "If you should need を、If をなくして語順を入れかえると、Should you need になります。かたい文で使う条件の言い方です。",
+      point: "Should + 主語 + 動詞 = もし〜なら(If you should 〜 の省略)。",
+      ja: "さらにお手伝いが必要でしたら、お電話ください。" },
+    { id: "grammar:157", topic: "cond", lv: 3,
+      s: "Unless you ____ the form by Friday, your application will not be processed.", ans: "submit",
+      wrong: [
+        ["don't submit", "unless 自体に「〜しない限り」の否定の意味があります。don't を重ねると意味が合いません。"],
+        ["won't submit", "unless の後ろに will は置きません。また、否定を重ねる形にもなります。"],
+        ["will submit", "unless の後ろに will は置きません。未来のことでも現在形にします。"]
+      ],
+      why: "unless は「〜しない限り」という意味で、すでに否定の意味を含みます。後ろは未来のことでも現在形(submit)です。",
+      point: "unless + 現在形 = 〜しない限り(not は重ねない)。",
+      ja: "金曜日までに用紙を提出しない限り、あなたの申請は処理されません。" },
+    { id: "grammar:158", topic: "cond", lv: 4,
+      s: "I would rather you ____ the report today.", ans: "submitted",
+      wrong: [
+        ["will submit", "would rather の後ろに will は置きません。「〜してほしい」は過去形にします。"],
+        ["submitting", "submitting だけでは動詞になりません。would rather you の後ろには過去形が続きます。"],
+        ["to submit", "would rather you の後ろに to は置きません。過去形にします。"]
+      ],
+      why: "I would rather you 〜 は「(相手に)〜してほしい」という言い方で、後ろは過去形にします。現実とは違うことへの希望です。",
+      point: "would rather + 主語 + 過去形 = (人に)〜してほしい。",
+      ja: "今日中に報告書を提出してほしいのですが。" },
+    { id: "grammar:159", topic: "para", lv: 2,
+      s: "The job requires patience, honesty, and ____.", ans: "creativity",
+      wrong: [
+        ["creative", "patience と honesty は名詞です。and でつなぐものは同じ品詞にそろえるので、名詞が必要です。"],
+        ["creatively", "creatively は副詞です。patience と honesty(名詞)とそろいません。"],
+        ["create", "create は動詞です。patience と honesty(名詞)とそろいません。"]
+      ],
+      why: "patience, honesty, and ____ は、並べて同じ種類の言葉をつなぎます。前が名詞なので、後ろも名詞の creativity にします。",
+      point: "A, B, and C は同じ形・同じ品詞でそろえる(並列構造)。",
+      ja: "その仕事には、忍耐力、誠実さ、創造力が求められます。" },
+    { id: "grammar:160", topic: "para", lv: 2,
+      s: "Ms. Lee is responsible for training staff and ____ budgets.", ans: "managing",
+      wrong: [
+        ["manage", "for の後ろは -ing の形です。training と並ぶので、manage のままでは合いません。"],
+        ["to manage", "for の後ろに to + 動詞は置けません。training と並ぶ -ing の形にします。"],
+        ["manages", "for の後ろに manages は置けません。training と並ぶ -ing の形です。"]
+      ],
+      why: "for の後ろの training と and でつなぐので、同じ -ing の形 managing にそろえます。",
+      point: "and でつなぐ言葉は同じ形にする(training and managing)。",
+      ja: "Lee さんは、スタッフの研修と予算の管理を担当しています。" },
+    { id: "grammar:161", topic: "para", lv: 1,
+      s: "The new phone is light, durable, and ____ to use.", ans: "easy",
+      wrong: [
+        ["easily", "easily は副詞です。light, durable(形容詞)とそろいません。"],
+        ["ease", "ease は名詞です。light, durable(形容詞)とそろいません。"],
+        ["easiness", "easiness は名詞です。light, durable(形容詞)とそろいません。また easiness to use という形はありません。"]
+      ],
+      why: "is の後ろに light, durable, easy と、形容詞を並べます。同じ品詞でそろえるので easy です。",
+      point: "A, B, and C → 品詞をそろえる(形容詞なら形容詞)。",
+      ja: "その新しい携帯電話は、軽く、丈夫で、使いやすいです。" },
+    { id: "grammar:162", topic: "para", lv: 2,
+      s: "The company aims to reduce costs and ____ customer satisfaction.", ans: "improve",
+      wrong: [
+        ["improving", "to reduce と並ぶので、to の後ろの形(動詞の原形)にそろえます。improving は合いません。"],
+        ["improved", "to reduce と並ぶので、動詞の原形にそろえます。improved は合いません。"],
+        ["improves", "to reduce と並ぶので、動詞の原形にそろえます。improves は合いません。"]
+      ],
+      why: "to reduce costs と and でつなぐので、to の後ろの形と同じ動詞の原形 improve にそろえます。",
+      point: "to + 動詞の原形 and 動詞の原形 → 形をそろえる。",
+      ja: "その会社は、コストを減らし、顧客満足度を高めることを目指しています。" },
+    { id: "grammar:163", topic: "para", lv: 2,
+      s: "The system processes orders both quickly and ____.", ans: "accurately",
+      wrong: [
+        ["accurate", "quickly は副詞です。both A and B なので、同じ副詞 accurately にそろえます。"],
+        ["accuracy", "quickly は副詞です。accuracy(名詞)とはそろいません。"],
+        ["more accurate", "quickly は副詞です。形容詞の比較級とはそろいません。"]
+      ],
+      why: "both quickly and ____ では、quickly(副詞)と同じ品詞の accurately にそろえます。",
+      point: "both A and B の A と B は同じ品詞・同じ形。",
+      ja: "そのシステムは、注文を速く、しかも正確に処理します。" },
+    { id: "grammar:164", topic: "para", lv: 3,
+      s: "She enjoys not only painting but also ____ photographs.", ans: "taking",
+      wrong: [
+        ["to take", "not only painting と並ぶので、同じ -ing の形にします。to take は合いません。"],
+        ["take", "not only painting と並ぶので、同じ -ing の形にします。take は合いません。"],
+        ["takes", "not only painting と並ぶので、同じ -ing の形にします。takes は合いません。"]
+      ],
+      why: "not only A but also B の A と B は同じ形にします。A が painting(-ing の形)なので、B も taking にします。",
+      point: "not only A but also B は、A と B の形をそろえる。",
+      ja: "彼女は絵を描くだけでなく、写真を撮ることも楽しんでいます。" },
+    { id: "grammar:165", topic: "para", lv: 3,
+      s: "Mr. Han opened the box, checked the contents, and ____ the receipt.", ans: "signed",
+      wrong: [
+        ["signing", "opened, checked と並ぶ動詞なので、同じ過去形にします。signing は合いません。"],
+        ["to sign", "opened, checked と並ぶ動詞なので、同じ過去形にします。to sign は合いません。"],
+        ["signs", "opened, checked は過去形です。signs(現在形)とは時制がそろいません。"]
+      ],
+      why: "Mr. Han が順番に行ったことを、opened, checked, ____ と並べています。時制をそろえて過去形の signed にします。",
+      point: "A, B, and C の動詞は、時制をそろえる。",
+      ja: "Han さんは箱を開け、中身を確認し、受領書に署名しました。" },
+    { id: "grammar:166", topic: "para", lv: 3,
+      s: "Candidates should be able to work independently and ____ in a team.", ans: "collaborate",
+      wrong: [
+        ["collaborating", "be able to work と並ぶので、to の後ろの動詞の原形 collaborate にそろえます。"],
+        ["collaboration", "collaboration は名詞です。work(動詞)とそろいません。"],
+        ["collaborative", "collaborative は形容詞です。work(動詞)とそろいません。"]
+      ],
+      why: "be able to work independently と and でつなぐので、同じ動詞の原形 collaborate にそろえます。",
+      point: "be able to + 動詞の原形 A and 動詞の原形 B。",
+      ja: "応募者は、単独でも、チームでも協力して働けることが望まれます。" },
+    { id: "grammar:167", topic: "usage", lv: 2,
+      s: "The committee will ____ the proposal next week.", ans: "discuss",
+      wrong: [
+        ["talk", "talk は「話す」という動詞で、後ろに直接名詞を置けません。talk about のように about が必要です。"],
+        ["speak", "speak は後ろに直接名詞を置く形がふつうではありません。speak about などが必要です。"],
+        ["tell", "tell は「人に〜を伝える」という使い方です。the proposal をそのまま後ろに置く形は合いません。"]
+      ],
+      why: "discuss(話し合う)は、後ろに直接名詞を置ける動詞です。about は付けません。",
+      point: "discuss + 名詞(about は不要)。talk / speak は about が必要。",
+      ja: "委員会は来週、その提案について話し合います。" },
+    { id: "grammar:168", topic: "usage", lv: 2,
+      s: "Mr. Park will ____ the seminar on Friday.", ans: "attend",
+      wrong: [
+        ["participate", "participate は、後ろに in が必要です。participate in the seminar なら使えます。"],
+        ["take part", "take part は、後ろに in が必要です。take part in the seminar なら使えます。"],
+        ["belong", "belong は「所属する」という意味で、to が必要です。意味も合いません。"]
+      ],
+      why: "attend(出席する)は、後ろに直接名詞を置ける動詞です。in や to は付けません。",
+      point: "attend + 名詞(前置詞は不要)。participate / take part は in が必要。",
+      ja: "Park さんは金曜日のセミナーに出席します。" },
+    { id: "grammar:169", topic: "usage", lv: 1,
+      s: "Please ____ me know if you have any questions.", ans: "let",
+      wrong: [
+        ["make", "make me know という形はありません。「知らせて」は let me know です。"],
+        ["tell", "tell me know という形はありません。「知らせて」は let me know です。"],
+        ["say", "say me know という形はありません。「知らせて」は let me know です。"]
+      ],
+      why: "let me know で「私に知らせて」という決まった言い方です。let + 人 + 動詞の原形の形です。",
+      point: "let + 人 + 動詞の原形 = 人に〜させる(させておく)。",
+      ja: "ご質問があれば、私に知らせてください。" },
+    { id: "grammar:170", topic: "usage", lv: 3,
+      s: "Mr. Cho ____ the procedure to the new staff.", ans: "explained",
+      wrong: [
+        ["told", "tell は「人に」を直接つなぐ動詞で、tell + 人 + 物 の形です。the procedure to 〜 とは続けません。"],
+        ["talked", "talk は後ろに直接名詞を置けません。talked about the procedure なら使えます。"],
+        ["spoke", "speak は後ろに直接名詞を置く形がふつうではありません。speak about などが必要です。"]
+      ],
+      why: "explain(説明する)は、explain + 物 + to + 人 の形で使います。the procedure(物)をそのまま続けられます。",
+      point: "explain + 物 + to + 人。(explain 人 + 物 とは言わない)",
+      ja: "Cho さんは新しいスタッフに手順を説明しました。" },
+    { id: "grammar:171", topic: "usage", lv: 3,
+      s: "Heavy rain ____ in delays across the region.", ans: "resulted",
+      wrong: [
+        ["caused", "caused in という形はありません。caused delays と言います。"],
+        ["led", "led in という形はありません。led to delays と言います。"],
+        ["made", "made in という形はありません。意味も合いません。"]
+      ],
+      why: "result in 〜 で「〜という結果になる」という意味です。in と一緒に使います。",
+      point: "result in 〜 = 〜という結果になる。cause 〜 / lead to 〜 と区別する。",
+      ja: "大雨のため、地域全体で遅れが出ました。" },
+    { id: "grammar:172", topic: "usage", lv: 2,
+      s: "Ms. Park is capable ____ handling difficult clients.", ans: "of",
+      wrong: [
+        ["for", "capable の後ろは for ではなく of を使います。capable of + -ing です。"],
+        ["to", "capable の後ろは to ではなく of を使います。capable of + -ing です。"],
+        ["with", "capable の後ろは with ではなく of を使います。capable of + -ing です。"]
+      ],
+      why: "capable の後ろは of を使い、「〜することができる」を表します。of の後ろは -ing の形です。",
+      point: "be capable of + -ing = 〜することができる。",
+      ja: "Park さんは、難しいお客様にも対応できます。" },
+    { id: "grammar:173", topic: "usage", lv: 3,
+      s: "Employees must comply ____ the safety regulations.", ans: "with",
+      wrong: [
+        ["to", "comply の後ろは to ではなく with を使います。"],
+        ["for", "comply の後ろは for ではなく with を使います。"],
+        ["of", "comply の後ろは of ではなく with を使います。"]
+      ],
+      why: "comply(従う)は、with と一緒に使います。comply with 〜 で「〜に従う」です。",
+      point: "comply with 〜 = 〜に従う。",
+      ja: "従業員は安全規則に従わなければなりません。" },
+    { id: "grammar:174", topic: "usage", lv: 2,
+      s: "The new policy applies ____ all full-time staff.", ans: "to",
+      wrong: [
+        ["with", "apply の後ろで「〜に当てはまる」というときは with ではなく to を使います。"],
+        ["of", "apply の後ろで「〜に当てはまる」というときは of ではなく to を使います。"],
+        ["on", "apply の後ろで「〜に当てはまる」というときは on ではなく to を使います。"]
+      ],
+      why: "apply to 〜 で「〜に当てはまる」という意味です。apply for 〜 は「〜に申し込む」と意味が違います。",
+      point: "apply to 〜 = 〜に当てはまる。apply for 〜 = 〜に申し込む。",
+      ja: "新しい方針は、すべての正社員に当てはまります。" },
+    { id: "grammar:175", topic: "qty", lv: 2,
+      s: "____ employees attended the training session.", ans: "Most",
+      wrong: [
+        ["Almost", "Almost は後ろに名詞を直接置けません。almost all employees なら使えます。"],
+        ["Mostly", "Mostly は「たいてい」という副詞で、名詞の前には置けません。"],
+        ["Much", "Much は数えられない名詞に使います。employees は数えられる複数形です。"]
+      ],
+      why: "「ほとんどの従業員」は、most + 名詞です。Almost は almost all のように all を付けます。",
+      point: "most + 名詞 = ほとんどの〜。almost all + 名詞 とも言う。",
+      ja: "ほとんどの従業員が、その研修に出席しました。" },
+    { id: "grammar:176", topic: "qty", lv: 2,
+      s: "There is not ____ time left before the deadline.", ans: "much",
+      wrong: [
+        ["many", "many は数えられる複数名詞に使います。time は数えられません。"],
+        ["few", "few は数えられる複数名詞に使います。time は数えられません。"],
+        ["a few", "a few は数えられる複数名詞に使います。time は数えられません。"]
+      ],
+      why: "time(時間)は数えられない名詞です。数えられないものの量は much で表します。",
+      point: "much + 数えられない名詞。many / few / a few + 数えられる複数名詞。",
+      ja: "締め切りまで、あまり時間が残っていません。" },
+    { id: "grammar:177", topic: "qty", lv: 1,
+      s: "____ employee must wear a badge at all times.", ans: "Every",
+      wrong: [
+        ["All", "All の後ろには複数形の名詞(all employees)が来ます。employee は単数です。"],
+        ["Both", "Both の後ろには複数形の名詞(2人・2つ)が来ます。employee は単数です。"],
+        ["Many", "Many の後ろには複数形の名詞が来ます。employee は単数です。"]
+      ],
+      why: "employee は1人(単数)です。単数名詞の前に置けるのは every です。「どの従業員も」という意味になります。",
+      point: "every + 単数名詞 = どの〜も。all / both / many + 複数名詞。",
+      ja: "従業員は全員、常にバッジを着用しなければなりません。" },
+    { id: "grammar:178", topic: "qty", lv: 3,
+      s: "____ of the budget has been spent on advertising.", ans: "Most",
+      wrong: [
+        ["Many", "Many of は数えられる複数名詞に使います。budget(予算)は数えられません。"],
+        ["Few", "Few of は数えられる複数名詞に使います。budget は数えられません。"],
+        ["Several", "Several of は数えられる複数名詞に使います。budget は数えられません。"]
+      ],
+      why: "budget は数えられない名詞(のかたまり)です。数えられないものに使えるのは most(大部分)です。",
+      point: "most of the + 名詞 は、数えられても数えられなくても使える。",
+      ja: "予算の大部分が、広告に使われています。" },
+    { id: "grammar:179", topic: "conj", lv: 4,
+      s: "Not until the invoice was approved ____ the team process the payment.", ans: "did",
+      wrong: [
+        ["does", "主節は過去のことです。does(現在形)とは時制が合いません。"],
+        ["has", "has の後ろに process(原形)は続きません。また時制も合いません。"],
+        ["was", "was の後ろに process(原形)は続きません。did + 主語 + 動詞の原形です。"]
+      ],
+      why: "Not until 〜 が文の前に出ると、あとの文は疑問文の語順(did + 主語 + 動詞の原形)になります。過去のことなので did です。",
+      point: "Not until 〜 + did + 主語 + 動詞の原形 = 〜して初めて…した。",
+      ja: "請求書が承認されて初めて、チームは支払い手続きをしました。" },
+    { id: "grammar:180", topic: "usage", lv: 4,
+      s: "Rarely ____ such detailed reports from our suppliers.", ans: "do we receive",
+      wrong: [
+        ["we receive", "Rarely が文の前に出ると、あとは疑問文の語順になります。we receive のままでは誤りです。"],
+        ["we do receive", "Rarely が文の前に出ると、あとは do we receive の語順になります。we do receive は誤りです。"],
+        ["receive we", "do などの助動詞がありません。Rarely の後ろは do we receive の語順です。"]
+      ],
+      why: "Rarely(めったに〜ない)のような否定の意味の言葉が文の前に出ると、あとは疑問文の語順(do + 主語 + 動詞)になります。",
+      point: "Rarely / Seldom / Never + do + 主語 + 動詞(倒置)。",
+      ja: "仕入先から、これほど詳しい報告書を受け取ることはめったにありません。" }
   ]
 };
