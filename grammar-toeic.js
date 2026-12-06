@@ -1833,6 +1833,1206 @@ window.GRAMMAR = {
       ],
       why: "Rarely(めったに〜ない)が文頭に出ると、主語と助動詞が倒置します。現在の事実なので do です。疑問文ではありません。",
       point: "Rarely / Seldom / Never + do + 主語 + 動詞(倒置)。",
-      ja: "仕入先から、これほど詳しい報告書はめったに届きません。" }
+      ja: "仕入先から、これほど詳しい報告書はめったに届きません。" },
+    { id: "grammar:181", topic: "tense", lv: 1,
+      s: "She ____ to the office by train every day.", ans: "goes",
+      wrong: [
+        ["go", "主語が She(3人称単数)のときは、現在形の動詞に s をつけて goes にします。"],
+        ["going", "going だけでは動詞になりません。進行形にするには is going のように be動詞が必要です。"],
+        ["gone", "gone は過去分詞で、これだけでは文の動詞になりません。"]
+      ],
+      why: "毎日の習慣は現在形で表します。主語が She(3人称単数)なので、動詞に s をつけて goes にします。",
+      point: "習慣・いつもすること = 現在形。主語が he / she / it のとき、動詞に s(es)をつける。",
+      ja: "彼女は毎日、電車で会社に通っています。" },
+    { id: "grammar:182", topic: "pos", lv: 1,
+      s: "Please read the ____ carefully.", ans: "instructions",
+      wrong: [
+        ["instruct", "instruct は動詞です。the の後ろには名詞が必要です。"],
+        ["instructive", "instructive は「ためになる」という形容詞で、後ろに名詞が必要です。"],
+        ["instructed", "instructed は動詞の過去形・過去分詞で、the の後ろには置けません。"]
+      ],
+      why: "the の後ろには名詞が入ります。「指示、説明書き」の意味の名詞は instructions です。",
+      point: "the + 名詞。動詞や形容詞だけを the の後ろに置くことはできない。",
+      ja: "説明書きをよく読んでください。" },
+    { id: "grammar:183", topic: "art", lv: 1,
+      s: "I need ____ umbrella because it is raining.", ans: "an",
+      wrong: [
+        ["a", "umbrella は母音(ア)で始まるので、a ではなく an を使います。"],
+        ["many", "many は複数のものに使います。umbrella は1本なので合いません。"],
+        ["these", "these は複数のものに使います。umbrella は1本なので合いません。"]
+      ],
+      why: "umbrella は母音の音で始まる単数の名詞なので、an を使います。",
+      point: "母音の音で始まる単数名詞の前は an、子音の音で始まるときは a。",
+      ja: "雨が降っているので、傘が必要です。" },
+    { id: "grammar:184", topic: "plu", lv: 1,
+      s: "The company has three new ____.", ans: "offices",
+      wrong: [
+        ["office", "three のように数が複数のときは、名詞も複数形にします。"],
+        ["officees", "office の複数形は offices です。officees という形はありません。"],
+        ["office's", "office's は「事務所の」という所有を表す形で、複数を表しません。"]
+      ],
+      why: "three(3つ)があるので、名詞は複数形にします。office は s をつけて offices です。",
+      point: "数が2つ以上 = 名詞は複数形(多くは s をつける)。",
+      ja: "その会社には、新しい事務所が3つあります。" },
+    { id: "grammar:185", topic: "pass", lv: 1,
+      s: "The meeting was ____ until next week.", ans: "postponed",
+      wrong: [
+        ["postpone", "was の後ろに動詞の原形は置けません。受け身は be動詞 + 過去分詞です。"],
+        ["postponing", "was postponing は「延期していた」の意味になり、会議が自分で延期するという変な文になります。"],
+        ["postpones", "postpones は現在形で、was の後ろには置けません。"]
+      ],
+      why: "会議は延期される側なので、受け身(be動詞 + 過去分詞)にします。postpone の過去分詞は postponed です。",
+      point: "受け身 = be動詞 + 過去分詞。「〜される」という意味を表す。",
+      ja: "会議は来週まで延期されました。" },
+    { id: "grammar:186", topic: "conj", lv: 1,
+      s: "We stayed home ____ it was raining.", ans: "because",
+      wrong: [
+        ["so", "so は「だから」と結果を導きます。雨が降っていたことは、家にいた理由なので合いません。"],
+        ["but", "but は「しかし」と反対の内容をつなぎます。ここでは理由を表すので合いません。"],
+        ["or", "or は「または」と選択肢をつなぎます。ここでは合いません。"]
+      ],
+      why: "「雨が降っていたので、家にいた」と理由を表すので、because(〜なので)が合います。",
+      point: "because = 理由を表す接続詞。後ろに「主語 + 動詞」が続く。",
+      ja: "雨が降っていたので、私たちは家にいました。" },
+    { id: "grammar:187", topic: "comp", lv: 1,
+      s: "This laptop is ____ than that one.", ans: "lighter",
+      wrong: [
+        ["light", "than(〜より)があるときは、比較級にします。light のままでは合いません。"],
+        ["lightest", "lightest は最上級で、「いちばん軽い」の意味です。than とは使いません。"],
+        ["more light", "light のような短い形容詞は、more ではなく er をつけて比べます。"]
+      ],
+      why: "than があるので比較級にします。短い形容詞 light は、er をつけて lighter にします。",
+      point: "短い形容詞の比較級 = 語尾に er。比べる相手は than で表す。",
+      ja: "このノートパソコンは、あれより軽いです。" },
+    { id: "grammar:188", topic: "inf", lv: 1,
+      s: "I would like ____ a table for two.", ans: "to reserve",
+      wrong: [
+        ["reserve", "would like の後ろは、to + 動詞の原形の形にします。"],
+        ["reserving", "would like の後ろに〜ing の形は使いません。to + 動詞の原形です。"],
+        ["reserved", "reserved だけでは、would like の後ろの形になりません。"]
+      ],
+      why: "would like の後ろは、「to + 動詞の原形」を置きます。",
+      point: "would like to + 動詞の原形 = 〜したいのですが(ていねいな言い方)。",
+      ja: "2名の席を予約したいのですが。" },
+    { id: "grammar:189", topic: "agr", lv: 2,
+      s: "The list of items ____ on the desk.", ans: "is",
+      wrong: [
+        ["are", "主語は list(1つ)です。items(複数)にまどわされず、単数の is を使います。"],
+        ["were", "were は複数の主語に使う過去形です。主語の list は単数なので合いません。"],
+        ["be", "be は原形で、ふつうこの形では主語のすぐ後ろに置けません。"]
+      ],
+      why: "主語は The list(単数)で、of items は説明の部分です。単数の主語なので is を使います。",
+      point: "主語と動詞の一致：of 〜 の部分は無視して、中心の名詞(ここでは list)に合わせる。",
+      ja: "品物の一覧は、机の上にあります。" },
+    { id: "grammar:190", topic: "rel", lv: 2,
+      s: "The woman ____ called yesterday is my client.", ans: "who",
+      wrong: [
+        ["which", "which は「もの」に使います。人(The woman)には who を使います。"],
+        ["whose", "whose は「〜の」と所有を表します。ここでは主語の働きが必要です。"],
+        ["whom", "whom は後ろに主語が来る形で使います。ここでは called の主語が必要なので who です。"]
+      ],
+      why: "先行詞が人(The woman)で、called の主語の働きをするので、who を使います。",
+      point: "主格の関係代名詞：人 = who、もの = which / that。後ろに動詞が続く。",
+      ja: "昨日電話をくれた女性は、私の顧客です。" },
+    { id: "grammar:191", topic: "part", lv: 2,
+      s: "The ____ report was sent to all managers.", ans: "revised",
+      wrong: [
+        ["revise", "revise は動詞の原形で、名詞 report の前に置けません。"],
+        ["revising", "revising は「修正している」の意味で、報告書が自分で修正するという変な意味になります。"],
+        ["revises", "revises は動詞の3単現で、名詞 report の前に置けません。"]
+      ],
+      why: "報告書は「修正された」ものなので、過去分詞の revised で report を説明します。",
+      point: "名詞を説明する過去分詞 = 「〜された」(受け身の意味)。",
+      ja: "修正された報告書が、全管理職に送られました。" },
+    { id: "grammar:192", topic: "tense", lv: 2,
+      s: "By next Friday, we ____ the new system.", ans: "will have installed",
+      wrong: [
+        ["installed", "By next Friday(来週の金曜日まで)は未来の話です。過去形は合いません。"],
+        ["had installed", "had installed は過去より前のことを表します。未来の話には合いません。"],
+        ["install", "install は現在形で、「来週の金曜日までに完了している」という意味を表せません。"]
+      ],
+      why: "未来のある時点までに完了している内容なので、未来完了形(will have + 過去分詞)を使います。",
+      point: "未来完了 = will have + 過去分詞。By + 未来の時点とよく使う。",
+      ja: "来週の金曜日までに、新しいシステムを設置し終えます。" },
+    { id: "grammar:193", topic: "conj", lv: 2,
+      s: "____ the heavy rain, the event was held outdoors.", ans: "Despite",
+      wrong: [
+        ["Although", "Although は後ろに「主語 + 動詞」が必要です。ここは名詞(the heavy rain)だけです。"],
+        ["Because", "Because は後ろに「主語 + 動詞」が必要です。また意味も合いません。"],
+        ["Since", "Since は後ろに「主語 + 動詞」が必要です。意味も合いません。"]
+      ],
+      why: "後ろが名詞(the heavy rain)だけなので、前置詞の Despite(〜にもかかわらず)を使います。",
+      point: "Despite + 名詞(〜にもかかわらず)。Although + 主語 + 動詞。",
+      ja: "大雨にもかかわらず、イベントは屋外で行われました。" },
+    { id: "grammar:194", topic: "cnt", lv: 2,
+      s: "We have received ____ information about the product.", ans: "some",
+      wrong: [
+        ["many", "information は数えられない名詞です。many は数えられる名詞の複数形に使います。"],
+        ["a", "information は数えられない名詞なので、a はつけられません。"],
+        ["several", "several は数えられる名詞の複数形に使います。information には使えません。"]
+      ],
+      why: "information は数えられない名詞です。数えられない名詞には some が使えます。",
+      point: "数えられない名詞(information など)= a をつけない・複数形にしない。some や much を使う。",
+      ja: "その製品について、いくつかの情報を受け取りました。" },
+    { id: "grammar:195", topic: "pass", lv: 3,
+      s: "The new policy is expected ____ next month.", ans: "to take effect",
+      wrong: [
+        ["taking effect", "be expected の後ろは to 不定詞を使います。〜ing の形は使いません。"],
+        ["takes effect", "is expected の後ろに現在形の動詞は続けられません。to が必要です。"],
+        ["take effect", "to がないと be expected の後ろの形になりません。"]
+      ],
+      why: "be expected to + 動詞の原形で「〜すると見込まれている」という意味です。",
+      point: "be expected to + 動詞の原形 = 〜する見込みだ。",
+      ja: "新しい方針は、来月から始まる見込みです。" },
+    { id: "grammar:196", topic: "inf", lv: 3,
+      s: "She is looking forward to ____ you at the conference.", ans: "meeting",
+      wrong: [
+        ["meet", "look forward to の to は前置詞です。後ろは名詞か〜ing の形にします。"],
+        ["to meet", "to が重なってしまいます。look forward to の後ろは〜ing です。"],
+        ["met", "met は過去形・過去分詞で、look forward to の後ろには置けません。"]
+      ],
+      why: "look forward to の to は前置詞なので、後ろは〜ing の形(meeting)にします。",
+      point: "look forward to + 名詞 / 〜ing = 〜を楽しみにする。",
+      ja: "彼女は、会議であなたに会うのを楽しみにしています。" },
+    { id: "grammar:197", topic: "rel", lv: 3,
+      s: "The firm, ____ headquarters is in Boston, plans to expand.", ans: "whose",
+      wrong: [
+        ["who", "who は人に使い、主語の働きをします。firm(会社)の本社を表すには「〜の」の形が必要です。"],
+        ["which", "which の後ろに名詞が直接続くと、「〜の」の意味にはなりません。"],
+        ["that", "that は前に , をつけた説明には使えません。「〜の」の意味にもなりません。"]
+      ],
+      why: "「その会社の本社」と所有を表すので、whose を使います。後ろに名詞(headquarters)が続きます。",
+      point: "whose + 名詞 = 〜の(所有を表す関係代名詞)。人にもものにも使える。",
+      ja: "本社がボストンにあるその会社は、事業を広げる予定です。" },
+    { id: "grammar:198", topic: "comp", lv: 3,
+      s: "The ____ the deadline, the harder we worked.", ans: "closer",
+      wrong: [
+        ["close", "「The + 比較級, the + 比較級」の形では、形容詞を比較級にします。"],
+        ["closest", "closest は最上級です。「The + 比較級, the + 比較級」には使えません。"],
+        ["more close", "close のような短い形容詞は、more ではなく er をつけて比べます。"]
+      ],
+      why: "「The + 比較級, the + 比較級」の形で「〜すればするほど…」を表します。close の比較級は closer です。",
+      point: "The + 比較級, the + 比較級 = 〜すればするほど、ますます…。",
+      ja: "締め切りが近づくほど、私たちは一生懸命に働きました。" },
+    { id: "grammar:199", topic: "conj", lv: 3,
+      s: "Please call me ____ you have any questions.", ans: "if",
+      wrong: [
+        ["unless", "unless は「〜でない限り」の意味です。質問があれば電話してほしいので合いません。"],
+        ["although", "although は「〜だけれども」という意味で、ここでは意味が合いません。"],
+        ["during", "during は前置詞で、後ろに主語と動詞は続きません。"]
+      ],
+      why: "「もし質問があれば」という条件を表すので、if を使います。",
+      point: "if = もし〜なら(条件)。unless = 〜でない限り。",
+      ja: "質問があれば、私に電話してください。" },
+    { id: "grammar:200", topic: "agr", lv: 3,
+      s: "Neither the manager nor the employees ____ aware of the change.", ans: "were",
+      wrong: [
+        ["was", "「A でも B でもない」では、動詞は近い方の B(employees・複数)に合わせます。was は単数です。"],
+        ["is", "近い方の名詞 employees が複数なので、単数の is は合いません。"],
+        ["be", "be は原形で、この文の動詞の形として合いません。"]
+      ],
+      why: "Neither A nor B では、動詞を近い方の B に合わせます。employees は複数なので were を使います。",
+      point: "neither A nor B / either A or B：動詞は近い方の名詞に合わせる。",
+      ja: "部長も従業員も、その変更に気づいていませんでした。" },
+    { id: "grammar:201", topic: "usage", lv: 3,
+      s: "The store is ____ for its fast delivery.", ans: "known",
+      wrong: [
+        ["knowing", "be known for の形で「〜で知られている」と受け身にします。knowing は合いません。"],
+        ["know", "be動詞の後ろに動詞の原形は置けません。"],
+        ["knew", "knew は過去形で、be動詞の後ろには置けません。"]
+      ],
+      why: "「〜で知られている」は be known for と受け身で表します。",
+      point: "be known for 〜 = 〜で知られている。",
+      ja: "その店は、配達が早いことで知られています。" },
+    { id: "grammar:202", topic: "part", lv: 3,
+      s: "____ the report, she found several errors.", ans: "Reviewing",
+      wrong: [
+        ["Reviewed", "Reviewed は「見直された」の受け身の意味になり、主語 she が見直されることになってしまいます。"],
+        ["Review", "Review は動詞の原形で、この位置には置けません。"],
+        ["To reviewed", "to の後ろは動詞の原形です。reviewed は置けません。"]
+      ],
+      why: "she が報告書を見直す側なので、「〜しているときに」を表す現在分詞の Reviewing を使います。",
+      point: "分詞構文：主語が「する側」なら〜ing、「される側」なら過去分詞。",
+      ja: "報告書を見直していて、彼女はいくつか誤りを見つけました。" },
+    { id: "grammar:203", topic: "cond", lv: 4,
+      s: "____ I known about the delay, I would have called you.", ans: "Had",
+      wrong: [
+        ["Have", "Have は現在完了などの形で、ここでは文頭の倒置の形になりません。"],
+        ["Did", "Did は過去形の疑問文などで使い、過去完了の仮定を表す倒置には使いません。"],
+        ["Was", "Was の後ろに known を置くと別の受け身の文になり、仮定の意味になりません。"]
+      ],
+      why: "If I had known の If を省くと、Had I known(倒置)になります。過去の事実と違う仮定です。",
+      point: "If + had + 過去分詞 = Had + 主語 + 過去分詞(If を省いた倒置)。",
+      ja: "遅れを知っていたら、あなたに電話していたでしょう。" },
+    { id: "grammar:204", topic: "cond", lv: 4,
+      s: "Should you need help, please ____ us.", ans: "contact",
+      wrong: [
+        ["contacting", "please の後ろは命令の形(動詞の原形)です。〜ing は使いません。"],
+        ["contacted", "contacted は過去形で、please の後ろの命令の形になりません。"],
+        ["to contact", "please の後ろに to は置きません。動詞の原形をそのまま使います。"]
+      ],
+      why: "Should you need 〜 は「もし〜が必要なら」の意味です。後ろの命令文は please + 動詞の原形です。",
+      point: "Should + 主語 + 動詞の原形 = もし〜なら(If の省略形)。",
+      ja: "助けが必要なときは、ご連絡ください。" },
+    { id: "grammar:205", topic: "rel", lv: 4,
+      s: "The figures, some of ____ were incorrect, were withdrawn.", ans: "which",
+      wrong: [
+        ["whom", "whom は人に使います。figures(数字)はものなので合いません。"],
+        ["that", "that は前置詞(of)の後ろには置けません。"],
+        ["what", "what は「〜すること」という意味で、先行詞を持つ関係詞としては使えません。"]
+      ],
+      why: "some of の後ろにものを表す関係詞が必要です。「前置詞 + which」の形で、figures を指します。",
+      point: "前置詞 + which / whom：some of which(そのうちのいくつか)。",
+      ja: "数字のうちいくつかが誤っていたため、その数字は取り下げられました。" },
+    { id: "grammar:206", topic: "tense", lv: 4,
+      s: "The project ____ for three years by the time it finally ended.", ans: "had been running",
+      wrong: [
+        ["has been running", "has been running は現在も続いていることを表します。「終わった時点で」という過去の話には合いません。"],
+        ["was running", "was running だけでは、「終わるまでの3年間続いていた」という期間の意味が弱くなります。"],
+        ["is running", "is running は現在の話で、過去の話に合いません。"]
+      ],
+      why: "過去のある時点(終わったとき)までの継続を表すので、過去完了進行形(had been + 〜ing)を使います。",
+      point: "had been + 〜ing = 過去のある時点まで続いていたこと。",
+      ja: "そのプロジェクトは、ようやく終わるまでに3年間続いていました。" },
+    { id: "grammar:207", topic: "pass", lv: 4,
+      s: "The contract is said ____ signed last week.", ans: "to have been",
+      wrong: [
+        ["to be", "to be は現在のことを表します。「先週署名された」は、それより前のことなので合いません。"],
+        ["being", "is said の後ろに〜ing の形は使いません。"],
+        ["have been", "have been の前に to が必要です。is said の後ろは to 不定詞です。"]
+      ],
+      why: "「先週署名された」は、「言われている」時点より前のことなので、完了形の to have been を使います。",
+      point: "be said to have + 過去分詞 = 〜したと言われている。",
+      ja: "その契約は、先週署名されたと言われています。" },
+    { id: "grammar:208", topic: "inf", lv: 4,
+      s: "The manager insisted that the report ____ revised.", ans: "be",
+      wrong: [
+        ["is", "insist that の後ろ(提案・要求の内容)では、動詞は原形(be)にします。is は合いません。"],
+        ["was", "insist that の後ろ(提案・要求)では was ではなく、動詞の原形 be を使います。"],
+        ["being", "being だけでは、that の後ろの文の動詞になりません。"]
+      ],
+      why: "insist(強く求める)のあとの that の中では、動詞の原形を使います。受け身なので be revised です。",
+      point: "要求・提案の動詞(insist / suggest / require など)+ that + 主語 + 動詞の原形。",
+      ja: "部長は、報告書を修正するよう強く求めました。" },
+    { id: "grammar:209", topic: "comp", lv: 4,
+      s: "Sales this year were twice ____ they were last year.", ans: "what",
+      wrong: [
+        ["as", "twice の後ろに as を置くと、「as + 形容詞 + as」の形が必要になります。ここでは合いません。"],
+        ["than", "than は比較級の後ろで使います。twice の後ろには置けません。"],
+        ["that", "that では「昨年の売上」という意味の名詞の働きが足りません。what を使います。"]
+      ],
+      why: "twice what 〜 で「〜の2倍」を表します。what は「〜のもの(売上の額)」の意味です。",
+      point: "倍数 + what + 主語 + 動詞 = 〜の○倍。",
+      ja: "今年の売上は、昨年の2倍でした。" },
+    { id: "grammar:210", topic: "conj", lv: 4,
+      s: "____ the budget was cut, the team completed the project.", ans: "Even though",
+      wrong: [
+        ["Because of", "Because of は後ろに名詞が必要です。ここは「主語 + 動詞」が続きます。"],
+        ["In spite", "In spite は後ろに of が必要で、さらに名詞が続きます。"],
+        ["Despite", "Despite は前置詞で、後ろに「主語 + 動詞」を置けません。"]
+      ],
+      why: "後ろが「主語 + 動詞」の文なので、接続詞の Even though(〜だけれども)を使います。",
+      point: "Even though / Although + 主語 + 動詞。Despite + 名詞。",
+      ja: "予算が削られたけれども、チームはそのプロジェクトをやり遂げました。" },
+    { id: "grammar:211", topic: "part", lv: 4,
+      s: "The package, ____ last week, still has not arrived.", ans: "sent",
+      wrong: [
+        ["sending", "荷物は「送られた」側です。sending は「送っている」の意味になり合いません。"],
+        ["sends", "sends は動詞の3単現で、名詞 package を説明する形になりません。"],
+        ["to send", "to send は「送るための」の意味で、「先週送られた」の意味になりません。"]
+      ],
+      why: "荷物は「送られた」ものなので、過去分詞の sent で説明します。",
+      point: "名詞 + 過去分詞 = 〜された(名詞)。受け身の意味。",
+      ja: "先週送られた荷物が、まだ届いていません。" },
+    { id: "grammar:212", topic: "agr", lv: 4,
+      s: "A number of employees ____ requested time off.", ans: "have",
+      wrong: [
+        ["has", "A number of 〜(たくさんの〜)は複数として扱います。単数の has は合いません。"],
+        ["is", "is は単数用で、requested と合わせる形にもなりません。have が必要です。"],
+        ["was", "was は単数用で、requested と合わせる形になりません。"]
+      ],
+      why: "A number of 〜は「たくさんの〜」の意味で、複数扱いです。have requested になります。",
+      point: "a number of + 複数名詞 = 複数扱い。the number of + 複数名詞 = 単数扱い。",
+      ja: "多くの従業員が休暇を申請しています。" },
+    { id: "grammar:213", topic: "usage", lv: 4,
+      s: "I'd like to ____ my appreciation for your help.", ans: "express",
+      wrong: [
+        ["say", "say は「言う」の意味で、appreciation(感謝)とは結びつきません。express がよく使われます。"],
+        ["tell", "tell は「人に伝える」の意味で、後ろに人が必要です。"],
+        ["speak", "speak は「話す」の意味で、appreciation とは結びつきません。"]
+      ],
+      why: "「感謝を表す」は express (my) appreciation と言います。",
+      point: "express appreciation / gratitude = 感謝を伝える(決まった組み合わせ)。",
+      ja: "お力添えに感謝いたします。" },
+    { id: "grammar:214", topic: "pos", lv: 4,
+      s: "The ____ of the new software was faster than expected.", ans: "installation",
+      wrong: [
+        ["install", "install は動詞です。The の後ろには名詞が必要です。"],
+        ["installed", "installed は動詞の過去形・過去分詞で、名詞の位置には置けません。"],
+        ["installable", "installable は「設置できる」という形容詞で、名詞の位置には置けません。"]
+      ],
+      why: "The の後ろ、of の前なので名詞が入ります。install の名詞形は installation です。",
+      point: "動詞 + ation で名詞になることが多い(install → installation)。",
+      ja: "新しいソフトの設置は、思ったより早く終わりました。" },
+    { id: "grammar:215", topic: "para", lv: 4,
+      s: "She is responsible for training, ____ schedules, and answering calls.", ans: "preparing",
+      wrong: [
+        ["prepare", "training / answering が〜ing の形なので、〜ing にそろえます。"],
+        ["to prepare", "to 不定詞は、〜ing の並びと形がそろいません。"],
+        ["prepared", "prepared は過去形・過去分詞で、〜ing の並びとそろいません。"]
+      ],
+      why: "A, B, and C を並べるときは、同じ形にそろえます。training / answering に合わせて preparing にします。",
+      point: "並列構造：A, B, and C は同じ形(〜ing、to 不定詞など)にそろえる。",
+      ja: "彼女は研修、予定表の作成、電話対応を担当しています。" },
+    { id: "grammar:216", topic: "qty", lv: 4,
+      s: "____ of the applicants has submitted a resume.", ans: "Each",
+      wrong: [
+        ["All", "All of 〜 は複数扱いなので、has ではなく have になります。"],
+        ["Both", "Both は2つ・2人を表し、複数扱いなので has は合いません。"],
+        ["Many", "Many は複数扱いなので、has は合いません。"]
+      ],
+      why: "has(単数形)が続くので、単数扱いの Each(それぞれ)を使います。",
+      point: "each of + 複数名詞 + 単数動詞。all / both / many は複数扱い。",
+      ja: "応募者のそれぞれが履歴書を提出しています。" },
+    { id: "grammar:217", topic: "tense", lv: 4,
+      s: "I ____ my report by the time you arrive tomorrow.", ans: "will have finished",
+      wrong: [
+        ["finish", "finish は現在形で、「明日までに終えている」という完了を表せません。"],
+        ["finished", "finished は過去形で、明日の話には合いません。"],
+        ["am finishing", "am finishing は「いま終えようとしている」の意味で、期限までの完了を表しません。"]
+      ],
+      why: "「明日あなたが着くまでに終わっている」は、未来の完了を表す未来完了形(will have + 過去分詞)です。",
+      point: "by the time + 未来の時点 → 主節は未来完了(will have + 過去分詞)。",
+      ja: "明日あなたが着くまでに、私は報告書を書き終えています。" },
+    { id: "grammar:218", topic: "rel", lv: 4,
+      s: "This is the room ____ the meeting will be held.", ans: "where",
+      wrong: [
+        ["which", "which の後ろは名詞が欠けた形になります。ここは完全な文が続くので合いません。"],
+        ["that", "that の後ろにも、名詞が欠けた形が続きます。完全な文には where を使います。"],
+        ["what", "what は「〜のもの」という意味で、先行詞 room を説明できません。"]
+      ],
+      why: "後ろが完全な文(the meeting will be held)で、場所(room)を説明するので where を使います。",
+      point: "場所 + where + 完全な文。場所 + which + 名詞が欠けた文。",
+      ja: "ここが、会議が開かれる部屋です。" },
+    { id: "grammar:219", topic: "conj", lv: 4,
+      s: "Not only ____ the price low, but the quality is also high.", ans: "is",
+      wrong: [
+        ["does", "does の後ろには動詞の原形が来ます。low は形容詞なので合いません。"],
+        ["was", "「but … is also high」と現在形なので、was(過去)とは合いません。"],
+        ["be", "be は原形で、文頭の Not only の後ろの倒置の形に合いません。"]
+      ],
+      why: "Not only が文頭にくると、倒置(be動詞 + 主語)になります。現在の話なので is を使います。",
+      point: "Not only + be動詞 + 主語 〜, but also 〜(倒置)。",
+      ja: "価格が安いだけでなく、品質も高いです。" },
+    { id: "grammar:220", topic: "usage", lv: 4,
+      s: "Please ____ me a call when you arrive.", ans: "give",
+      wrong: [
+        ["make", "make a call は「電話をかける」ですが、me a call の形には give を使います。"],
+        ["do", "do は a call と結びつきません。"],
+        ["take", "take は「受け取る」の意味で、me a call の形に合いません。"]
+      ],
+      why: "「私に電話をください」は give me a call と言います。",
+      point: "give + 人 + a call = 人に電話をかける。",
+      ja: "着いたら、電話をください。" },
+    { id: "grammar:221", topic: "pron", lv: 1,
+      s: "Please send ____ the invoice by Friday.", ans: "me",
+      wrong: [
+        ["I", "send の後ろ(目的語の位置)には、I ではなく me を使います。"],
+        ["my", "my は「私の」で、後ろに名詞が必要です。ここでは「私に」の意味が必要です。"],
+        ["mine", "mine は「私のもの」の意味で、「私に」の意味にはなりません。"]
+      ],
+      why: "send の後ろの「〜に」は、目的語の形(me)にします。",
+      point: "代名詞：「〜に・〜を」は me / him / her / us / them の形。",
+      ja: "金曜日までに、請求書を私に送ってください。" },
+    { id: "grammar:222", topic: "tense", lv: 1,
+      s: "We ____ a meeting yesterday.", ans: "had",
+      wrong: [
+        ["have", "yesterday(昨日)は過去のことなので、現在形は合いません。"],
+        ["will have", "will have は未来を表します。yesterday とは合いません。"],
+        ["having", "having だけでは動詞になりません。過去の文には had を使います。"]
+      ],
+      why: "yesterday があるので過去形にします。have の過去形は had です。",
+      point: "過去を表す語(yesterday / last week など)があれば過去形。",
+      ja: "私たちは昨日、会議をしました。" },
+    { id: "grammar:223", topic: "pos", lv: 1,
+      s: "She is a very ____ manager.", ans: "careful",
+      wrong: [
+        ["care", "care は名詞か動詞で、manager を説明する形容詞ではありません。"],
+        ["carefully", "carefully は副詞で、動詞を説明します。名詞 manager の前には形容詞が必要です。"],
+        ["carefulness", "carefulness は名詞で、manager の前に置くと意味が通りません。"]
+      ],
+      why: "名詞 manager を説明するのは形容詞です。careful(注意深い)が合います。",
+      point: "名詞の前 = 形容詞。動詞を説明する語 = 副詞(-ly の形が多い)。",
+      ja: "彼女はとても注意深い管理職です。" },
+    { id: "grammar:224", topic: "qty", lv: 1,
+      s: "There are ____ chairs in the room.", ans: "many",
+      wrong: [
+        ["much", "much は数えられない名詞に使います。chairs は数えられる複数形です。"],
+        ["a little", "a little は数えられない名詞に使います。chairs には合いません。"],
+        ["an", "an は単数の名詞の前に使います。chairs は複数形なので合いません。"]
+      ],
+      why: "chairs は数えられる複数形なので、many(たくさんの)を使います。",
+      point: "many + 数えられる名詞の複数形。much + 数えられない名詞。",
+      ja: "部屋には、いすがたくさんあります。" },
+    { id: "grammar:225", topic: "conj", lv: 1,
+      s: "I will call you ____ I arrive at the airport.", ans: "when",
+      wrong: [
+        ["but", "but は反対の内容をつなぎます。ここでは時を表すので合いません。"],
+        ["or", "or は選択肢をつなぎます。ここでは時を表すので合いません。"],
+        ["because", "because は理由を表します。「空港に着くから電話する」では意味が不自然です。"]
+      ],
+      why: "「空港に着いたら」と時を表すので、when を使います。",
+      point: "when = 〜のとき。時や条件を表す文では、未来のことも現在形で表す。",
+      ja: "空港に着いたら、電話します。" },
+    { id: "grammar:226", topic: "pass", lv: 2,
+      s: "The invoices ____ by the accounting team every month.", ans: "are checked",
+      wrong: [
+        ["check", "invoices は「確認される」側なので、受け身にします。原形では合いません。"],
+        ["checks", "checks は現在形の動詞で、受け身の意味になりません。"],
+        ["are checking", "are checking は「確認している」の意味で、請求書が確認する側になってしまいます。"]
+      ],
+      why: "請求書は経理が「確認される」ものなので、受け身(are + 過去分詞)にします。",
+      point: "受け身(現在) = am / is / are + 過去分詞。",
+      ja: "請求書は毎月、経理チームが確認します。" },
+    { id: "grammar:227", topic: "inf", lv: 2,
+      s: "He decided ____ the job offer.", ans: "to accept",
+      wrong: [
+        ["accepting", "decide の後ろは to 不定詞です。〜ing の形は使いません。"],
+        ["accept", "decide の後ろは to + 動詞の原形です。to がないと形が合いません。"],
+        ["accepted", "accepted は過去形で、decide の後ろには置けません。"]
+      ],
+      why: "decide は後ろに to + 動詞の原形を置きます。",
+      point: "decide / plan / hope / want + to 不定詞。",
+      ja: "彼は、その仕事の話を受けることにしました。" },
+    { id: "grammar:228", topic: "part", lv: 2,
+      s: "The ____ customers received a small gift.", ans: "satisfied",
+      wrong: [
+        ["satisfy", "satisfy は動詞の原形で、名詞 customers の前には置けません。"],
+        ["satisfying", "satisfying は「満足させる」の意味で、お客様自身が満足した意味になりません。"],
+        ["satisfaction", "satisfaction は名詞です。customers の前では意味が通りません。"]
+      ],
+      why: "お客様は「満足した」側なので、過去分詞の satisfied を使います。",
+      point: "感情を表す分詞：satisfied = 満足した(人)、satisfying = 満足させる(もの)。",
+      ja: "満足したお客様は、小さな贈り物を受け取りました。" },
+    { id: "grammar:229", topic: "rel", lv: 2,
+      s: "The report ____ you wrote is very clear.", ans: "that",
+      wrong: [
+        ["who", "who は人に使います。report(もの)には合いません。"],
+        ["whose", "whose は「〜の」の意味で、ここでは合いません。"],
+        ["what", "what は先行詞(the report)の後ろには使いません。"]
+      ],
+      why: "先行詞は the report(もの)です。目的語の働きをする関係代名詞は that(または which)です。",
+      point: "もの + that / which。人 + who / that。",
+      ja: "あなたが書いた報告書は、とても分かりやすいです。" },
+    { id: "grammar:230", topic: "comp", lv: 2,
+      s: "Of all the routes, this is the ____ one.", ans: "fastest",
+      wrong: [
+        ["fast", "the の後ろで「いちばん」を表すには、最上級が必要です。"],
+        ["faster", "faster は2つを比べる比較級です。「すべての経路のうち」では最上級を使います。"],
+        ["more fast", "fast のような短い語は more ではなく、est をつけて最上級にします。"]
+      ],
+      why: "Of all(すべてのうちで)があるので、the + 最上級にします。fast の最上級は fastest です。",
+      point: "最上級 = the + 形容詞 + est / the most + 形容詞。3つ以上のなかで「いちばん」。",
+      ja: "すべての経路のなかで、これがいちばん速いです。" },
+    { id: "grammar:231", topic: "art", lv: 2,
+      s: "She works as ____ engineer at a large firm.", ans: "an",
+      wrong: [
+        ["a", "engineer は母音(エ)で始まります。a ではなく an を使います。"],
+        ["these", "these は複数の名詞に使います。engineer は1人なので合いません。"],
+        ["any", "any は否定文や疑問文でよく使います。ここでは合いません。"]
+      ],
+      why: "engineer は母音の音で始まる単数の名詞なので、an を使います。",
+      point: "職業を言うときは、a / an をつける(She is an engineer.)。",
+      ja: "彼女は大企業で技術者として働いています。" },
+    { id: "grammar:232", topic: "plu", lv: 2,
+      s: "All the ____ must wear a badge.", ans: "visitors",
+      wrong: [
+        ["visitor", "All the の後ろは複数形の名詞が必要です。"],
+        ["visit", "visit は「訪問する」という動詞(または訪問)で、「人」を表しません。"],
+        ["visiting", "visiting は〜ing の形で、All the の後ろの名詞としては合いません。"]
+      ],
+      why: "All the の後ろには複数形の名詞を置きます。「訪問者」は visitors です。",
+      point: "all + 複数名詞。人を表す名詞は、-or / -er がつくことが多い。",
+      ja: "訪問者は全員、バッジをつけなければなりません。" },
+    { id: "grammar:233", topic: "agr", lv: 2,
+      s: "Each of the employees ____ a laptop.", ans: "has",
+      wrong: [
+        ["have", "Each(それぞれ)は単数扱いです。have ではなく has にします。"],
+        ["are having", "are having は複数用で、「持っている」の意味では使えません。"],
+        ["having", "having だけでは動詞になりません。"]
+      ],
+      why: "Each は単数扱いです。動詞は単数の形(has)にします。",
+      point: "each of + 複数名詞 + 単数の動詞。",
+      ja: "従業員はそれぞれ、ノートパソコンを持っています。" },
+    { id: "grammar:234", topic: "conj", lv: 2,
+      s: "Please wait here ____ your name is called.", ans: "until",
+      wrong: [
+        ["during", "during は前置詞で、後ろに「主語 + 動詞」は続けられません。"],
+        ["by", "by は前置詞で、後ろに「主語 + 動詞」は続けられません。"],
+        ["while", "while は「〜している間」の意味です。名前が呼ばれる間待つのではなく、呼ばれるまで待ちます。"]
+      ],
+      why: "「名前が呼ばれるまで」を表すので、until を使います。",
+      point: "until = 〜するまで(ずっと)。by = 〜までに(期限)。",
+      ja: "名前が呼ばれるまで、ここでお待ちください。" },
+    { id: "grammar:235", topic: "usage", lv: 2,
+      s: "I'm afraid the manager is not ____ right now.", ans: "available",
+      wrong: [
+        ["avail", "avail は「役立つ」という動詞で、be動詞の後ろには合いません。"],
+        ["availably", "availably という語は一般的ではありません。"],
+        ["availability", "availability は名詞(利用できること)で、「会える」という意味の形容詞が必要です。"]
+      ],
+      why: "「(人が)手があいている、会える」は available と言います。",
+      point: "available = 利用できる / (人が)手があいている。",
+      ja: "あいにく、部長は今は手があいておりません。" },
+    { id: "grammar:236", topic: "tense", lv: 3,
+      s: "When I arrived, the meeting ____ already started.", ans: "had",
+      wrong: [
+        ["have", "過去の話で、have は合いません。「着いたときにはすでに始まっていた」は had です。"],
+        ["has", "has は現在完了で、過去の話に合いません。"],
+        ["will have", "will have は未来の完了を表すので、過去の話には合いません。"]
+      ],
+      why: "「着いたとき」より前に始まっていたので、過去完了(had + 過去分詞)を使います。",
+      point: "過去のある時点より前のこと = 過去完了(had + 過去分詞)。",
+      ja: "着いたときには、会議はすでに始まっていました。" },
+    { id: "grammar:237", topic: "pass", lv: 3,
+      s: "The new model ____ next spring.", ans: "will be released",
+      wrong: [
+        ["will release", "新しい機種は発売される側です。will release は「発売する」の意味になってしまいます。"],
+        ["is releasing", "is releasing は「発売している」の意味で、機種が自分で発売するようになってしまいます。"],
+        ["released", "released は過去形で、next spring(来年の春)とは合いません。"]
+      ],
+      why: "機種は「発売される」ので、未来の受け身(will be + 過去分詞)にします。",
+      point: "未来の受け身 = will be + 過去分詞。",
+      ja: "新しい機種は、来年の春に発売されます。" },
+    { id: "grammar:238", topic: "inf", lv: 3,
+      s: "It is important ____ all safety rules.", ans: "to follow",
+      wrong: [
+        ["following", "It is important の後ろは、to + 動詞の原形の形にします。"],
+        ["follow", "to がないと、It is important の後ろの形になりません。"],
+        ["followed", "followed は過去形・過去分詞で、この位置には置けません。"]
+      ],
+      why: "It is important の後ろには、to + 動詞の原形を置きます。",
+      point: "It is + 形容詞 + to 不定詞 = 〜することは…だ。",
+      ja: "安全の規則をすべて守ることが大切です。" },
+    { id: "grammar:239", topic: "part", lv: 3,
+      s: "Anyone ____ to attend should sign up by Friday.", ans: "wishing",
+      wrong: [
+        ["wished", "wished は過去形・過去分詞で、「希望する人」の意味になりません。"],
+        ["wish", "wish は動詞の原形で、Anyone を説明する形になりません。"],
+        ["wishes", "wishes は3単現の動詞で、Anyone の後ろに続けると別の文になってしまいます。"]
+      ],
+      why: "Anyone(だれでも)を後ろから説明するので、「〜したい(人)」を表す現在分詞の wishing を使います。",
+      point: "名詞 + 〜ing = 〜している(名詞)。名詞を後ろから説明する。",
+      ja: "出席を希望する人は、金曜日までに申し込んでください。" },
+    { id: "grammar:240", topic: "rel", lv: 3,
+      s: "The employee with ____ I spoke was very helpful.", ans: "whom",
+      wrong: [
+        ["who", "前置詞(with)の後ろでは、who ではなく whom を使います。"],
+        ["whose", "whose は「〜の」の意味で、ここでは合いません。"],
+        ["which", "which はものに使います。employee(人)には合いません。"]
+      ],
+      why: "前置詞 with の後ろで、先行詞が人なので whom を使います。",
+      point: "前置詞 + whom(人)/ which(もの)。",
+      ja: "私が話した従業員は、とても親切でした。" },
+    { id: "grammar:241", topic: "comp", lv: 3,
+      s: "This year's sales are ____ higher than last year's.", ans: "much",
+      wrong: [
+        ["very", "very は比較級(higher)を強められません。much を使います。"],
+        ["more", "more higher のように、比較級にさらに more はつけません。"],
+        ["most", "most は最上級に使います。than とは使えません。"]
+      ],
+      why: "比較級(higher)を強めるときは、much(ずっと)を使います。",
+      point: "比較級を強める語 = much / far / a lot / even(very は使えない)。",
+      ja: "今年の売上は、昨年よりずっと高いです。" },
+    { id: "grammar:242", topic: "conj", lv: 3,
+      s: "____ the hotel was full, we found a room elsewhere.", ans: "Although",
+      wrong: [
+        ["Despite", "Despite は前置詞で、後ろに「主語 + 動詞」は続けられません。"],
+        ["However", "However は文と文の間で「しかし」と使う語で、1つの文の前につなぐ接続詞ではありません。"],
+        ["Because of", "Because of は後ろに名詞が必要です。「主語 + 動詞」は続けられません。"]
+      ],
+      why: "後ろが「主語 + 動詞」で、「〜だけれども」の意味なので、接続詞の Although を使います。",
+      point: "Although + 主語 + 動詞(〜だけれども)。Despite + 名詞。",
+      ja: "ホテルは満室でしたが、私たちはほかの場所に部屋を見つけました。" },
+    { id: "grammar:243", topic: "cnt", lv: 3,
+      s: "The company provides a lot of ____ for new employees.", ans: "training",
+      wrong: [
+        ["trainings", "training は数えられない名詞で、ふつう複数形にしません。"],
+        ["a training", "training は数えられない名詞で、a はつけません。"],
+        ["many training", "many は数えられる複数形に使います。training は数えられない名詞です。"]
+      ],
+      why: "「研修」の意味の training は、数えられない名詞です。a lot of と一緒に使えます。",
+      point: "数えられない名詞(training / information / advice など)は a をつけず、複数形にしない。",
+      ja: "その会社は、新入社員にたくさんの研修を提供しています。" },
+    { id: "grammar:244", topic: "usage", lv: 3,
+      s: "Please ____ sure that the door is locked.", ans: "make",
+      wrong: [
+        ["do", "make sure で「確実にする、確かめる」の意味です。do は使いません。"],
+        ["take", "take sure という言い方はありません。"],
+        ["have", "have sure という言い方はありません。"]
+      ],
+      why: "「必ず〜するようにする、確かめる」は make sure (that) 〜 と言います。",
+      point: "make sure (that) + 主語 + 動詞 = 確かに〜であるようにする。",
+      ja: "ドアにかぎがかかっていることを、必ず確かめてください。" },
+    { id: "grammar:245", topic: "agr", lv: 3,
+      s: "The results of the survey ____ surprising.", ans: "were",
+      wrong: [
+        ["was", "主語は results(複数)です。単数の was は合いません。"],
+        ["is", "主語は results(複数)です。単数の is は合いません。"],
+        ["be", "be は原形で、この文の動詞の形になりません。"]
+      ],
+      why: "主語の中心は results(複数)なので、複数用の were を使います。",
+      point: "主語の中心になる名詞に、動詞を合わせる(of 〜 の部分は無視する)。",
+      ja: "調査の結果は、驚くべきものでした。" },
+    { id: "grammar:246", topic: "pos", lv: 3,
+      s: "The company is ____ expanding its overseas operations.", ans: "rapidly",
+      wrong: [
+        ["rapid", "rapid は形容詞で、動詞 expanding を説明する副詞が必要です。"],
+        ["rapidity", "rapidity は名詞で、動詞を説明する働きがありません。"],
+        ["rapids", "rapids は「急流」という名詞で、意味も合いません。"]
+      ],
+      why: "動詞 expanding を説明するのは副詞です。rapid の副詞形は rapidly です。",
+      point: "動詞を説明する語 = 副詞(形容詞 + ly が多い)。",
+      ja: "その会社は、海外での事業を急速に広げています。" },
+    { id: "grammar:247", topic: "cond", lv: 4,
+      s: "If it ____ for the delay, we would have arrived on time.", ans: "had not been",
+      wrong: [
+        ["was not", "If it was not for 〜 は現在の仮定の形です。過去の話では had not been を使います。"],
+        ["were not", "If it were not for 〜 は現在の仮定の形です。主節が would have + 過去分詞なので、過去の仮定にします。"],
+        ["has not been", "has not been は現在完了で、仮定法の形ではありません。"]
+      ],
+      why: "主節が would have arrived(過去の仮定)なので、If 節は had + 過去分詞の形にします。",
+      point: "If it had not been for 〜 = もし〜がなかったら(過去の仮定)。",
+      ja: "遅れがなければ、私たちは時間どおりに着いていたでしょう。" },
+    { id: "grammar:248", topic: "pass", lv: 4,
+      s: "The staff ____ to submit their reports by noon.", ans: "were told",
+      wrong: [
+        ["told", "told だけでは受け身になりません。be動詞が必要です。"],
+        ["were telling", "were telling は「言っていた」の意味で、スタッフが言われる側という意味になりません。"],
+        ["are tell", "are の後ろに動詞の原形は置けません。"]
+      ],
+      why: "スタッフは「言われた」側なので、受け身(were + 過去分詞)にします。",
+      point: "be told to + 動詞の原形 = 〜するように言われる。",
+      ja: "スタッフは、正午までに報告書を出すよう言われました。" },
+    { id: "grammar:249", topic: "inf", lv: 4,
+      s: "The firm is committed ____ the quality of its products.", ans: "to improving",
+      wrong: [
+        ["to improve", "be committed to の to は前置詞です。後ろは名詞か〜ing の形にします。"],
+        ["improving", "be committed の後ろには to が必要です。"],
+        ["for improve", "for の後ろは動詞の原形ではなく、名詞か〜ing の形です。また committed は to と結びつきます。"]
+      ],
+      why: "be committed to の to は前置詞なので、後ろは〜ing(improving)にします。",
+      point: "be committed to + 〜ing = 〜することに力を入れている。",
+      ja: "その会社は、製品の品質を高めることに力を入れています。" },
+    { id: "grammar:250", topic: "part", lv: 4,
+      s: "The board, ____ the proposal unrealistic, rejected it.", ans: "considering",
+      wrong: [
+        ["considered", "considered だけだと、「ボードが考えられた」という受け身の意味になってしまいます。"],
+        ["consider", "consider は動詞の原形で、この位置には置けません。"],
+        ["to consider", "to consider は「考えるために」という目的の意味になり、合いません。"]
+      ],
+      why: "取締役会は「考える」側なので、現在分詞の considering(〜と考えて)を使います。",
+      point: "分詞構文：主語が「する側」なら 〜ing。理由や時を表す。",
+      ja: "取締役会は、その提案を非現実的だと考え、却下しました。" },
+    { id: "grammar:251", topic: "rel", lv: 4,
+      s: "He is the only candidate ____ qualifications meet all the requirements.", ans: "whose",
+      wrong: [
+        ["who", "who は主語の働きをします。「彼の資格」と所有を表すには whose が必要です。"],
+        ["which", "which は人に使いません。また所有の意味になりません。"],
+        ["whom", "whom は目的語の働きをします。所有を表すには whose が必要です。"]
+      ],
+      why: "candidate(人)の「資格」と所有を表すので、whose を使います。",
+      point: "whose + 名詞 = 〜の(人にもものにも使える)。",
+      ja: "彼は、資格がすべての条件を満たしている唯一の候補者です。" },
+    { id: "grammar:252", topic: "tense", lv: 4,
+      s: "No sooner had we left the office ____ it began to rain.", ans: "than",
+      wrong: [
+        ["when", "No sooner と対になるのは than です。when は Hardly と対になります。"],
+        ["then", "then は「そのとき」という副詞で、2つの文をつなげません。"],
+        ["that", "that では No sooner との組み合わせになりません。than を使います。"]
+      ],
+      why: "No sooner A than B は、「A するとすぐに B」の形です。",
+      point: "No sooner + had + 主語 + 過去分詞 + than 〜 = 〜するとすぐに…。",
+      ja: "私たちが事務所を出たとたん、雨が降り始めました。" },
+    { id: "grammar:253", topic: "conj", lv: 4,
+      s: "The more carefully you read the contract, ____ errors you will find.", ans: "the more",
+      wrong: [
+        ["more", "「The + 比較級, the + 比較級」の形では、後ろにも the が必要です。"],
+        ["the most", "the most は最上級です。この形には使えません。"],
+        ["most", "most は最上級で、「The + 比較級, the + 比較級」には使えません。"]
+      ],
+      why: "「The + 比較級, the + 比較級」で、「〜すればするほど…」を表します。",
+      point: "The more 〜, the more … = 〜すればするほど、ますます…。",
+      ja: "契約書を注意深く読むほど、誤りがたくさん見つかります。" },
+    { id: "grammar:254", topic: "comp", lv: 4,
+      s: "Our new model is ____ more expensive than the old one.", ans: "far",
+      wrong: [
+        ["very", "very は比較級(more expensive)を強められません。far を使います。"],
+        ["such", "such は名詞を強める語で、比較級の前には置けません。"],
+        ["so", "so は比較級の前には使えません。far や much を使います。"]
+      ],
+      why: "比較級(more expensive)を強めるときは、far(はるかに)を使います。",
+      point: "比較級を強める語 = far / much / a lot / even(very / so は使えない)。",
+      ja: "私たちの新しい機種は、旧型よりはるかに高いです。" },
+    { id: "grammar:255", topic: "usage", lv: 4,
+      s: "The manager is in charge ____ the sales team.", ans: "of",
+      wrong: [
+        ["for", "in charge の後ろには of を置きます。for は使いません。"],
+        ["in", "in charge in という形はありません。in charge of です。"],
+        ["at", "in charge at という形はありません。in charge of です。"]
+      ],
+      why: "「〜を担当している」は be in charge of 〜 と言います。",
+      point: "be in charge of 〜 = 〜を担当している、〜の責任者だ。",
+      ja: "部長は営業チームを担当しています。" },
+    { id: "grammar:256", topic: "para", lv: 4,
+      s: "The system is easy to install, simple to use, and ____ to maintain.", ans: "cheap",
+      wrong: [
+        ["cheaply", "easy / simple と同じ形容詞でそろえます。cheaply は副詞なので合いません。"],
+        ["cheapness", "cheapness は名詞で、easy / simple(形容詞)と形がそろいません。"],
+        ["cheapen", "cheapen は動詞で、形容詞の並びとそろいません。"]
+      ],
+      why: "easy / simple と並べるので、同じ形容詞の cheap にそろえます。",
+      point: "並列構造：A, B, and C は、同じ品詞・同じ形にそろえる。",
+      ja: "そのシステムは、設置が簡単で、使い方も簡単で、維持費も安いです。" },
+    { id: "grammar:257", topic: "qty", lv: 4,
+      s: "____ the employees were present at the meeting.", ans: "Most of",
+      wrong: [
+        ["Most", "the の前に置くときは Most of にします。Most the とは言いません。"],
+        ["Almost", "Almost は副詞で、the employees の前に直接置けません。"],
+        ["Almost of", "Almost of という形はありません。Most of です。"]
+      ],
+      why: "「the + 名詞」の前では、Most of(〜のほとんど)の形にします。",
+      point: "most of the + 名詞 = 〜のほとんど。most + 名詞(the なし)も可。",
+      ja: "従業員のほとんどが、会議に出席していました。" },
+    { id: "grammar:258", topic: "agr", lv: 4,
+      s: "The manager, along with her assistants, ____ attending the seminar.", ans: "is",
+      wrong: [
+        ["are", "主語は The manager(単数)です。along with 〜は付け足しで、動詞は単数にします。"],
+        ["were", "were は複数用で、現在の文には合いません。"],
+        ["have been", "have been は複数用で、attending と合わせる形になりません。"]
+      ],
+      why: "along with 〜 は付け足しです。主語の The manager に合わせて、単数の is を使います。",
+      point: "along with / as well as / together with 〜 は主語に含めない。",
+      ja: "部長は補佐の人たちとともに、セミナーに出席しています。" },
+    { id: "grammar:259", topic: "art", lv: 4,
+      s: "He is ____ only person who knows the password.", ans: "the",
+      wrong: [
+        ["a", "only(唯一の)がつく名詞には、特定のものを表す the を使います。"],
+        ["an", "only(唯一の)がつく名詞には、an ではなく the を使います。"],
+        ["one", "one は数を表す語で、ここでは the が自然です。"]
+      ],
+      why: "only(唯一の)がつくと特定の1人になるので、the を使います。",
+      point: "the + only / first / last / same + 名詞。",
+      ja: "彼は、そのパスワードを知っている唯一の人です。" },
+    { id: "grammar:260", topic: "pron", lv: 4,
+      s: "The CEO ____ made the final decision.", ans: "himself",
+      wrong: [
+        ["him", "him は目的語の形で、主語を強める働きがありません。"],
+        ["his", "his は「彼の」で、後ろに名詞が必要です。"],
+        ["he", "he を主語の後ろに重ねると、文の形が合いません。"]
+      ],
+      why: "「本人が自分で」と強めるときは、再帰代名詞(himself)を名詞の後ろに置きます。",
+      point: "The CEO himself = CEO 自身が。強めるときの再帰代名詞。",
+      ja: "最終的な決定は、CEO 本人が下しました。" },
+    { id: "grammar:261", topic: "tense", lv: 1,
+      s: "The store ____ at nine every morning.", ans: "opens",
+      wrong: [
+        ["open", "主語が The store(3人称単数)の現在形では、動詞に s をつけて opens にします。"],
+        ["opening", "opening だけでは動詞になりません。is opening なら進行形ですが、毎朝の習慣には現在形を使います。"],
+        ["opened", "opened は過去形で、every morning(毎朝)の習慣とは合いません。"]
+      ],
+      why: "毎朝の習慣は現在形で表します。主語が単数なので opens にします。",
+      point: "習慣 = 現在形。主語が he / she / it(単数)のとき、動詞に s(es)をつける。",
+      ja: "その店は毎朝9時に開きます。" },
+    { id: "grammar:262", topic: "art", lv: 1,
+      s: "Could I have ____ glass of water, please?", ans: "a",
+      wrong: [
+        ["an", "glass は子音の音で始まるので、an ではなく a を使います。"],
+        ["many", "many は複数の名詞に使います。glass は1杯なので合いません。"],
+        ["these", "these は複数の名詞に使います。glass は1杯なので合いません。"]
+      ],
+      why: "glass は子音の音で始まる単数の名詞なので、a を使います。",
+      point: "子音の音で始まる単数名詞の前は a、母音の音で始まるときは an。",
+      ja: "水を1杯いただけますか。" },
+    { id: "grammar:263", topic: "comp", lv: 1,
+      s: "Today's meeting is ____ than yesterday's.", ans: "shorter",
+      wrong: [
+        ["short", "than(〜より)があるので、比較級にします。short のままでは合いません。"],
+        ["shortest", "shortest は最上級です。than とは使えません。"],
+        ["more short", "short のような短い形容詞は、more ではなく er をつけて比べます。"]
+      ],
+      why: "than があるので比較級にします。short は er をつけて shorter にします。",
+      point: "短い形容詞の比較級 = 語尾に er。比べる相手は than で表す。",
+      ja: "今日の会議は、昨日のより短いです。" },
+    { id: "grammar:264", topic: "qty", lv: 1,
+      s: "I don't have ____ time today.", ans: "much",
+      wrong: [
+        ["many", "many は数えられる名詞の複数形に使います。time は数えられない名詞です。"],
+        ["a few", "a few は数えられる名詞の複数形に使います。time には合いません。"],
+        ["these", "these は複数の名詞に使います。time は数えられない名詞です。"]
+      ],
+      why: "time は数えられない名詞なので、much(たくさんの)を使います。",
+      point: "much + 数えられない名詞。many + 数えられる名詞の複数形。",
+      ja: "今日は、あまり時間がありません。" },
+    { id: "grammar:265", topic: "pron", lv: 1,
+      s: "Mr. Lee forgot ____ umbrella.", ans: "his",
+      wrong: [
+        ["he", "he は主語の形です。umbrella の前には「彼の」の意味の形が必要です。"],
+        ["him", "him は「彼を・彼に」の形で、名詞の前には置けません。"],
+        ["himself", "himself は「彼自身」の形で、名詞の前には置けません。"]
+      ],
+      why: "名詞 umbrella の前に置いて「彼の」を表すのは、his です。",
+      point: "代名詞：「〜の」は my / your / his / her / its / our / their。",
+      ja: "Lee さんは、自分の傘を忘れました。" },
+    { id: "grammar:266", topic: "pass", lv: 2,
+      s: "The report must ____ by Friday.", ans: "be submitted",
+      wrong: [
+        ["submit", "must の後ろの動詞が原形では、「提出する側」になってしまいます。報告書は提出される側なので受け身にします。"],
+        ["be submit", "be の後ろは過去分詞(submitted)にします。原形は使いません。"],
+        ["submitted", "must の後ろに過去分詞だけは置けません。be が必要です。"]
+      ],
+      why: "報告書は「提出される」ものなので、must be + 過去分詞の受け身にします。",
+      point: "助動詞 + be + 過去分詞 = 〜されなければならない・〜されるだろう。",
+      ja: "報告書は金曜日までに提出されなければなりません。" },
+    { id: "grammar:267", topic: "inf", lv: 2,
+      s: "She enjoys ____ with international clients.", ans: "working",
+      wrong: [
+        ["to work", "enjoy の後ろは〜ing の形です。to 不定詞は使いません。"],
+        ["work", "enjoy の後ろに動詞の原形は置けません。〜ing にします。"],
+        ["worked", "worked は過去形・過去分詞で、enjoy の後ろには置けません。"]
+      ],
+      why: "enjoy の後ろは動名詞(〜ing)にします。",
+      point: "enjoy / finish / avoid / consider + 〜ing。",
+      ja: "彼女は、海外の顧客と仕事をするのを楽しんでいます。" },
+    { id: "grammar:268", topic: "tense", lv: 2,
+      s: "I ____ here since 2020.", ans: "have worked",
+      wrong: [
+        ["work", "since(〜以来)があるので、現在形では合いません。現在完了を使います。"],
+        ["worked", "worked は過去形で、「いまも続いている」という since の意味と合いません。"],
+        ["am working", "am working は「いま働いている最中」の意味で、since 2020 の継続を表せません。"]
+      ],
+      why: "「2020年からずっと」と、いまも続くことを表すので、現在完了形(have + 過去分詞)にします。",
+      point: "since / for と一緒に使う継続は、現在完了(have + 過去分詞)。",
+      ja: "私は2020年からここで働いています。" },
+    { id: "grammar:269", topic: "conj", lv: 2,
+      s: "I took a taxi ____ I was late.", ans: "because",
+      wrong: [
+        ["although", "although は「〜だけれども」の意味です。遅れたからタクシーに乗ったので、理由の because が合います。"],
+        ["so", "so は結果を導きます。「遅れたので、タクシーに乗った」は、so は後ろ(結果)に置きます。"],
+        ["if", "if は「もし〜なら」の意味で、ここでは意味が合いません。"]
+      ],
+      why: "「遅れていたので、タクシーに乗った」と理由を表すので、because を使います。",
+      point: "because + 主語 + 動詞 = 〜なので(理由)。",
+      ja: "遅れていたので、タクシーに乗りました。" },
+    { id: "grammar:270", topic: "rel", lv: 2,
+      s: "That is the building ____ our office is located.", ans: "where",
+      wrong: [
+        ["who", "who は人に使います。building(建物)は場所で、合いません。"],
+        ["whose", "whose は「〜の」の意味で、ここでは合いません。"],
+        ["when", "when は時を表す語で、場所の building には使いません。"]
+      ],
+      why: "先行詞が場所(the building)で、後ろが完全な文なので、where を使います。",
+      point: "場所 + where + 完全な文。時 + when + 完全な文。",
+      ja: "あれが、私たちの事務所があるビルです。" },
+    { id: "grammar:271", topic: "part", lv: 2,
+      s: "The ____ meeting was cancelled.", ans: "scheduled",
+      wrong: [
+        ["schedule", "schedule は動詞か名詞で、meeting の前に置くと意味が通りません。"],
+        ["scheduling", "scheduling は「予定を組むこと」の意味で、「予定されていた会議」の意味にはなりません。"],
+        ["schedules", "schedules は複数形・3単現で、meeting の前に置けません。"]
+      ],
+      why: "会議は「予定された」ものなので、過去分詞の scheduled で meeting を説明します。",
+      point: "名詞を説明する過去分詞 = 〜された(受け身の意味)。",
+      ja: "予定されていた会議は、中止になりました。" },
+    { id: "grammar:272", topic: "plu", lv: 2,
+      s: "The ____ in this department are very busy.", ans: "employees",
+      wrong: [
+        ["employee", "are(複数)の主語になるので、名詞も複数形にします。"],
+        ["employment", "employment は「雇用」の意味で、「従業員」の意味ではありません。"],
+        ["employed", "employed は「雇われた」という形容詞で、名詞としては合いません。"]
+      ],
+      why: "主語は人を表す複数の名詞です。employee に s をつけて employees にします。",
+      point: "are などの複数の動詞が続くときは、主語も複数形にする。",
+      ja: "この部署の従業員は、とても忙しいです。" },
+    { id: "grammar:273", topic: "cnt", lv: 2,
+      s: "Could you give me some ____ on this matter?", ans: "advice",
+      wrong: [
+        ["advices", "advice は数えられない名詞で、複数形にしません。"],
+        ["an advice", "advice は数えられない名詞なので、an はつけません。"],
+        ["many advice", "many は数えられる名詞の複数形に使います。advice は数えられません。"]
+      ],
+      why: "advice(助言)は数えられない名詞です。some とは一緒に使えます。",
+      point: "数えられない名詞(advice / information / furniture など)は、a をつけず、複数形にしない。",
+      ja: "この件について、助言をいただけますか。" },
+    { id: "grammar:274", topic: "comp", lv: 2,
+      s: "This is ____ expensive than I expected.", ans: "more",
+      wrong: [
+        ["most", "most は最上級で、than とは使えません。"],
+        ["much", "much の後ろに expensive を置いても、「より高い」の比較の形になりません。"],
+        ["very", "very は比較の形(than)とは使えません。"]
+      ],
+      why: "長い形容詞 expensive は、more をつけて比較級にします。than とよく使います。",
+      point: "長い形容詞の比較級 = more + 形容詞 + than。",
+      ja: "これは、思っていたより高いです。" },
+    { id: "grammar:275", topic: "usage", lv: 2,
+      s: "Please ____ attention to the safety signs.", ans: "pay",
+      wrong: [
+        ["make", "make attention という言い方はありません。pay attention です。"],
+        ["do", "do attention という言い方はありません。pay attention です。"],
+        ["take", "take attention という言い方はありません。pay attention です。"]
+      ],
+      why: "「注意を払う」は pay attention (to 〜) と言います。",
+      point: "pay attention to 〜 = 〜に注意を払う(決まった組み合わせ)。",
+      ja: "安全表示に注意してください。" },
+    { id: "grammar:276", topic: "cond", lv: 3,
+      s: "If I ____ more time, I would join the project.", ans: "had",
+      wrong: [
+        ["have", "would join(仮定の文)の If 節は過去形にします。have では合いません。"],
+        ["will have", "If 節には will は置きません。また仮定の文では過去形にします。"],
+        ["would have", "If 節には would は置きません。過去形(had)にします。"]
+      ],
+      why: "主節が would join(いまの仮定)なので、If 節は過去形(had)にします。",
+      point: "If + 過去形, 主語 + would + 動詞の原形 = もし〜なら…するのに。",
+      ja: "もっと時間があれば、そのプロジェクトに加わるのですが。" },
+    { id: "grammar:277", topic: "pass", lv: 3,
+      s: "The documents ____ to the client yesterday.", ans: "were sent",
+      wrong: [
+        ["sent", "sent だけでは受け身になりません。were が必要です。"],
+        ["are sent", "are sent は現在の受け身で、yesterday(昨日)とは合いません。"],
+        ["were sending", "were sending は「送っていた」の意味で、書類が送る側になってしまいます。"]
+      ],
+      why: "書類は「送られた」側で、昨日の話なので、過去の受け身(were + 過去分詞)にします。",
+      point: "過去の受け身 = was / were + 過去分詞。",
+      ja: "書類は昨日、顧客に送られました。" },
+    { id: "grammar:278", topic: "inf", lv: 3,
+      s: "The manager asked me ____ the schedule.", ans: "to change",
+      wrong: [
+        ["changing", "ask + 人 の後ろは、to + 動詞の原形の形にします。"],
+        ["change", "to がないと、ask + 人 の後ろの形になりません。"],
+        ["changed", "changed は過去形・過去分詞で、この位置には置けません。"]
+      ],
+      why: "ask + 人 + to + 動詞の原形で、「人に〜するよう頼む」の意味です。",
+      point: "ask / tell / want + 人 + to 不定詞。",
+      ja: "部長は私に、予定を変更するよう頼みました。" },
+    { id: "grammar:279", topic: "part", lv: 3,
+      s: "The man ____ at the desk is our new manager.", ans: "sitting",
+      wrong: [
+        ["sat", "sat は過去形・過去分詞で、「机に座っている男性」の意味になりません。"],
+        ["sit", "sit は動詞の原形で、The man を説明する形になりません。"],
+        ["sits", "sits を入れると、文に動詞が2つになってしまいます。"]
+      ],
+      why: "「座っている」男性を表すので、現在分詞の sitting で The man を後ろから説明します。",
+      point: "名詞 + 〜ing = 〜している(名詞)。",
+      ja: "机に座っている男性が、私たちの新しい部長です。" },
+    { id: "grammar:280", topic: "rel", lv: 3,
+      s: "The project, ____ was completed last month, was a success.", ans: "which",
+      wrong: [
+        ["that", "前に , をつけて説明を足すときは、that は使えません。which を使います。"],
+        ["who", "who は人に使います。project(もの)には合いません。"],
+        ["whose", "whose は「〜の」の意味で、ここでは合いません。"]
+      ],
+      why: "先行詞はものの The project で、前に , があるので、which を使います。",
+      point: ", which = 前の名詞に説明を足す(that は使えない)。",
+      ja: "先月完了したそのプロジェクトは、成功でした。" },
+    { id: "grammar:281", topic: "tense", lv: 3,
+      s: "She ____ on the report since nine o'clock.", ans: "has been working",
+      wrong: [
+        ["works", "since(〜以来)があるので、現在形では合いません。"],
+        ["worked", "worked は過去形で、「いまも続いている」という since の意味に合いません。"],
+        ["is working", "is working は「いま働いている最中」の意味で、since 以来の継続を表せません。"]
+      ],
+      why: "9時からずっと続いていることを表すので、現在完了進行形(have been + 〜ing)を使います。",
+      point: "have / has been + 〜ing = (ずっと)〜し続けている。",
+      ja: "彼女は9時から、報告書に取り組み続けています。" },
+    { id: "grammar:282", topic: "conj", lv: 3,
+      s: "Neither the price ____ the location was suitable.", ans: "nor",
+      wrong: [
+        ["or", "neither の相手は nor です。or は either と組みます。"],
+        ["and", "neither の相手は nor です。and は使えません。"],
+        ["but", "neither の相手は nor です。but は使えません。"]
+      ],
+      why: "neither は nor と組んで、「A も B も〜ない」の意味を表します。",
+      point: "neither A nor B = AもBも〜ない。either A or B = AかBのどちらか。",
+      ja: "価格も場所も、合っていませんでした。" },
+    { id: "grammar:283", topic: "agr", lv: 3,
+      s: "Everyone in the office ____ a copy of the plan.", ans: "has",
+      wrong: [
+        ["have", "Everyone は単数扱いです。have ではなく has を使います。"],
+        ["are having", "are having は複数用で、「持っている」の意味では使えません。"],
+        ["having", "having だけでは動詞になりません。"]
+      ],
+      why: "Everyone(みんな)は単数扱いです。動詞は単数の形(has)にします。",
+      point: "everyone / everybody / each は単数扱い。",
+      ja: "事務所の全員が、その計画のコピーを持っています。" },
+    { id: "grammar:284", topic: "comp", lv: 3,
+      s: "She is the ____ qualified of all the applicants.", ans: "most",
+      wrong: [
+        ["more", "more は2つを比べる比較級です。「すべての応募者のうち」は最上級を使います。"],
+        ["much", "much は比較を強める語で、the の後ろには合いません。"],
+        ["very", "very は the の後ろで最上級の形を作りません。"]
+      ],
+      why: "「すべての応募者のうち」なので、最上級(the most + 形容詞)にします。",
+      point: "長い形容詞の最上級 = the most + 形容詞。",
+      ja: "彼女は、全応募者のなかで最も適性があります。" },
+    { id: "grammar:285", topic: "usage", lv: 3,
+      s: "The company is responsible ____ the damage.", ans: "for",
+      wrong: [
+        ["of", "responsible の後ろには、of ではなく for を使います。"],
+        ["to", "responsible to は「〜に対して責任がある(人)」です。damage(損害)の前では for です。"],
+        ["at", "responsible at という形はありません。responsible for です。"]
+      ],
+      why: "「〜に責任がある」は be responsible for 〜 と言います。",
+      point: "be responsible for 〜 = 〜に責任がある。",
+      ja: "その会社に、損害の責任があります。" },
+    { id: "grammar:286", topic: "pos", lv: 3,
+      s: "The ____ of the project surprised everyone.", ans: "success",
+      wrong: [
+        ["succeed", "succeed は動詞です。The の後ろ、of の前には名詞が必要です。"],
+        ["successful", "successful は形容詞で、後ろに名詞が必要です。"],
+        ["successfully", "successfully は副詞で、名詞の位置には置けません。"]
+      ],
+      why: "The の後ろ、of の前なので名詞が入ります。「成功」は success です。",
+      point: "動詞 succeed → 名詞 success → 形容詞 successful → 副詞 successfully。",
+      ja: "そのプロジェクトの成功は、全員を驚かせました。" },
+    { id: "grammar:287", topic: "cond", lv: 4,
+      s: "I wish I ____ the offer last year.", ans: "had accepted",
+      wrong: [
+        ["accepted", "過去のことへの後悔は、過去完了(had + 過去分詞)で表します。"],
+        ["accept", "accept は原形で、I wish の後ろの形に合いません。"],
+        ["would accept", "would accept は「これから受ける」という意味になり、過去のことへの後悔になりません。"]
+      ],
+      why: "「昨年〜していればよかった」と過去の後悔を表すので、I wish + 過去完了(had + 過去分詞)にします。",
+      point: "I wish + had + 過去分詞 = 〜だったらよかったのに(過去の後悔)。",
+      ja: "昨年、その申し出を受けていればよかったです。" },
+    { id: "grammar:288", topic: "pass", lv: 4,
+      s: "The proposal is believed ____ by the board.", ans: "to have been approved",
+      wrong: [
+        ["to approve", "proposal は承認される側なので、受け身の形が必要です。"],
+        ["approving", "approving は「承認している」の意味で、受け身になりません。"],
+        ["to be approving", "to be approving は進行形で、「承認されている」の意味になりません。"]
+      ],
+      why: "提案は「承認された」と考えられているので、完了の受け身(to have been + 過去分詞)にします。",
+      point: "be believed to have been + 過去分詞 = 〜されたと考えられている。",
+      ja: "その提案は、取締役会で承認されたと考えられています。" },
+    { id: "grammar:289", topic: "inf", lv: 4,
+      s: "The company is considering ____ a branch in Seoul.", ans: "opening",
+      wrong: [
+        ["to open", "consider の後ろは〜ing の形です。to 不定詞は使いません。"],
+        ["open", "consider の後ろに動詞の原形は置けません。〜ing にします。"],
+        ["opened", "opened は過去形・過去分詞で、consider の後ろには置けません。"]
+      ],
+      why: "consider(検討する)の後ろは、動名詞(〜ing)にします。",
+      point: "consider / avoid / finish / enjoy + 〜ing。",
+      ja: "その会社は、ソウルに支店を開くことを検討しています。" },
+    { id: "grammar:290", topic: "part", lv: 4,
+      s: "____ the deadline, the team worked overtime.", ans: "Having missed",
+      wrong: [
+        ["Missed", "Missed だけだと、「チームが逃された」という受け身の意味になってしまいます。"],
+        ["Miss", "Miss は動詞の原形で、この位置には置けません。"],
+        ["To missed", "to の後ろは動詞の原形です。missed は置けません。"]
+      ],
+      why: "締め切りを逃したのは、残業より前のことなので、完了の分詞構文(Having + 過去分詞)を使います。",
+      point: "Having + 過去分詞 = 〜したあとで / 〜したので(前のこと)。",
+      ja: "締め切りを逃したため、チームは残業しました。" },
+    { id: "grammar:291", topic: "rel", lv: 4,
+      s: "____ surprised us was the low price.", ans: "What",
+      wrong: [
+        ["That", "That は「〜ということ」の意味で、ここでは「驚かせたこと」の意味にならず、文の形も合いません。"],
+        ["Which", "Which は先行詞が必要です。文頭では使えません。"],
+        ["It", "It を置くと、文の主語が重なってしまいます。"]
+      ],
+      why: "「私たちを驚かせたもの」という名詞のかたまりを作るので、What を使います。",
+      point: "What + 動詞 〜 = 〜すること / 〜するもの(名詞のかたまり)。",
+      ja: "私たちを驚かせたのは、その低い価格でした。" },
+    { id: "grammar:292", topic: "tense", lv: 4,
+      s: "By the time we arrived, the show ____.", ans: "had ended",
+      wrong: [
+        ["ended", "By the time(〜までには)の文では、着いたときより前に終わっていた意味で、過去完了を使います。"],
+        ["has ended", "has ended は現在完了で、過去の話には合いません。"],
+        ["would end", "would end は「終わるだろう」の意味で、すでに終わっていた意味になりません。"]
+      ],
+      why: "「着いたときには、すでに終わっていた」なので、過去完了(had + 過去分詞)を使います。",
+      point: "By the time + 過去 → 主節は過去完了(had + 過去分詞)。",
+      ja: "私たちが着いたときには、ショーはすでに終わっていました。" },
+    { id: "grammar:293", topic: "conj", lv: 4,
+      s: "____ you finish the report, you can go home.", ans: "Once",
+      wrong: [
+        ["Unless", "Unless は「〜でない限り」の意味で、ここでは意味が合いません。"],
+        ["Despite", "Despite は前置詞で、後ろに「主語 + 動詞」は続けられません。"],
+        ["While", "While は「〜している間」の意味で、「終えたら」の意味になりません。"]
+      ],
+      why: "「いったん〜したら」の意味で、Once(〜したら、〜するとすぐ)を使います。",
+      point: "Once + 主語 + 動詞 = いったん〜したら。",
+      ja: "報告書を終えたら、帰ってもいいですよ。" },
+    { id: "grammar:294", topic: "comp", lv: 4,
+      s: "The new design is not ____ good as the old one.", ans: "as",
+      wrong: [
+        ["than", "than は比較級の後ろで使います。not … as … as の形で as が必要です。"],
+        ["that", "that では、比べる形(as 〜 as)になりません。"],
+        ["like", "like は前置詞で、not … as good as の形には使えません。"]
+      ],
+      why: "「…ほど〜ない」は、not as + 形容詞 + as … の形です。",
+      point: "as + 形容詞 + as = …と同じくらい〜。not as 〜 as = …ほど〜ない。",
+      ja: "新しいデザインは、前のデザインほど良くありません。" },
+    { id: "grammar:295", topic: "usage", lv: 4,
+      s: "Please ____ free to contact us.", ans: "feel",
+      wrong: [
+        ["make", "make free という言い方はありません。feel free です。"],
+        ["get", "get free という言い方はありません。feel free です。"],
+        ["have", "have free という言い方はありません。feel free です。"]
+      ],
+      why: "「遠慮なく〜してください」は feel free to + 動詞の原形と言います。",
+      point: "Please feel free to 〜 = ご自由に(遠慮なく)〜してください。",
+      ja: "遠慮なく、私たちにご連絡ください。" },
+    { id: "grammar:296", topic: "para", lv: 4,
+      s: "The manager is skilled at planning, ____, and leading.", ans: "organizing",
+      wrong: [
+        ["organize", "planning / leading が〜ing の形なので、〜ing にそろえます。"],
+        ["organized", "organized は過去形・過去分詞で、〜ing の並びとそろいません。"],
+        ["to organize", "to 不定詞は、〜ing の並びと形がそろいません。"]
+      ],
+      why: "planning / leading に形をそろえて、〜ing の organizing にします。",
+      point: "並列構造：A, B, and C は、同じ形(〜ing など)にそろえる。",
+      ja: "その管理職は、計画、まとめ役、指導が得意です。" },
+    { id: "grammar:297", topic: "agr", lv: 4,
+      s: "Either of the two proposals ____ acceptable.", ans: "is",
+      wrong: [
+        ["are", "Either of 〜 は単数扱いです。are ではなく is にします。"],
+        ["were", "were は複数用で、現在の文には合いません。"],
+        ["have been", "have been は複数用で、この文の形に合いません。"]
+      ],
+      why: "Either of 〜 は「どちらか1つ」の意味で、単数扱いです。動詞は is にします。",
+      point: "either of / neither of + 複数名詞 + 単数の動詞(ふつうの書き言葉)。",
+      ja: "2つの提案のどちらでも、受け入れられます。" },
+    { id: "grammar:298", topic: "qty", lv: 4,
+      s: "The amount of paper we use ____ increased.", ans: "has",
+      wrong: [
+        ["have", "主語は The amount(単数)です。paper にまどわされず、単数の has を使います。"],
+        ["are", "are は複数用で、increased と合わせる形にもなりません。"],
+        ["were", "were は複数用で、現在の話に合いません。"]
+      ],
+      why: "主語の中心は The amount(単数)です。動詞は has にします。",
+      point: "the amount of + 数えられない名詞 + 単数動詞。a number of + 複数名詞 + 複数動詞。",
+      ja: "私たちが使う紙の量は、増えています。" },
+    { id: "grammar:299", topic: "pos", lv: 4,
+      s: "She made a ____ decision.", ans: "wise",
+      wrong: [
+        ["wisely", "wisely は副詞で、名詞 decision を説明できません。"],
+        ["wisdom", "wisdom は名詞で、decision の前に置いても意味が通りません。"],
+        ["wisen", "wisen という語は、ふつう使いません。"]
+      ],
+      why: "名詞 decision を説明するのは形容詞です。wise(賢明な)が合います。",
+      point: "名詞を説明 = 形容詞。動詞や形容詞を説明 = 副詞。",
+      ja: "彼女は賢明な決断をしました。" },
+    { id: "grammar:300", topic: "art", lv: 4,
+      s: "It took us ____ hour to repair the machine.", ans: "an",
+      wrong: [
+        ["a", "hour の h は発音しないので、母音で始まる音です。a ではなく an を使います。"],
+        ["these", "these は複数の名詞に使います。hour は1時間なので合いません。"],
+        ["many", "many は複数の名詞に使います。hour は1つなので合いません。"]
+      ],
+      why: "hour は h を読まず、母音で始まる音です。an を使います。",
+      point: "つづりではなく、音で a / an を選ぶ(an hour, an honest man)。",
+      ja: "その機械を直すのに、1時間かかりました。" }
   ]
 };
