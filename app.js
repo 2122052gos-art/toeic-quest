@@ -22,7 +22,7 @@
   const XP_OK = 10;                      // 正解1問の経験値
   const XP_DONE = 20;                    // 1回やりきったボーナス
   const GOAL_END = '2027-12-31';         // 目標の期限(2027年末)
-  const APP_VERSION = '1.6.1';             // アプリの版（更新のたびに上げる。設定画面に表示）
+  const APP_VERSION = '1.7';             // アプリの版（更新のたびに上げる。設定画面に表示）
   const GR = window.GRAMMAR;             // 文法データ(grammar-toeic.js)
   const LS = window.LISTENING;           // リスニングデータ(listening-toeic.js)
   const LEVELS = GR.levels;              // 4段階のレベル(基礎・標準・応用・上級)
@@ -78,13 +78,14 @@
   // ---------- 記録の保存・読み込み ----------
   function defaults() {
     return { v: 1, xp: 0, streak: 0, lastGoalDate: null, goal: 20, voice: true, lslow: false,
-             totalN: 0, totalC: 0, cards: {}, days: {}, notified: {}, level: 1, tests: [] };
+             totalN: 0, totalC: 0, cards: {}, days: {}, notified: {}, level: 1, tests: [], badges: {} };
   }
   // 旧版(挑戦レベルが400〜800の点数)の保存データを、1〜4のレベルに直す
   function normalize(st) {
     if (st.level >= 100) st.level = LV_OF_TIER[st.level] || 1;
     if (!(st.level >= 1 && st.level <= LEVELS.length)) st.level = 1;
     if (!Array.isArray(st.tests)) st.tests = [];
+    if (!st.badges || typeof st.badges !== 'object') st.badges = {};
     return st;
   }
   function load() {
@@ -98,6 +99,7 @@
     try {
       const keys = Object.keys(state.days).sort();
       while (keys.length > 400) delete state.days[keys.shift()]; // 古い日別記録を整理
+      checkBadges();
       localStorage.setItem(KEY, JSON.stringify(state));
     } catch (e) {
       toast('保存できませんでした。設定のバックアップをお試しください');
@@ -336,11 +338,74 @@
     return h + noticeHtml();
   }
 
+
+  // ---------- バッジ ----------
+  // 条件を満たした日が state.badges に残る(あとで記録が減っても、取ったバッジは消えない)
+  function cntMastered(list) { return list.filter(function (x) { const c = state.cards[x.id]; return c && c.box >= MASTER_BOX; }).length; }
+  function cntSeen(list) { return list.filter(function (x) { return state.cards[x.id]; }).length; }
+  const BADGES = [
+    { id: 's3',  icon: '🔥', name: '3日連続',        desc: '目標を3日続けて達成',        ok: function () { return streakNow() >= 3; } },
+    { id: 's7',  icon: '🔥', name: '7日連続',        desc: '目標を7日続けて達成',        ok: function () { return streakNow() >= 7; } },
+    { id: 's30', icon: '🏆', name: '30日連続',       desc: '目標を30日続けて達成',       ok: function () { return streakNow() >= 30; } },
+    { id: 'n100', icon: '✏️', name: '100問',         desc: '累計100問を解いた',          ok: function () { return state.totalN >= 100; } },
+    { id: 'n500', icon: '📘', name: '500問',         desc: '累計500問を解いた',          ok: function () { return state.totalN >= 500; } },
+    { id: 'n1000', icon: '🎓', name: '1000問',       desc: '累計1000問を解いた',         ok: function () { return state.totalN >= 1000; } },
+    { id: 'w30', icon: '🔤', name: '単語30語',       desc: '単語を30語覚えた',           ok: function () { return cntMastered(WORDS) >= 30; } },
+    { id: 'w100', icon: '🔤', name: '単語100語',     desc: '単語を100語覚えた',          ok: function () { return cntMastered(WORDS) >= 100; } },
+    { id: 'g30', icon: '📝', name: '文法30問',       desc: '文法を30問覚えた',           ok: function () { return cntMastered(GQS) >= 30; } },
+    { id: 'g100', icon: '📝', name: '文法100問',     desc: '文法を100問覚えた',          ok: function () { return cntMastered(GQS) >= 100; } },
+    { id: 'l30', icon: '🎧', name: 'リスニング30問', desc: 'リスニングを30問解いた',     ok: function () { return cntSeen(LQS) >= 30; } },
+    { id: 'l70', icon: '🎧', name: 'リスニング制覇', desc: 'リスニングの全問を解いた',   ok: function () { return LQS.length > 0 && cntSeen(LQS) >= LQS.length; } },
+    { id: 'test', icon: '⏱️', name: 'ミニテスト',    desc: 'ミニテストを1回やりきった',  ok: function () { return (state.tests || []).length >= 1; } },
+    { id: 'lv5', icon: '⭐', name: 'Lv.5',            desc: 'レベル5に到達',              ok: function () { return levelOf(state.xp) >= 5; } },
+    { id: 'lv10', icon: '🌟', name: 'Lv.10',          desc: 'レベル10に到達',             ok: function () { return levelOf(state.xp) >= 10; } }
+  ];
+  function checkBadges() {
+    const got = [];
+    BADGES.forEach(function (b) {
+      if (!state.badges[b.id] && b.ok()) { state.badges[b.id] = today(); got.push(b); }
+    });
+    if (got.length) toast('🏅 バッジ獲得：' + got.map(function (b) { return b.name; }).join('、'));
+  }
+  function badgesHtml() {
+    const n = BADGES.filter(function (b) { return state.badges[b.id]; }).length;
+    let h = '<div class="tier-title">バッジ（' + n + ' / ' + BADGES.length + '）</div><div class="bdgs">';
+    BADGES.forEach(function (b) {
+      const d = state.badges[b.id];
+      h += '<div class="bdg' + (d ? ' on' : '') + '"><span class="ic">' + (d ? b.icon : '🔒') + '</span><b>' + b.name + '</b><small>' + (d ? d.replace(/-/g, '/') : b.desc) + '</small></div>';
+    });
+    return h + '</div>';
+  }
+
+  // ---------- 記録のグラフ(直近14日) ----------
+  function chartHtml() {
+    const t = today(), days = [];
+    for (let i = 13; i >= 0; i--) { const k = addDays(t, -i); days.push({ k: k, d: state.days[k] || { n: 0, c: 0 } }); }
+    const max = Math.max(state.goal, Math.max.apply(null, days.map(function (x) { return x.d.n; })));
+    const sum = days.reduce(function (a, x) { return a + x.d.n; }, 0);
+    const act = days.filter(function (x) { return x.d.n > 0; }).length;
+    function lab(k) { return Number(k.slice(8)); }
+    let h = '<div class="card"><h3>解いた問題数</h3><p class="sub">直近14日（点線は1日の目標 ' + state.goal + '問）</p><div class="chart">';
+    h += '<i class="goalline" style="bottom:calc(16px + (100% - 30px) * ' + (state.goal / max).toFixed(3) + ')"></i>';
+    days.forEach(function (x) {
+      const hit = x.d.n >= state.goal;
+      h += '<div class="col"><span class="v">' + (x.d.n || '') + '</span><div class="barv"><i class="' + (hit ? 'hit' : '') + '" style="height:' + Math.round(x.d.n / max * 100) + '%"></i></div><span class="d">' + lab(x.k) + '</span></div>';
+    });
+    h += '</div><p class="legend">濃い色：目標を達成した日　／　合計 ' + sum + ' 問・学習した日 ' + act + ' 日</p></div>';
+    h += '<div class="card"><h3>正答率の推移</h3><p class="sub">直近14日（解いた日だけ表示）</p><div class="chart acc">';
+    days.forEach(function (x) {
+      const r = x.d.n ? pct(x.d.c, x.d.n) : null;
+      h += '<div class="col"><span class="v">' + (r === null ? '' : r) + '</span><div class="barv"><i class="g" style="height:' + (r === null ? 0 : r) + '%"></i></div><span class="d">' + lab(x.k) + '</span></div>';
+    });
+    return h + '</div><p class="legend">数字は正答率（%）です。</p></div>';
+  }
+
   function renderProgress() {
     let h = '<div class="tiles">' +
       '<div class="tile"><b>' + state.totalN + '</b><span>累計解答数</span></div>' +
       '<div class="tile"><b>' + (state.totalN ? pct(state.totalC, state.totalN) + '%' : '—') + '</b><span>全体の正答率</span></div>' +
       '<div class="tile"><b>' + streakNow() + '日</b><span>継続日数</span></div></div>';
+    h += chartHtml() + badgesHtml();
     h += '<div class="tier-title" style="margin-top:6px">単語</div>';
     LEVELS.forEach(function (L) {
       const s = tierStats(L.lv);
@@ -409,8 +474,9 @@
     h += '</div></div>';
     h += '<div class="card"><div class="set-row"><div><b>答えたときの読み上げ</b><div class="sub">回答すると英単語を読み上げます</div></div>' +
          '<button class="chip ' + (state.voice ? 'on' : '') + '" data-a="voice">' + (state.voice ? 'オン' : 'オフ') + '</button></div></div>';
-    h += '<div class="card"><h3>バックアップ</h3><p class="note" style="margin:6px 0">学習の記録は、この端末の中だけに保存されています。iPhoneとiPadで記録は共有されません。' +
-         '端末の変更やSafariのデータ削除に備えて、ときどきバックアップを取ってください。</p>' +
+    h += '<div class="card"><h3>記録の引き継ぎ・バックアップ</h3><p class="note" style="margin:6px 0">学習の記録は、この端末の中だけに保存されます。iPhoneとiPadで同じ記録を使うときや、端末の変更・Safariのデータ削除に備えるときに使います。</p>' +
+         '<ol class="steps"><li>元の端末で「コピー」を押す</li><li>メモ・メッセージなどに貼り付けて、もう一方の端末へ送る</li><li>もう一方の端末で、この下の枠に貼り付けて「読み込む」を押す</li></ol>' +
+         '<p class="note" style="margin:6px 0">※読み込むと、その端末の記録は置き換わります。2台を行き来するときは、使い終えた端末から新しい端末へ引き継いでください。</p>' +
          '<div class="btn-row"><button class="mini" data-a="export">バックアップを表示</button><button class="mini" data-a="copy">コピー</button></div>' +
          '<textarea id="backup" placeholder="ここにバックアップの文字が表示されます。復元するときは、ここに貼り付けて「読み込む」を押します。"></textarea>' +
          '<div class="btn-row"><button class="mini" data-a="import">読み込む</button></div></div>';

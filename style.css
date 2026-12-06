@@ -314,3 +314,21 @@ body.in-session #app { padding-top: calc(var(--sat) + 10px); padding-bottom: 8px
   .lctl .chip { padding: 7px 10px; font-size: 13px; }
   .gsent.lhide { padding: 8px 10px; font-size: 14px; }
 }
+
+/* 記録グラフ・バッジ・引き継ぎ (v1.7) */
+.chart { position: relative; display: flex; align-items: flex-end; gap: 3px; height: 130px; margin-top: 12px; }
+.chart .col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; min-width: 0; }
+.chart .v { font-size: 10px; color: var(--sub); height: 14px; line-height: 14px; }
+.chart .barv { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.chart .barv i { display: block; width: 100%; background: #c9cdd8; border-radius: 4px 4px 0 0; min-height: 0; }
+.chart .barv i.hit { background: var(--acc); }
+.chart .barv i.g { background: var(--green); }
+.chart .d { font-size: 10px; color: var(--sub); height: 16px; line-height: 16px; }
+.chart .goalline { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--acc); pointer-events: none; z-index: 1; }
+.bdgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.bdg { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 4px; text-align: center; opacity: .55; }
+.bdg.on { opacity: 1; border-color: var(--acc); background: var(--acc-soft); }
+.bdg .ic { display: block; font-size: 26px; line-height: 1.2; }
+.bdg b { display: block; font-size: 13px; margin-top: 2px; }
+.bdg small { display: block; font-size: 10.5px; color: var(--sub); line-height: 1.3; margin-top: 2px; }
+.steps { margin: 8px 0; padding-left: 22px; font-size: 14px; }

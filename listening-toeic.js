@@ -284,7 +284,7 @@ window.LISTENING = {
         ["I'll pay in cash.", "支払い方法の話で、「請求書を受け取ったか」への答えになりません。"],
         ["It was a great trip.", "旅行の話で、質問と関係がありません。"]
       ],
-      why: "英語の No は「受け取っていない」という否定を表します。日本語の「はい、まだです」とは、答え方が逆になることがあります。", ja: "質問：まだ請求書を受け取っていないのですか。／答え：いいえ、まだ届いていません。" },
+      why: "英語では、まだ受け取っていないことを No, it hasn't arrived. のように否定文で答えます。日本語では「はい、まだです」と答える場合もあるため、Yes / No だけでなく、後ろの文の意味を確認しましょう。", ja: "質問：まだ請求書を受け取っていないのですか。／答え：いいえ、まだ届いていません。" },
     { id: "listen:037", type: "resp", lv: 3,
       q: "How long will the renovation take?", ans: "About three weeks.",
       wrong: [
@@ -305,14 +305,14 @@ window.LISTENING = {
         ["Yes, I'd love to.", "A or B を選ぶ質問で、Yes / No では答えられません。"],
         ["She drove yesterday.", "過去の別の人の話で、自分がどちらを選ぶかを答えていません。"]
       ],
-      why: "「電車と車のどちらか」を聞かれたので、どちらを選ぶかを直接答える I'd rather drive. が合います。", ja: "質問：電車で行きますか、運転しますか。／答え：車で行きたいです。その方が速いので。" },
+      why: "「どちらか」を聞かれたので、選んだ方を直接答える返事が合います。", ja: "質問：電車で行くのと、車を運転して行くのと、どちらがよいですか。／答え：車で行きたいです。その方が速いので。" },
     { id: "listen:040", type: "resp", lv: 4,
       q: "Shouldn't we have hired more staff before the busy season?", ans: "We would have, but the budget was cut.",
       wrong: [
         ["No, the season is in summer.", "季節の話で、人を増やすべきだったかへの返事になっていません。"],
         ["Yes, she was hired last year.", "話題の人が違い、増員の話への返事になっていません。"]
       ],
-      why: "would have の後ろには hired more staff が省略されています。", ja: "質問：繁忙期の前に増員すべきでは?／答え：増員したかったが、予算が減りました。" },
+      why: "would have の後ろには hired more staff が省略されています。", ja: "質問：繁忙期の前に増員すべきでは?／答え：増員していたでしょうが、予算が削減されました。" },
     { id: "listen:041", type: "dict", lv: 1,
       s: "The office opens at ____ in the morning.", ans: "eight",
       wrong: [
@@ -340,11 +340,11 @@ window.LISTENING = {
     { id: "listen:044", type: "dict", lv: 2,
       s: "The price rose from twelve to ____ dollars.", ans: "twenty",
       wrong: [
-        ["fifteen", "fifteen は「15」です。音声は twenty(20) です。"],
-        ["thirty", "thirty は「30」です。音声は twenty(20) です。"],
-        ["sixty", "sixty は「60」です。音声は twenty(20) です。"]
+        ["fifteen", "fifteen は別の数字です。音声は twenty です。"],
+        ["thirty", "thirty は別の数字です。音声は twenty です。"],
+        ["sixty", "sixty は別の数字です。音声は twenty です。"]
       ],
-      why: "音声は「twenty(20)」です。-teen の数字は、後ろの teen を強く言います。", ja: "価格は12ドルから20ドルに上がりました。" },
+      why: "音声は「twenty(20)」です。最初の /tw/ の音に注目しましょう。fifteen は /f/、thirty は /th/、sixty は /s/ から始まります。", ja: "価格は12ドルから20ドルに上がりました。" },
     { id: "listen:045", type: "dict", lv: 3,
       s: "The manager will ____ the new policy tomorrow.", ans: "announce",
       wrong: [
@@ -376,7 +376,7 @@ window.LISTENING = {
         ["refund", "refund は「返金する」です。音声は fulfill(果たす) です。"],
         ["forfeit", "forfeit は「失う」です。音声は fulfill(果たす) です。"]
       ],
-      why: "音声は「fulfill(果たす)」です。fill とは、最初の音がちがいます。", ja: "仕入先は、期日どおりに注文を果たせませんでした。" },
+      why: "音声は「fulfill(果たす)」です。fill とは最初の音がちがいます。", ja: "仕入先は、注文品を期日どおりに納入できませんでした。" },
     { id: "listen:049", type: "dict", lv: 4,
       s: "The board will ____ the merger next month.", ans: "finalize",
       wrong: [
@@ -408,12 +408,12 @@ window.LISTENING = {
       ],
       why: "「いくら」と聞かれたので、値段を答える「40ドルです」が合います。", ja: "質問：この上着はいくらですか。／答え：40ドルです。" },
     { id: "listen:053", type: "resp", lv: 1,
-      q: "Does this bus go to the airport?", ans: "Yes, every thirty minutes.",
+      q: "Does this bus go to the airport?", ans: "Yes, it does. It runs every thirty minutes.",
       wrong: [
         ["Yes, she is a pilot.", "人の話で、バスが空港に行くかへの答えになっていません。"],
         ["It was very expensive.", "値段の話で、バスが空港に行くかへの答えになっていません。"]
       ],
-      why: "「空港に行きますか」に Yes と答え、30分ごとに出ると付け足す返事が合います。", ja: "質問：このバスは空港に行きますか。／答え：はい、30分ごとに出ます。" },
+      why: "「空港に行きますか」に Yes と答え、30分ごとに出ると付け足す返事が合います。", ja: "質問：このバスは空港に行きますか。／答え：はい、行きます。30分ごとに運行しています。" },
     { id: "listen:054", type: "resp", lv: 2,
       q: "Who will lead the training session?", ans: "Ms. Brown, I believe.",
       wrong: [
@@ -443,12 +443,12 @@ window.LISTENING = {
       ],
       why: "「なぜ動かないのか」と聞かれたので、理由を答える「紙切れです」が合います。", ja: "質問：なぜプリンターが動かないのですか。／答え：紙切れです。" },
     { id: "listen:058", type: "resp", lv: 2,
-      q: "Could I speak to the manager?", ans: "She's in a meeting right now.",
+      q: "Could I speak to the manager?", ans: "The manager is in a meeting right now.",
       wrong: [
         ["Yes, I could speak French.", "Could I は取り次ぎを頼む言い方です。言語の話になっていません。"],
         ["The meeting was great.", "meeting という言葉につられやすい答えですが、取り次ぎへの返事になっていません。"]
       ],
-      why: "取り次ぎを頼まれたので、「いまは会議中です」と、今すぐは無理な事情を答える返事が合います。", ja: "質問：マネージャーとお話しできますか。／答え：彼女はいま会議中です。" },
+      why: "取り次ぎを頼まれたので、「いまは会議中です」と、今すぐは無理な事情を答える返事が合います。", ja: "質問：マネージャーとお話しできますか。／答え：マネージャーはいま会議中です。" },
     { id: "listen:059", type: "resp", lv: 3,
       q: "When is the project deadline?", ans: "It was extended until next Friday.",
       wrong: [
