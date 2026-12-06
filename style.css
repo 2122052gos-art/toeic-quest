@@ -228,6 +228,10 @@ body.in-session #app { padding-top: calc(var(--sat) + 10px); padding-bottom: 8px
 .gja { font-size: 14px; font-weight: 500; color: var(--sub); margin-top: 8px; line-height: 1.5; }
 
 /* ---------- 画面の高さが低い端末(iPhone SEなど)では、学習中の表示を少し詰める ---------- */
+/* 高さ780px以下（Safariのバーが出ている画面など）：選択肢を少し詰める */
+@media (max-height: 780px) {
+  .choice { padding: 10px 14px; }
+}
 @media (max-height: 700px) {
   .ring-wrap { width: 84px; height: 84px; }
   .ring-text b { font-size: 22px; }
@@ -258,3 +262,13 @@ body.in-session #app { padding-top: calc(var(--sat) + 10px); padding-bottom: 8px
   .next-bar { padding-top: 6px; }
   .next-bar .btn { padding: 12px 20px; font-size: 17px; }
 }
+
+/* v1.4：文法の「くわしい解説」 */
+.fb .more { display: inline-block; padding: 1px 10px; border-radius: 99px; background: #eceae3; font-weight: 800; font-size: 12.5px; color: var(--ink); white-space: nowrap; vertical-align: 1px; }
+.more-box { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+.more-box .mb-title { font-weight: 800; font-size: 13px; color: var(--sub); margin: 10px 0 4px; }
+.more-box .wx { padding: 7px 0; border-top: 1px solid var(--line); }
+.more-box .wx b { display: block; font-size: 15px; }
+.more-box .wx.mine b { color: var(--red); }
+.more-box .wx i { font-style: normal; font-size: 11.5px; margin-left: 8px; padding: 1px 8px; border-radius: 99px; background: #f6dfd8; color: var(--red); }
+.more-box .pt { padding: 8px 10px; border-radius: 10px; background: var(--green-soft); color: var(--ink); font-weight: 700; }
